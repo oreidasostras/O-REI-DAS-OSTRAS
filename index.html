@@ -17,7 +17,7 @@
   --shadow:0 8px 24px rgba(0,0,0,.07);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:145px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
   background:#fff;color:var(--navy);
   font-family:Arial,Helvetica,sans-serif;
@@ -55,21 +55,6 @@ header{
   font-size:12px;font-weight:bold;white-space:nowrap;background:#fff;
 }
 .pill.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-nav{padding:0 14px 11px}
-.navbar{
-  max-width:1180px;margin:auto;display:flex;
-  justify-content:space-around;align-items:center;gap:5px;
-  padding:10px 6px;border:1px solid var(--line);
-  border-radius:40px;background:#fff;
-}
-.navbar a{
-  flex:1;text-align:center;color:var(--navy);
-  font-size:11px;font-weight:bold;
-}
-.navbar span{
-  display:block;margin-bottom:3px;
-  color:var(--blue);font-size:19px;
-}
 
 /* BANNER */
 .hero{width:100%;max-width:1180px;margin:15px auto 0;padding:0 14px}
@@ -402,8 +387,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .pill{padding:9px 11px;font-size:10px}
   .hero{margin-top:11px}
   .hero-inner{border-radius:10px}
-  .navbar a{font-size:9px}
-  .navbar span{font-size:17px}
   .card{flex-basis:220px;max-width:220px}
   .photo,.photo-placeholder{height:140px}
   .details{padding:12px}
@@ -421,8 +404,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .brand{gap:4px}
   .logo{max-width:37vw}
   .pill{padding:8px;font-size:9px}
-  .navbar{padding:9px 2px}
-  .navbar a{font-size:8px}
   .card{flex-basis:205px;max-width:205px}
   .photo,.photo-placeholder{height:130px}
   .buyline{gap:5px}
@@ -450,15 +431,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
       <a class="pill primary" href="#cardapio">Fazer pedido →</a>
     </div>
   </div>
-
-  <nav aria-label="Navegação principal">
-    <div class="navbar">
-      <a href="#inicio"><span>⌂</span>Início</a>
-      <a href="#cardapio"><span>🦪</span>Ostras</a>
-      <a href="#videos"><span>▶</span>Vídeos</a>
-      <a href="#sobre"><span>✦</span>Sobre</a>
-    </div>
-  </nav>
 </header>
 
 <section class="hero" id="inicio">
@@ -492,7 +464,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <p class="carousel-hint">← Deslize para o lado para ver os produtos →</p>
   </section>
 
-  <!-- VÍDEOS DA LOJA -->
   <section class="videos-section" id="videos">
     <div class="section-head">
       <div>
@@ -508,7 +479,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <p class="carousel-hint" id="videos-hint">← Deslize para o lado para assistir aos vídeos →</p>
   </section>
 
-  <!-- CARROSSEL DE SERVIÇOS E QUALIDADE -->
   <section class="benefits" aria-label="Serviços e vantagens">
     <div class="benefits-track" id="benefits-track">
 
@@ -724,7 +694,6 @@ const defaultProducts = [
 let products = [...defaultProducts];
 let cart = [];
 
-/* FORMATAÇÃO */
 const brl = value => Number(value).toLocaleString("pt-BR",{
   style:"currency",
   currency:"BRL"
@@ -963,7 +932,7 @@ function getVideoEmbedURL(value){
       if(videoId) return "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
     }
 
-    if(host === "youtube-nocookie.com" || host === "www.youtube-nocookie.com"){
+    if(host === "youtube-nocookie.com"){
       return url;
     }
 
@@ -1012,12 +981,13 @@ function renderVideos(videos){
         </iframe>
       `;
     }else{
+      const poster = safeImageURL(video.thumbnail_url);
       media = `
         <video
           controls
           playsinline
           preload="metadata"
-          ${video.thumbnail_url ? 'poster="' + escapeHTML(safeImageURL(video.thumbnail_url)) + '"' : ""}
+          ${poster ? 'poster="' + escapeHTML(poster) + '"' : ""}
         >
           <source src="${escapeHTML(videoURL)}">
           Seu navegador não conseguiu reproduzir este vídeo.
