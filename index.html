@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="O Rei das Ostras — frescor, qualidade e sabor do mar.">
-<title>O Rei das Ostras | Cardápio</title>
+<title>O Rei das Ostras | Ostras disponíveis</title>
 
 <style>
 :root{
@@ -71,7 +72,7 @@ nav{padding:0 14px 11px}
   color:var(--blue);font-size:19px;
 }
 
-/* BANNER LIMPO */
+/* BANNER */
 .hero{width:100%;max-width:1180px;margin:15px auto 0;padding:0 14px}
 .hero-inner{
   width:100%;aspect-ratio:16/9;position:relative;
@@ -98,7 +99,7 @@ nav{padding:0 14px 11px}
   font-size:13px;line-height:1.7;
 }
 
-/* CARDÁPIO */
+/* SEÇÕES */
 .section-head{
   display:flex;align-items:end;justify-content:space-between;
   gap:12px;margin:25px 0 15px;
@@ -117,17 +118,6 @@ nav{padding:0 14px 11px}
   font-size:12px;font-weight:bold;
 }
 .cat.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.search{
-  height:50px;display:flex;align-items:center;gap:11px;
-  padding:0 15px;margin:2px 0 19px;
-  border:1px solid var(--line);border-radius:14px;background:#fff;
-}
-.search-icon{color:var(--blue);font-size:22px}
-.search input{
-  width:100%;border:0;outline:0;background:transparent;
-  color:var(--navy);font-size:14px;
-}
-.search input::placeholder{color:#91a0aa}
 
 /* CARROSSEL DE PRODUTOS */
 .products-grid{
@@ -174,107 +164,96 @@ nav{padding:0 14px 11px}
 .empty{padding:20px 0;color:var(--muted);font-size:13px}
 .carousel-hint{margin-top:1px;color:var(--muted);text-align:center;font-size:11px}
 
-/* CARROSSEL COMPACTO DE BENEFÍCIOS */
-.benefits{
-  position:relative;
-  display:flex;
-  align-items:center;
-  width:100%;
-  max-width:650px;
-  min-height:76px;
-  margin:23px auto;
-  padding:10px 14px;
+/* CARROSSEL DE VÍDEOS */
+.videos-section{margin:30px 0 25px}
+.videos-track{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:3px 2px 15px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+  scrollbar-color:var(--blue) transparent;
+}
+.videos-track::-webkit-scrollbar{height:5px}
+.videos-track::-webkit-scrollbar-thumb{
+  background:var(--blue);border-radius:10px;
+}
+.video-card{
+  flex:0 0 280px;max-width:280px;
+  overflow:hidden;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:15px;
+  background:#fff;box-shadow:var(--shadow);
+}
+.video-frame{
+  position:relative;width:100%;aspect-ratio:9/16;
+  max-height:390px;background:#071b31;
   overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:linear-gradient(110deg,#f8fbfd,#fff);
-  box-shadow:0 4px 15px rgba(7,27,49,.045);
+}
+.video-frame video,.video-frame iframe{
+  width:100%;height:100%;display:block;
+  border:0;object-fit:contain;background:#071b31;
+}
+.video-frame iframe{position:absolute;inset:0}
+.video-info{padding:13px}
+.video-info h3{
+  font-family:Georgia,serif;font-size:16px;
+  color:var(--navy);margin-bottom:5px;
+}
+.video-info p{font-size:11px;color:var(--muted);line-height:1.5}
+.videos-empty{
+  width:100%;padding:22px 15px;
+  border:1px dashed #dce5eb;border-radius:13px;
+  text-align:center;color:var(--muted);
+  font-size:12px;line-height:1.7;background:#fafcfd;
+}
+.video-loading{
+  width:100%;padding:18px;text-align:center;
+  color:var(--muted);font-size:12px;
 }
 
+/* CARROSSEL COMPACTO DE SERVIÇOS */
+.benefits{
+  position:relative;display:flex;align-items:center;
+  width:100%;max-width:650px;min-height:76px;
+  margin:23px auto;padding:10px 14px;
+  overflow:hidden;border:1px solid var(--line);
+  border-radius:14px;background:linear-gradient(110deg,#f8fbfd,#fff);
+  box-shadow:0 4px 15px rgba(7,27,49,.045);
+}
 .benefits-track{
-  display:flex;
-  width:100%;
+  display:flex;width:100%;
   transition:transform .55s cubic-bezier(.22,.61,.36,1);
   will-change:transform;
 }
-
 .benefit{
-  flex:0 0 100%;
-  min-width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
-  padding:5px 8px;
+  flex:0 0 100%;min-width:100%;
+  display:flex;align-items:center;justify-content:center;
+  gap:13px;padding:5px 8px;
 }
-
 .benefit-icon{
-  flex:0 0 43px;
-  width:43px;
-  height:43px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  background:#eaf4f8;
-  color:var(--blue);
-  font-size:23px;
+  flex:0 0 43px;width:43px;height:43px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:12px;background:#eaf4f8;
+  color:var(--blue);font-size:23px;
 }
-
 .benefit-icon svg{
-  width:23px;
-  height:23px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  width:23px;height:23px;stroke:currentColor;fill:none;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
 }
-
-.benefit-copy{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-
-.benefit-copy strong{
-  color:var(--navy);
-  font-size:13px;
-  font-weight:900;
-  line-height:1.2;
-}
-
-.benefit-copy small{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.35;
-}
-
+.benefit-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.benefit-copy strong{color:var(--navy);font-size:13px;font-weight:900;line-height:1.2}
+.benefit-copy small{color:var(--muted);font-size:11px;line-height:1.35}
+.benefit.quality .benefit-icon{background:#fff3d9;color:#b47b19}
+.benefit.quality .benefit-copy strong{color:#956313;font-size:13.5px}
 .benefit-dots{
-  position:absolute;
-  bottom:6px;
-  left:50%;
+  position:absolute;bottom:6px;left:50%;
   transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:5px;
+  display:flex;align-items:center;gap:5px;
 }
-
 .benefit-dot{
-  width:5px;
-  height:5px;
-  padding:0;
-  border:0;
-  border-radius:10px;
-  background:#cbd6dd;
-  transition:all .3s ease;
+  width:5px;height:5px;padding:0;border:0;
+  border-radius:10px;background:#cbd6dd;transition:all .3s ease;
 }
-
-.benefit-dot.active{
-  width:17px;
-  background:var(--blue);
-}
+.benefit-dot.active{width:17px;background:var(--blue)}
 
 /* SOBRE */
 .about{
@@ -290,9 +269,9 @@ nav{padding:0 14px 11px}
 
 /* ACOMPANHAMENTO */
 .tracking-box{
-  max-width:540px;margin:20px auto 0;
-  padding:17px;border:1px solid var(--line);
-  border-radius:13px;background:#f9fbfc;text-align:left;
+  max-width:540px;margin:20px auto 0;padding:17px;
+  border:1px solid var(--line);border-radius:13px;
+  background:#f9fbfc;text-align:left;
 }
 .tracking-box label{
   display:block;margin-bottom:7px;color:var(--navy);
@@ -335,7 +314,22 @@ footer{
   background:#fff;color:var(--muted);text-align:center;font-size:12px;
 }
 footer strong{color:var(--navy);letter-spacing:1.5px}
-.developer{margin-top:10px;color:#9aa7b0;font-size:10px}
+.developer{
+  margin-top:13px;padding:13px 10px;
+  border:1px solid #dce5eb;border-radius:12px;
+  background:#f8fbfd;color:var(--navy);
+  font-size:11px;font-weight:bold;letter-spacing:1px;
+}
+.developer strong{
+  display:block;color:var(--navy);font-size:13px;
+  letter-spacing:1.5px;margin-bottom:5px;
+}
+.developer a{
+  display:inline-block;color:var(--blue);
+  font-size:12px;font-weight:900;letter-spacing:.5px;
+  text-decoration:none;
+}
+.developer a:hover{text-decoration:underline}
 
 /* BOTÕES FLUTUANTES */
 .float{
@@ -422,6 +416,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .benefit-icon{flex-basis:39px;width:39px;height:39px;font-size:21px}
   .benefit-copy strong{font-size:12px}
   .benefit-copy small{font-size:10px}
+  .video-card{flex-basis:245px;max-width:245px}
 }
 @media(max-width:390px){
   .brand{gap:4px}
@@ -460,7 +455,8 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   <nav aria-label="Navegação principal">
     <div class="navbar">
       <a href="#inicio"><span>⌂</span>Início</a>
-      <a href="#cardapio"><span>🦪</span>Cardápio</a>
+      <a href="#cardapio"><span>🦪</span>Ostras</a>
+      <a href="#videos"><span>▶</span>Vídeos</a>
       <a href="#sobre"><span>✦</span>Sobre</a>
     </div>
   </nav>
@@ -484,7 +480,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <div class="section-head">
       <div>
         <div class="section-kicker">Nossas ostras</div>
-        <h2>Nosso cardápio</h2>
+        <h2>Ostras disponíveis na casa</h2>
         <p>Escolha seus produtos e adicione ao pedido.</p>
       </div>
     </div>
@@ -493,17 +489,28 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
       <button class="cat active" data-filter="todos">🦪 Ostras</button>
     </div>
 
-    <div class="search">
-      <span class="search-icon">⌕</span>
-      <input id="search" type="search" placeholder="Buscar ostras..." aria-label="Buscar produtos">
-    </div>
-
     <div class="products-grid" id="cards"></div>
     <p class="carousel-hint">← Deslize para o lado para ver os produtos →</p>
   </section>
 
-  <!-- CARROSSEL DE BENEFÍCIOS -->
-  <section class="benefits" aria-label="Vantagens e serviços">
+  <!-- VÍDEOS DA LOJA -->
+  <section class="videos-section" id="videos">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Por dentro da nossa loja</div>
+        <h2>Vídeos e bastidores</h2>
+        <p>Acompanhe um pouco mais do nosso dia a dia.</p>
+      </div>
+    </div>
+
+    <div class="videos-track" id="videos-track">
+      <div class="video-loading">Carregando vídeos...</div>
+    </div>
+    <p class="carousel-hint" id="videos-hint">← Deslize para o lado para assistir aos vídeos →</p>
+  </section>
+
+  <!-- CARROSSEL DE SERVIÇOS E QUALIDADE -->
+  <section class="benefits" aria-label="Serviços e vantagens">
     <div class="benefits-track" id="benefits-track">
 
       <div class="benefit">
@@ -516,7 +523,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
           </svg>
         </span>
         <span class="benefit-copy">
-          <strong>Delivery disponível</strong>
+          <strong>Delivery</strong>
           <small>Receba seu pedido com praticidade.</small>
         </span>
       </div>
@@ -536,7 +543,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
         </span>
       </div>
 
-      <div class="benefit">
+      <div class="benefit quality">
         <span class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
@@ -621,7 +628,13 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 <footer>
   <strong>👑 O REI DAS OSTRAS</strong>
   <p style="margin-top:7px">Frescor, cuidado e sabor do mar.</p>
-  <div class="developer">Site desenvolvido por Design Nova Oficial</div>
+
+  <div class="developer">
+    <strong>DESENVOLVIDO POR DZ19 OFICIAL</strong>
+    <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener noreferrer">
+      @dz19oficial
+    </a>
+  </div>
 </footer>
 
 <div class="float">
@@ -712,6 +725,7 @@ const defaultProducts = [
 let products = [...defaultProducts];
 let cart = [];
 
+/* FORMATAÇÃO */
 const brl = value => Number(value).toLocaleString("pt-BR",{
   style:"currency",
   currency:"BRL"
@@ -772,7 +786,7 @@ function normalizeInstagram(value){
   }
 }
 
-/* CARROSSEL AUTOMÁTICO DE BENEFÍCIOS */
+/* CARROSSEL AUTOMÁTICO DE SERVIÇOS */
 (function(){
   const track = document.getElementById("benefits-track");
   const dots = Array.from(document.querySelectorAll(".benefit-dot"));
@@ -925,6 +939,143 @@ async function loadProducts(){
   }
 }
 
+/* CARREGAR VÍDEOS PUBLICADOS NO PAINEL */
+function getVideoEmbedURL(value){
+  if(!value) return null;
+
+  const url = safeImageURL(value);
+  if(!url) return null;
+
+  try{
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./,"");
+
+    if(host === "youtube.com" || host === "m.youtube.com"){
+      const videoId = parsed.searchParams.get("v");
+      if(videoId) return "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
+
+      if(parsed.pathname.startsWith("/embed/")){
+        return "https://www.youtube.com" + parsed.pathname;
+      }
+    }
+
+    if(host === "youtu.be"){
+      const videoId = parsed.pathname.replace(/^\/+/,"");
+      if(videoId) return "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
+    }
+
+    if(host === "youtube-nocookie.com" || host === "www.youtube-nocookie.com"){
+      return url;
+    }
+
+    return null;
+  }catch(error){
+    return null;
+  }
+}
+
+function renderVideos(videos){
+  const track = document.getElementById("videos-track");
+  const hint = document.getElementById("videos-hint");
+
+  if(!track) return;
+
+  if(!videos || !videos.length){
+    track.innerHTML = `
+      <div class="videos-empty">
+        <strong>Em breve teremos novidades por aqui! 🎥</strong><br>
+        Estamos preparando vídeos dos bastidores para você.
+      </div>
+    `;
+    if(hint) hint.style.display = "none";
+    return;
+  }
+
+  if(hint) hint.style.display = "block";
+
+  track.innerHTML = videos.map(video => {
+    const title = escapeHTML(video.title || "Bastidores da loja");
+    const videoURL = safeImageURL(video.video_url || video.url);
+    const embedURL = getVideoEmbedURL(videoURL);
+
+    if(!videoURL) return "";
+
+    let media = "";
+
+    if(embedURL){
+      media = `
+        <iframe
+          src="${escapeHTML(embedURL)}"
+          title="${title}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      `;
+    }else{
+      media = `
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          ${video.thumbnail_url ? 'poster="' + escapeHTML(safeImageURL(video.thumbnail_url)) + '"' : ""}
+        >
+          <source src="${escapeHTML(videoURL)}">
+          Seu navegador não conseguiu reproduzir este vídeo.
+        </video>
+      `;
+    }
+
+    return `
+      <article class="video-card">
+        <div class="video-frame">
+          ${media}
+        </div>
+        <div class="video-info">
+          <h3>${title}</h3>
+          <p>O Rei das Ostras • Bastidores</p>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  if(!track.innerHTML.trim()){
+    track.innerHTML = `
+      <div class="videos-empty">
+        Nenhum vídeo disponível no momento.
+      </div>
+    `;
+    if(hint) hint.style.display = "none";
+  }
+}
+
+async function loadVideos(){
+  const track = document.getElementById("videos-track");
+
+  try{
+    const {data,error} = await supabaseClient
+      .from("videos")
+      .select("*")
+      .eq("active",true)
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    renderVideos(data || []);
+  }catch(error){
+    console.error("Erro ao carregar vídeos:",error);
+
+    track.innerHTML = `
+      <div class="videos-empty">
+        <strong>Vídeos e bastidores</strong><br>
+        Em breve você poderá acompanhar nossos vídeos por aqui.
+      </div>
+    `;
+
+    document.getElementById("videos-hint").style.display = "none";
+  }
+}
+
 /* LINKS */
 function updateContactLinks(){
   const waNumber = normalizeWhatsApp(WHATSAPP);
@@ -936,19 +1087,13 @@ function updateContactLinks(){
   document.getElementById("contact-instagram").href = INSTAGRAM;
 }
 
-/* RENDERIZAR PRODUTOS - UMA ÚNICA CATEGORIA */
+/* RENDERIZAR PRODUTOS */
 function render(){
-  const term = document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR");
-
-  const shown = products.filter(product => {
-    const text = (product.name + " " + product.desc + " " + product.size).toLocaleLowerCase("pt-BR");
-    return text.includes(term);
-  });
-
+  const shown = products;
   const cards = document.getElementById("cards");
 
   if(!shown.length){
-    cards.innerHTML = '<p class="empty">Nenhum produto encontrado.</p>';
+    cards.innerHTML = '<p class="empty">Nenhuma ostra disponível no momento.</p>';
     return;
   }
 
@@ -997,8 +1142,6 @@ document.getElementById("cards").addEventListener("click",event => {
   const button = event.target.closest("[data-add-id]");
   if(button) add(button.dataset.addId);
 });
-
-document.getElementById("search").addEventListener("input",render);
 
 /* ATUALIZAR CARRINHO */
 function update(){
@@ -1267,7 +1410,8 @@ updateContactLinks();
 
 Promise.all([
   loadSettings(),
-  loadProducts()
+  loadProducts(),
+  loadVideos()
 ]);
 </script>
 
