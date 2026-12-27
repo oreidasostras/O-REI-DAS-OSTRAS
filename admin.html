@@ -470,8 +470,18 @@ button{cursor:pointer}
     <!-- CONFIGURAÇÕES -->
     <section id="tab-settings" class="hidden">
       <div class="panel">
-        <h2>Informações de contato</h2>
-        <p class="panel-desc">Configure os contatos usados nos botões do seu site.</p>
+        <h2>Informações da loja</h2>
+        <p class="panel-desc">
+          Atualize o endereço da loja e os contatos. Essas informações ficam salvas no Supabase.
+        </p>
+
+        <div class="field">
+          <label for="address">Endereço da loja</label>
+          <textarea id="address" placeholder="Digite o endereço completo da loja, com rua, número, bairro, cidade e referência..."></textarea>
+          <p class="help-text">
+            Esse é o endereço que poderá ser exibido no site público.
+          </p>
+        </div>
 
         <div class="field">
           <label for="whatsapp">WhatsApp com código do país e DDD</label>
@@ -918,9 +928,7 @@ async function deleteProduct(id){
   await loadProducts();
 }
 
-/* ==========================================
-   GERENCIAMENTO DE VÍDEOS
-========================================== */
+/* GERENCIAMENTO DE VÍDEOS */
 
 /* PRÉVIA DO ARQUIVO */
 document.getElementById("videoFile").addEventListener("change",event=>{
@@ -1354,27 +1362,30 @@ async function loadSettings(){
   const {data,error}=await supabaseClient
     .from("site_settings")
     .select("setting_key,setting_value")
-    .in("setting_key",["whatsapp","instagram"]);
+    .in("setting_key",["address","whatsapp","instagram"]);
 
   if(error){
     console.error(error);
+    showMessage("settingsMessage","Erro ao carregar configurações: "+error.message,"error");
     return;
   }
 
   const settings={};
   (data||[]).forEach(item=>settings[item.setting_key]=item.setting_value);
 
+  document.getElementById("address").value=settings.address||"";
   document.getElementById("whatsapp").value=settings.whatsapp||"";
   document.getElementById("instagram").value=settings.instagram||"";
 }
 
-/* SALVAR CONTATOS */
+/* SALVAR CONTATOS E ENDEREÇO */
 document.getElementById("saveSettingsButton").addEventListener("click",async()=>{
   const button=document.getElementById("saveSettingsButton");
   button.disabled=true;
   button.textContent="Salvando...";
 
   try{
+    const address=document.getElementById("address").value.trim();
     const whatsapp=document.getElementById("whatsapp").value.trim();
     const instagram=document.getElementById("instagram").value.trim();
 
@@ -1388,10 +1399,11 @@ document.getElementById("saveSettingsButton").addEventListener("click",async()=>
       if(!["https:","http:"].includes(url.protocol))throw new Error("Link do Instagram inválido.");
     }
 
+    await saveSetting("address",address);
     await saveSetting("whatsapp",whatsapp);
     await saveSetting("instagram",instagram);
 
-    showMessage("settingsMessage","Configurações salvas com sucesso!");
+    showMessage("settingsMessage","Endereço e configurações salvos com sucesso!");
 
   }catch(error){
     showMessage("settingsMessage",error.message,"error");
