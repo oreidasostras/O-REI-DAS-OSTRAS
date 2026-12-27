@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>O Rei das Ostras</title>
+
+<style>
+:root {
+  --black:#050505;
+  --panel:#111;
+  --red:#ed0018;
+  --gold:#ffd21a;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  padding-bottom:100px;
+}
+button,input{font:inherit}
+button,a{cursor:pointer}
+header{
+  background:#050505;
+  border-bottom:1px solid #252525;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.head{
+  max-width:1200px;
+  margin:auto;
+  min-height:95px;
+  padding:10px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.logo{
+  width:250px;
+  max-width:43%;
+  height:75px;
+  object-fit:contain;
+}
+.actions{display:flex;gap:8px}
+.pill{
+  border:1px solid #6d5720;
+  background:#111;
+  color:var(--gold);
+  border-radius:30px;
+  padding:12px;
+  font-size:12px;
+  font-weight:bold;
+  text-decoration:none;
+}
+.red{background:var(--red);color:white;border-color:var(--red)}
+nav{padding:0 14px 10px}
+.navbar{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-around;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:40px;
+  padding:11px 4px;
+}
+.navbar a{
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+}
+.navbar span{display:block;font-size:21px;margin-bottom:4px}
+.hero{
+  max-width:1200px;
+  margin:auto;
+  border-top:2px solid #d5ad24;
+  border-bottom:2px solid #d5ad24;
+}
+.hero img{width:100%;display:block}
+.hero-fallback{
+  min-height:330px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:radial-gradient(circle at center,#164a80,#020812 75%);
+}
+.hero-fallback h1{
+  font-size:clamp(38px,8vw,75px);
+  font-style:italic;
+  color:white;
+}
+.hero-fallback strong{color:var(--gold)}
+.wrap{max-width:1200px;margin:auto;padding:0 14px}
+.categories{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:20px 0 15px;
+}
+.cat{
+  flex:1;
+  min-width:120px;
+  border:1px solid #292929;
+  background:#111;
+  color:white;
+  border-radius:35px;
+  padding:14px 10px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+.cat.active{background:var(--red);border-color:var(--red)}
+.search{
+  display:flex;
+  align-items:center;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:16px;
+  padding:0 15px;
+  margin-bottom:24px;
+  height:58px;
+}
+.search span{font-size:25px;margin-right:12px}
+.search input{
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  width:100%;
+  font-size:16px;
+}
+.search input::placeholder{color:#777}
+.section-title{
+  font-size:21px;
+  margin:20px 0 15px;
+  border-left:5px solid var(--red);
+  padding-left:12px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.card{
+  position:relative;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:15px;
+  overflow:hidden;
+}
+.photo{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+  background:#102b4b;
+}
+.photo-placeholder{
+  height:160px;
+  display:grid;
+  place-items:center;
+  font-size:75px;
+  background:linear-gradient(135deg,#06172c,#17538a);
+}
+.tag{
+  position:absolute;
+  top:9px;
+  left:8px;
+  background:var(--gold);
+  color:#090909;
+  border-radius:20px;
+  padding:7px 9px;
+  font-size:10px;
+  font-weight:900;
+}
+.details{padding:11px 9px}
+.details h3{font-size:15px;margin-bottom:8px}
+.details p{
+  font-size:12px;
+  line-height:1.4;
+  color:#bbb;
+  min-height:35px;
+}
+.buyline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  margin-top:12px;
+}
+.price{
+  color:var(--gold);
+  font-size:17px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.add{
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:9px;
+  font-size:11px;
+  font-weight:bold;
+}
+.subsection{border-top:2px solid #333;margin-top:20px}
+.list-card{
+  margin:12px 0;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:13px;
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.list-card small{display:block;color:#aaa;margin-top:5px}
+.about{
+  margin:25px 0;
+  background:#101010;
+  border:1px solid #282828;
+  border-radius:15px;
+  padding:20px;
+  text-align:center;
+}
+.about h2{color:var(--gold);margin-bottom:8px}
+.about p{color:#bbb;font-size:13px;line-height:1.5}
+footer{
+  text-align:center;
+  border-top:1px solid #333;
+  padding:25px 15px;
+  color:#aaa;
+  font-size:12px;
+}
+footer strong{color:var(--gold)}
+.developer{margin-top:10px;color:#777;font-size:10px}
+.float{
+  position:fixed;
+  right:14px;
+  bottom:110px;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.float a{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+}
+.wa{background:#16a85a}
+.ig{background:#a43c87}
+.bottom-order{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:25;
+  padding:10px 14px;
+  background:#080808;
+  border-top:1px solid #333;
+}
+.order-btn{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:16px;
+  padding:19px 15px;
+  font-size:16px;
+  font-weight:900;
+}
+.modal-bg{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:50;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:#151515;
+  border:1px solid #393939;
+  border-radius:18px;
+  width:100%;
+  max-width:450px;
+  max-height:85vh;
+  overflow:auto;
+  padding:20px;
+}
+.modal h2{color:var(--gold);margin-bottom:15px}
+.cart-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #333;
+  font-size:13px;
+}
+.qty button{
+  background:#333;
+  color:white;
+  border:0;
+  padding:6px 10px;
+  border-radius:6px;
+}
+.modal label{
+  display:block;
+  margin:12px 0 5px;
+  font-size:12px;
+}
+.modal input{
+  width:100%;
+  padding:12px;
+  border:1px solid #444;
+  border-radius:9px;
+  background:#090909;
+  color:white;
+}
+.total{
+  display:flex;
+  justify-content:space-between;
+  color:var(--gold);
+  font-size:20px;
+  font-weight:bold;
+  padding:17px 0;
+}
+.send{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  margin-top:12px;
+}
+@media(max-width:520px){
+  .head{min-height:85px}
+  .logo{height:65px}
+  .pill{font-size:10px;padding:10px}
+  .navbar a{font-size:10px}
+  .navbar span{font-size:19px}
+  .photo,.photo-placeholder{height:125px}
+  .details{padding:9px 7px}
+  .details h3{font-size:13px}
+  .price{font-size:15px}
+  .add{padding:8px 7px;font-size:10px}
+}
+@media(max-width:360px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="head">
+    <img class="logo" src="assets/logo.png" alt="O Rei das Ostras">
+    <div class="actions">
+      <a class="pill" href="#acompanhar">📦 Acompanhar</a>
+      <a class="pill red" href="#cardapio">Fazer pedido →</a>
+    </div>
+  </div>
+
+  <nav>
+    <div class="navbar">
+      <a href="#inicio"><span>🏠</span>Início</a>
+      <a href="#cardapio"><span>🍴</span>Cardápio</a>
+      <a href="#delivery"><span>👑</span>Delivery</a>
+      <a href="#localizacao"><span>📍</span>Localização</a>
+      <a href="#contato"><span>📞</span>Contato</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <img src="assets/banner.png"
+       alt="O Rei das Ostras"
+       onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
+
+  <div class="hero-fallback" id="heroFallback" style="display:none">
+    <div>
+      <h1>O Rei das <strong>Ostras</strong></h1>
+      <p>Sabor único em cada mordida!</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="cardapio">
+
+  <div class="categories">
+    <button class="cat active" data-filter="todos">🦪 Todos</button>
+    <button class="cat" data-filter="Pequena">🦪 Pequena</button>
+    <button class="cat" data-filter="Média">🦪 Média</button>
+    <button class="cat" data-filter="Grande">🦪 Grande</button>
+  </div>
+
+  <div class="search">
+    <span>⌕</span>
+    <input id="search" placeholder="Buscar no cardápio..." type="search">
+  </div>
+
+  <h2 class="section-title">👑 DESTAQUES</h2>
+  <div class="cards" id="cards"></div>
+
+  <div class="subsection">
+    <h2 class="section-title">🦪 Pequena</h2>
+    <div id="small-list"></div>
+
+    <h2 class="section-title">🦪 Média</h2>
+    <div id="medium-list"></div>
+
+    <h2 class="section-title">🦪 Grande</h2>
+    <div id="large-list"></div>
+  </div>
+
+  <section class="about" id="delivery">
+    <h2>👑 O Rei das Ostras</h2>
+    <p>Sabor único em cada mordida! Escolha suas ostras e faça seu pedido.</p>
+  </section>
+
+  <section class="about" id="acompanhar">
+    <h2>📦 Acompanhar pedido</h2>
+    <p>O acompanhamento em tempo real será ativado na próxima etapa, com o painel da loja e a localização autorizada do entregador.</p>
+  </section>
+
+  <section class="about" id="localizacao">
+    <h2>📍 Localização</h2>
+    <p>Entre em contato pelo WhatsApp para confirmar a área de entrega.</p>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <strong>👑 O REI DAS OSTRAS</strong>
+  <p>Sabor único em cada mordida!</p>
+  <p>Instagram: @oreisdasostras</p>
+  <div class="developer">Site desenvolvido por Design Nova Oficial</div>
+</footer>
+
+<div class="float">
+  <a class="ig" href="https://instagram.com/oreisdasostras" target="_blank">◎</a>
+  <a class="wa" id="wa-float" href="#" target="_blank">◉</a>
+</div>
+
+<div class="bottom-order">
+  <button class="order-btn" onclick="openCart()">
+    <span>🛒 Meu Pedido (<b id="count">0</b>)</span>
+    <span id="bottom-total">R$ 0,00 →</span>
+  </button>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h2>🛒 Meu Pedido</h2>
+    <div id="cart-list"></div>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">R$ 0,00</span>
+    </div>
+
+    <label>Seu nome</label>
+    <input id="customer" placeholder="Nome completo">
+
+    <label>Endereço para entrega</label>
+    <input id="address" placeholder="Rua, número e bairro">
+
+    <button class="send" onclick="sendOrder()">
+      ENVIAR PEDIDO PELO WHATSAPP
+    </button>
+
+    <button class="send" style="background:#333" onclick="closeCart()">
+      CONTINUAR COMPRANDO
+    </button>
+  </div>
+</div>
+
+<script>
+const WHATSAPP = "5598999999999";
+// Troque pelo número verdadeiro da loja com DDI e DDD.
+
+const products = [
+  {
+    id:1,
+    name:"Ostra Pequena",
+    size:"Pequena",
+    price:25,
+    img:"assets/ostra-pequena.jpg",
+    desc:"Frescor e qualidade em cada detalhe."
+  },
+  {
+    id:2,
+    name:"Ostra Média",
+    size:"Média",
+    price:35,
+    img:"assets/ostra-media.jpg",
+    desc:"O equilíbrio perfeito entre sabor e tamanho."
+  },
+  {
+    id:3,
+    name:"Ostra Grande",
+    size:"Grande",
+    price:51,
+    img:"assets/ostra-grande.jpg",
+    desc:"Para quem busca o melhor."
+  }
+];
+
+let cart=[];
+let filter="todos";
+
+const brl = n => n.toLocaleString("pt-BR",{
+  style:"currency",
+  currency:"BRL"
+});
+
+function render(){
+  const term=document.getElementById("search").value.toLowerCase();
+
+  const shown=products.filter(p=>
+    (filter==="todos" || p.size===filter) &&
+    (p.name+" "+p.desc).toLowerCase().includes(term)
+  );
+
+  document.getElementById("cards").innerHTML=shown.map(p=>`
+    <article class="card">
+      <span class="tag">👑 DESTAQUE</span>
+
+      <img class="photo"
+        src="${p.img}"
+        alt="${p.name}"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+
+      <div class="photo-placeholder" style="display:none">🦪</div>
+
+      <div class="details">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+
+        <div class="buyline">
+          <span class="price">${brl(p.price)}</span>
+          <button class="add" onclick="add(${p.id})">
+            Adicionar +
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("") || "<p>Nenhum produto encontrado.</p>";
+
+  ["Pequena","Média","Grande"].forEach((size,i)=>{
+    const el=document.getElementById(
+      ["small-list","medium-list","large-list"][i]
+    );
+
+    el.innerHTML=products
+      .filter(p=>p.size===size)
+      .map(p=>`
+        <div class="list-card">
+          <div>
+            <strong>${p.name}</strong>
+            <small>${p.desc}</small>
+          </div>
+          <span class="price">${brl(p.price)}</span>
+        </div>
+      `).join("");
+  });
+}
+
+document.querySelectorAll(".cat").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    filter=btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("search").addEventListener("input",render);
+
+function add(id){
+  let p=cart.find(x=>x.id===id);
+
+  if(p)p.qty++;
+  else cart.push({...products.find(x=>x.id===id),qty:1});
+
+  update();
+}
+
+function update(){
+  let qty=cart.reduce((s,p)=>s+p.qty,0);
+  let total=cart.reduce((s,p)=>s+p.qty*p.price,0);
+
+  document.getElementById("count").textContent=qty;
+  document.getElementById("bottom-total").textContent=brl(total)+" →";
+  document.getElementById("total").textContent=brl(total);
+
+  document.getElementById("cart-list").innerHTML=cart.length
+    ? cart.map(p=>`
+      <div class="cart-row">
+        <span>${p.name}<br>${brl(p.price)} cada</span>
+        <span class="qty">
+          <button onclick="change(${p.id},-1)">−</button>
+          ${p.qty}
+          <button onclick="change(${p.id},1)">+</button>
+        </span>
+      </div>
+    `).join("")
+    : "Sua sacola está vazia.";
+}
+
+function change(id,n){
+  let p=cart.find(x=>x.id===id);
+  if(!p)return;
+
+  p.qty+=n;
+
+  if(p.qty<1){
+    cart=cart.filter(x=>x.id!==id);
+  }
+
+  update();
+}
+
+function openCart(){
+  document.getElementById("modal").classList.add("show");
+  update();
+}
+
+function closeCart(){
+  document.getElementById("modal").classList.remove("show");
+}
+
+function sendOrder(){
+  if(!cart.length){
+    alert("Adicione um produto primeiro.");
+    return;
+  }
+
+  const name=document.getElementById("customer").value.trim();
+  const address=document.getElementById("address").value.trim();
+
+  if(!name || !address){
+    alert("Preencha seu nome e endereço.");
+    return;
+  }
+
+  if(WHATSAPP==="5598999999999"){
+    alert("Configure o número de WhatsApp verdadeiro no código.");
+    return;
+  }
+
+  const total=cart.reduce((s,p)=>s+p.qty*p.price,0);
+
+  const lines=cart.map(p=>
+    `${p.name} — ${p.qty} x ${brl(p.price)} = ${brl(p.qty*p.price)}`
+  ).join("\n");
+
+  const code="REI-"+Math.floor(10000+Math.random()*90000);
+
+  const msg=`👑 *O REI DAS OSTRAS*
+Pedido: ${code}
+Cliente: ${name}
+Endereço: ${address}
+
+${lines}
+
+*Total: ${brl(total)}*`;
+
+  window.open(
+    "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),
+    "_blank"
+  );
+}
+
+document.getElementById("wa-float").href=
+  "https://wa.me/"+WHATSAPP;
+
+render();
+update();
+</script>
+
+</body>
+</html>
