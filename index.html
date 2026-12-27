@@ -83,6 +83,48 @@ header{
   font-size:13px;line-height:1.7;
 }
 
+/* ENDEREÇO EM DESTAQUE */
+.store-address{
+  display:none;
+  position:relative;
+  margin:18px auto 25px;
+  padding:18px 20px;
+  border:1px solid #cfe3ec;
+  border-radius:16px;
+  background:linear-gradient(120deg,#eef8fc,#ffffff);
+  box-shadow:0 7px 22px rgba(7,27,49,.07);
+  text-align:left;
+}
+.store-address.visible{display:flex;align-items:center;gap:15px}
+.address-icon{
+  flex:0 0 49px;width:49px;height:49px;
+  display:grid;place-items:center;
+  border-radius:14px;background:var(--navy);color:#fff;
+  font-size:25px;
+}
+.address-content{min-width:0;flex:1}
+.address-label{
+  margin-bottom:5px;color:var(--blue);
+  font-size:10px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.address-content h2{
+  margin-bottom:5px;color:var(--navy);
+  font-family:Georgia,serif;font-size:19px;
+}
+.address-content p{
+  color:#455b6b;font-size:13px;line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.address-map{
+  flex:0 0 auto;display:inline-flex;
+  align-items:center;justify-content:center;
+  padding:11px 14px;border-radius:30px;
+  background:var(--navy);color:#fff;
+  font-size:11px;font-weight:900;white-space:nowrap;
+}
+.address-map:hover{background:var(--blue)}
+
 /* SEÇÕES */
 .section-head{
   display:flex;align-items:end;justify-content:space-between;
@@ -399,6 +441,13 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .benefit-copy strong{font-size:12px}
   .benefit-copy small{font-size:10px}
   .video-card{flex-basis:245px;max-width:245px}
+
+  .store-address{padding:15px 13px}
+  .store-address.visible{gap:10px;flex-wrap:wrap}
+  .address-icon{flex-basis:42px;width:42px;height:42px;font-size:22px}
+  .address-content h2{font-size:17px}
+  .address-content p{font-size:12px}
+  .address-map{margin-left:52px;padding:10px 13px}
 }
 @media(max-width:390px){
   .brand{gap:4px}
@@ -445,6 +494,20 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <div class="eyebrow">Bem-vindo</div>
     <h2>Qualidade que vem do mar</h2>
     <p>Conheça nossas opções, escolha suas ostras e faça seu pedido de maneira simples e rápida.</p>
+  </section>
+
+  <!-- ENDEREÇO ATUALIZADO PELO PAINEL ADMINISTRATIVO -->
+  <section class="store-address" id="store-address">
+    <div class="address-icon">📍</div>
+    <div class="address-content">
+      <div class="address-label">Venha nos visitar</div>
+      <h2>Onde estamos</h2>
+      <p id="store-address-text"></p>
+    </div>
+    <a class="address-map" id="store-address-map"
+       href="#" target="_blank" rel="noopener">
+      Ver localização ↗
+    </a>
   </section>
 
   <section id="cardapio">
@@ -841,13 +904,37 @@ document.getElementById("site-logo").addEventListener("error",function(){
   document.getElementById("brand-fallback").style.display = "block";
 });
 
+/* ENDEREÇO DA LOJA */
+function updateStoreAddress(value){
+  const section = document.getElementById("store-address");
+  const addressText = document.getElementById("store-address-text");
+  const mapLink = document.getElementById("store-address-map");
+
+  const address = String(value || "").trim();
+
+  if(!address){
+    section.classList.remove("visible");
+    section.style.display = "none";
+    return;
+  }
+
+  addressText.textContent = address;
+
+  mapLink.href =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(address);
+
+  section.style.display = "flex";
+  section.classList.add("visible");
+}
+
 /* CONFIGURAÇÕES */
 async function loadSettings(){
   try{
     const {data,error} = await supabaseClient
       .from("site_settings")
       .select("setting_key,setting_value")
-      .in("setting_key",["logo","banner","whatsapp","instagram"]);
+      .in("setting_key",["logo","banner","whatsapp","instagram","address"]);
 
     if(error) throw error;
 
@@ -863,9 +950,12 @@ async function loadSettings(){
     }
 
     if(settings.instagram) INSTAGRAM = normalizeInstagram(settings.instagram);
+
+    updateStoreAddress(settings.address || "");
     updateContactLinks();
   }catch(error){
     console.error("Erro ao carregar configurações:",error);
+    updateStoreAddress("");
     updateContactLinks();
   }
 }
