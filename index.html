@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -130,7 +129,7 @@ nav{padding:0 14px 11px}
 }
 .search input::placeholder{color:#91a0aa}
 
-/* CARROSSEL */
+/* CARROSSEL DE PRODUTOS */
 .products-grid{
   display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
   padding:3px 2px 16px;scroll-snap-type:x mandatory;
@@ -175,18 +174,107 @@ nav{padding:0 14px 11px}
 .empty{padding:20px 0;color:var(--muted);font-size:13px}
 .carousel-hint{margin-top:1px;color:var(--muted);text-align:center;font-size:11px}
 
-/* BENEFÍCIOS */
+/* CARROSSEL COMPACTO DE BENEFÍCIOS */
 .benefits{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-  margin:30px 0;padding:19px 12px;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:#fff;
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  max-width:650px;
+  min-height:76px;
+  margin:23px auto;
+  padding:10px 14px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(110deg,#f8fbfd,#fff);
+  box-shadow:0 4px 15px rgba(7,27,49,.045);
 }
+
+.benefits-track{
+  display:flex;
+  width:100%;
+  transition:transform .55s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+
 .benefit{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  color:var(--navy);font-size:12px;line-height:1.4;text-align:left;
+  flex:0 0 100%;
+  min-width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:5px 8px;
 }
-.benefit-icon{color:var(--blue);font-size:24px}
+
+.benefit-icon{
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#eaf4f8;
+  color:var(--blue);
+  font-size:23px;
+}
+
+.benefit-icon svg{
+  width:23px;
+  height:23px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.benefit-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.benefit-copy strong{
+  color:var(--navy);
+  font-size:13px;
+  font-weight:900;
+  line-height:1.2;
+}
+
+.benefit-copy small{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.35;
+}
+
+.benefit-dots{
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.benefit-dot{
+  width:5px;
+  height:5px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:#cbd6dd;
+  transition:all .3s ease;
+}
+
+.benefit-dot.active{
+  width:17px;
+  background:var(--blue);
+}
 
 /* SOBRE */
 .about{
@@ -329,9 +417,11 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .details h3{font-size:16px}
   .price{font-size:17px}
   .add{padding:9px 11px;font-size:10px}
-  .benefits{gap:5px;padding:15px 4px}
-  .benefit{gap:5px;font-size:10px}
-  .benefit-icon{font-size:20px}
+  .benefits{min-height:72px;margin:19px auto;padding:9px 10px}
+  .benefit{gap:10px}
+  .benefit-icon{flex-basis:39px;width:39px;height:39px;font-size:21px}
+  .benefit-copy strong{font-size:12px}
+  .benefit-copy small{font-size:10px}
 }
 @media(max-width:390px){
   .brand{gap:4px}
@@ -343,6 +433,11 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .photo,.photo-placeholder{height:130px}
   .buyline{gap:5px}
   .add{padding:9px}
+  .benefits{min-height:69px;padding:8px 5px}
+  .benefit{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .benefits-track,.benefit-dot{transition:none}
 }
 </style>
 </head>
@@ -407,10 +502,74 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <p class="carousel-hint">← Deslize para o lado para ver os produtos →</p>
   </section>
 
-  <section class="benefits">
-    <div class="benefit"><span class="benefit-icon">🛵</span><span>Delivery<br>disponível</span></div>
-    <div class="benefit"><span class="benefit-icon">🛍</span><span>Retirada<br>no local</span></div>
-    <div class="benefit"><span class="benefit-icon">✓</span><span>Atendimento<br>com qualidade</span></div>
+  <!-- CARROSSEL DE BENEFÍCIOS -->
+  <section class="benefits" aria-label="Vantagens e serviços">
+    <div class="benefits-track" id="benefits-track">
+
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h11v11H3z"/>
+            <path d="M14 11h4l3 3v4h-7z"/>
+            <circle cx="7.5" cy="18" r="2"/>
+            <circle cx="17.5" cy="18" r="2"/>
+          </svg>
+        </span>
+        <span class="benefit-copy">
+          <strong>Delivery disponível</strong>
+          <small>Receba seu pedido com praticidade.</small>
+        </span>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10h18"/>
+            <path d="M5 10v10h14V10"/>
+            <path d="M3 10l2-6h14l2 6"/>
+            <path d="M9 20v-6h6v6"/>
+          </svg>
+        </span>
+        <span class="benefit-copy">
+          <strong>Retirada no local</strong>
+          <small>Faça seu pedido e combine a retirada.</small>
+        </span>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
+          </svg>
+        </span>
+        <span class="benefit-copy">
+          <strong>Qualidade em cada detalhe</strong>
+          <small>Cuidado e atenção em cada pedido.</small>
+        </span>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+            <path d="M8 2h8"/>
+          </svg>
+        </span>
+        <span class="benefit-copy">
+          <strong>Acompanhamento em tempo real</strong>
+          <small>Consulte as atualizações do seu pedido.</small>
+        </span>
+      </div>
+
+    </div>
+
+    <div class="benefit-dots" id="benefit-dots" aria-label="Selecionar benefício">
+      <button class="benefit-dot active" type="button" aria-label="Benefício 1"></button>
+      <button class="benefit-dot" type="button" aria-label="Benefício 2"></button>
+      <button class="benefit-dot" type="button" aria-label="Benefício 3"></button>
+      <button class="benefit-dot" type="button" aria-label="Benefício 4"></button>
+    </div>
   </section>
 
   <section class="about" id="sobre">
@@ -612,6 +771,81 @@ function normalizeInstagram(value){
     return "https://instagram.com/oreisdasostras";
   }
 }
+
+/* CARROSSEL AUTOMÁTICO DE BENEFÍCIOS */
+(function(){
+  const track = document.getElementById("benefits-track");
+  const dots = Array.from(document.querySelectorAll(".benefit-dot"));
+  const carousel = document.querySelector(".benefits");
+
+  if(!track || !dots.length || !carousel) return;
+
+  const total = dots.length;
+  let current = 0;
+  let timer = null;
+  let touchStartX = 0;
+
+  function showBenefit(index){
+    current = (index + total) % total;
+    track.style.transform = "translateX(-" + (current * 100) + "%)";
+
+    dots.forEach((dot,i) => {
+      dot.classList.toggle("active",i === current);
+      dot.setAttribute("aria-current",i === current ? "true" : "false");
+    });
+  }
+
+  function nextBenefit(){
+    showBenefit(current + 1);
+  }
+
+  function stopAuto(){
+    if(timer){
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAuto(){
+    stopAuto();
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      timer = setInterval(nextBenefit,3500);
+    }
+  }
+
+  dots.forEach((dot,index) => {
+    dot.addEventListener("click",() => {
+      showBenefit(index);
+      startAuto();
+    });
+  });
+
+  carousel.addEventListener("mouseenter",stopAuto);
+  carousel.addEventListener("mouseleave",startAuto);
+  carousel.addEventListener("focusin",stopAuto);
+  carousel.addEventListener("focusout",startAuto);
+
+  carousel.addEventListener("touchstart",event => {
+    touchStartX = event.changedTouches[0].clientX;
+  },{passive:true});
+
+  carousel.addEventListener("touchend",event => {
+    const difference = event.changedTouches[0].clientX - touchStartX;
+
+    if(Math.abs(difference) > 40){
+      showBenefit(difference < 0 ? current + 1 : current - 1);
+      startAuto();
+    }
+  },{passive:true});
+
+  document.addEventListener("visibilitychange",() => {
+    if(document.hidden) stopAuto();
+    else startAuto();
+  });
+
+  showBenefit(0);
+  startAuto();
+})();
 
 /* IMAGENS */
 function applyImage(elementId,url){
