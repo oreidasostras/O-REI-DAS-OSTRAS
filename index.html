@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,418 +6,558 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b31">
 <meta name="description" content="O Rei das Ostras — frescor, qualidade e sabor do mar.">
-<title>O Rei das Ostras | Sabor do Mar</title>
+<title>O Rei das Ostras | Cardápio</title>
 
 <style>
 :root{
   --navy:#071b31;
   --navy2:#0b2946;
-  --navy3:#123a5d;
+  --navy3:#123b5d;
   --blue:#167da0;
-  --aqua:#58c6d2;
-  --white:#f8fbff;
-  --muted:#b9c9d8;
-  --gold:#d9bd78;
-  --line:rgba(218,235,248,.14);
-  --shadow:0 18px 45px rgba(0,0,0,.24);
+  --aqua:#63c9d5;
+  --white:#ffffff;
+  --soft:#eaf4fa;
+  --muted:#b9cbd9;
+  --gold:#d8bd79;
+  --line:rgba(255,255,255,.13);
+  --shadow:0 12px 30px rgba(0,0,0,.22);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:140px}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:130px;
+}
+
 body{
   background:var(--navy);
   color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
-  padding-bottom:90px;
+  padding-bottom:88px;
 }
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer}
+
+button,input{
+  font:inherit;
+}
+
+button,a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+/* CABEÇALHO */
 
 header{
   position:sticky;
   top:0;
-  z-index:20;
-  background:rgba(5,22,40,.97);
-  backdrop-filter:blur(14px);
+  z-index:30;
+  background:rgba(5,21,38,.97);
   border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
 }
+
 .head{
   max-width:1180px;
   min-height:78px;
-  padding:10px 18px;
   margin:auto;
+  padding:9px 17px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:14px;
+  gap:12px;
 }
+
 .brand{
   display:flex;
   align-items:center;
-  gap:12px;
   min-width:0;
 }
+
 .logo{
   width:190px;
-  max-width:42vw;
+  max-width:43vw;
   height:58px;
   object-fit:contain;
   object-position:left center;
 }
+
 .brand-fallback{
   display:none;
   font-family:Georgia,serif;
-  font-weight:bold;
   font-size:20px;
+  font-weight:bold;
   color:white;
 }
-.actions{display:flex;gap:8px;align-items:center}
+
+.head-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
 .pill{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  border:1px solid rgba(88,198,210,.45);
-  background:transparent;
-  color:white;
-  border-radius:30px;
   padding:11px 15px;
+  border:1px solid rgba(99,201,213,.5);
+  border-radius:30px;
+  color:white;
   font-size:12px;
-  font-weight:800;
+  font-weight:bold;
   white-space:nowrap;
 }
+
 .pill.primary{
   background:var(--blue);
   border-color:var(--blue);
 }
-nav{padding:0 14px 12px}
+
+nav{
+  padding:0 14px 11px;
+}
+
 .navbar{
   max-width:1180px;
   margin:auto;
   display:flex;
   justify-content:space-around;
+  align-items:center;
   gap:5px;
-  background:var(--navy2);
+  padding:10px 6px;
   border:1px solid var(--line);
   border-radius:40px;
-  padding:10px 6px;
+  background:var(--navy2);
 }
+
 .navbar a{
+  flex:1;
   text-align:center;
-  color:#eaf5fc;
+  color:#edf7fc;
   font-size:11px;
-  font-weight:700;
+  font-weight:bold;
 }
+
 .navbar span{
   display:block;
-  font-size:19px;
   margin-bottom:3px;
+  color:var(--aqua);
+  font-size:19px;
 }
+
+/* FOTO PRINCIPAL */
 
 .hero{
   max-width:1180px;
-  margin:18px auto 0;
+  margin:15px auto 0;
   padding:0 14px;
 }
+
 .hero-inner{
-  min-height:380px;
+  min-height:365px;
   position:relative;
   overflow:hidden;
-  border:1px solid rgba(88,198,210,.28);
-  border-radius:24px;
-  background:
-    linear-gradient(115deg,rgba(4,20,37,.95),rgba(7,40,67,.72)),
-    url("assets/banner.png") center/cover no-repeat;
   display:flex;
   align-items:center;
-  padding:clamp(26px,6vw,70px);
+  border:1px solid rgba(99,201,213,.25);
+  border-radius:20px;
+  background:var(--navy2);
   box-shadow:var(--shadow);
 }
-.hero-inner:after{
-  content:"";
+
+/* 
+  FUTURO PAINEL ADMIN:
+  A imagem principal poderá ser trocada alterando o src de #hero-image.
+*/
+
+.hero-image{
   position:absolute;
-  width:340px;
-  height:340px;
-  border:1px solid rgba(88,198,210,.22);
-  border-radius:50%;
-  right:-90px;
-  bottom:-190px;
-  box-shadow:
-    0 0 0 28px rgba(88,198,210,.04),
-    0 0 0 58px rgba(88,198,210,.03);
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
 }
-.hero-copy{position:relative;z-index:1;max-width:620px}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    rgba(4,19,35,.94) 0%,
+    rgba(4,25,45,.79) 48%,
+    rgba(4,25,45,.16) 100%
+  );
+}
+
+.hero-copy{
+  position:relative;
+  z-index:2;
+  max-width:590px;
+  padding:clamp(25px,5vw,55px);
+}
+
 .eyebrow{
   color:var(--aqua);
   font-size:11px;
   font-weight:900;
-  letter-spacing:.22em;
+  letter-spacing:2px;
   text-transform:uppercase;
-  margin-bottom:14px;
+  margin-bottom:13px;
 }
+
 .hero h1{
   font-family:Georgia,serif;
-  font-size:clamp(38px,7vw,70px);
-  line-height:1.02;
-  letter-spacing:-.035em;
+  font-size:clamp(38px,7vw,68px);
+  line-height:1.03;
   margin-bottom:15px;
 }
-.hero h1 em{color:var(--aqua);font-style:normal}
+
+.hero h1 em{
+  color:var(--aqua);
+  font-style:normal;
+}
+
 .hero p{
-  max-width:470px;
-  color:#d1e0eb;
+  max-width:440px;
+  color:#e0edf5;
   font-size:15px;
   line-height:1.7;
 }
-.hero-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:24px;
-}
-.hero-actions a{
-  padding:13px 19px;
+
+.hero-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:23px;
+  padding:14px 23px;
   border-radius:30px;
-  font-size:12px;
+  background:var(--aqua);
+  color:#062039;
+  font-size:13px;
   font-weight:900;
 }
-.cta{background:var(--aqua);color:#052039}
-.ghost{border:1px solid rgba(255,255,255,.35);color:white}
 
-.wrap{max-width:1180px;margin:auto;padding:0 16px}
-.intro{padding:38px 0 10px;text-align:center}
-.intro .eyebrow{margin-bottom:8px}
+/* CONTEÚDO */
+
+.wrap{
+  max-width:1180px;
+  margin:auto;
+  padding:0 16px;
+}
+
+.intro{
+  padding:32px 0 12px;
+  text-align:center;
+}
+
+.intro .eyebrow{
+  margin-bottom:8px;
+}
+
 .intro h2{
-  font:bold clamp(25px,4vw,36px) Georgia,serif;
+  font-family:Georgia,serif;
+  font-size:clamp(25px,4vw,35px);
   margin-bottom:9px;
 }
+
 .intro p{
+  max-width:600px;
+  margin:auto;
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
-  max-width:650px;
-  margin:auto;
 }
+
+/* CARDÁPIO */
+
 .section-head{
   display:flex;
-  justify-content:space-between;
   align-items:end;
+  justify-content:space-between;
   gap:12px;
-  margin:30px 0 16px;
+  margin:25px 0 15px;
 }
-.section-head h2{font:bold 25px Georgia,serif}
-.section-head p{color:var(--muted);font-size:12px;margin-top:5px}
+
 .section-kicker{
-  font-size:10px;
   color:var(--aqua);
+  font-size:10px;
   font-weight:900;
-  letter-spacing:.16em;
+  letter-spacing:1.5px;
   text-transform:uppercase;
-  margin-bottom:5px;
+  margin-bottom:6px;
 }
+
+.section-head h2{
+  font-family:Georgia,serif;
+  font-size:25px;
+}
+
+.section-head p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
 .categories{
   display:flex;
   gap:9px;
   overflow-x:auto;
-  padding:4px 0 14px;
+  padding:4px 0 13px;
+  scrollbar-width:none;
 }
+
+.categories::-webkit-scrollbar{
+  display:none;
+}
+
 .cat{
   flex:0 0 auto;
+  padding:11px 19px;
   border:1px solid var(--line);
-  background:#0c2945;
-  color:#eaf5fc;
   border-radius:30px;
-  padding:11px 17px;
+  background:var(--navy2);
+  color:white;
   font-size:12px;
-  font-weight:800;
+  font-weight:bold;
 }
+
 .cat.active{
   background:var(--aqua);
   color:#062039;
   border-color:var(--aqua);
 }
+
 .search{
+  height:50px;
   display:flex;
   align-items:center;
-  gap:10px;
-  background:#0b2946;
+  gap:11px;
+  padding:0 15px;
+  margin:2px 0 19px;
   border:1px solid var(--line);
   border-radius:14px;
-  padding:0 15px;
-  margin:2px 0 20px;
-  height:52px;
+  background:#0b2946;
 }
-.search span{font-size:22px;color:var(--aqua)}
+
+.search-icon{
+  color:var(--aqua);
+  font-size:22px;
+}
+
 .search input{
-  background:transparent;
+  width:100%;
   border:0;
   outline:0;
+  background:transparent;
   color:white;
-  width:100%;
   font-size:14px;
 }
-.search input::placeholder{color:#8ea6b9}
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+.search input::placeholder{
+  color:#91aabd;
 }
+
+/* CARROSSEL DE PRODUTOS */
+
+.carousel-area{
+  position:relative;
+}
+
+.products-grid{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:3px 2px 16px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:var(--blue) transparent;
+}
+
+.products-grid::-webkit-scrollbar{
+  height:5px;
+}
+
+.products-grid::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.06);
+  border-radius:10px;
+}
+
+.products-grid::-webkit-scrollbar-thumb{
+  background:var(--blue);
+  border-radius:10px;
+}
+
 .card{
   position:relative;
-  background:linear-gradient(180deg,#10314f,#0b2741);
-  border:1px solid var(--line);
-  border-radius:18px;
+  flex:0 0 255px;
+  max-width:255px;
   overflow:hidden;
-  box-shadow:0 9px 24px rgba(0,0,0,.13);
-  transition:transform .2s,border-color .2s;
+  scroll-snap-align:start;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#0b2946;
+  box-shadow:0 7px 20px rgba(0,0,0,.15);
 }
-.card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(88,198,210,.5);
-}
-.photo,.photo-placeholder{
-  width:100%;
-  height:220px;
-  object-fit:cover;
+
+.photo{
   display:block;
-  background:#123a5d;
+  width:100%;
+  height:165px;
+  object-fit:cover;
+  background:#123b5d;
 }
+
 .photo-placeholder{
-  display:grid;
-  place-items:center;
-  font-size:76px;
+  display:none;
+  width:100%;
+  height:165px;
+  align-items:center;
+  justify-content:center;
   background:linear-gradient(135deg,#0b2946,#176080);
+  font-size:65px;
 }
+
 .tag{
   position:absolute;
-  top:12px;
-  left:12px;
-  background:var(--gold);
-  color:#10253a;
-  border-radius:30px;
+  top:10px;
+  left:10px;
   padding:7px 11px;
+  border-radius:30px;
+  background:var(--aqua);
+  color:#062039;
   font-size:9px;
   font-weight:900;
-  letter-spacing:.08em;
 }
-.details{padding:16px}
+
+.details{
+  padding:14px;
+}
+
 .details h3{
-  font:bold 19px Georgia,serif;
-  margin-bottom:8px;
+  font-family:Georgia,serif;
+  font-size:18px;
+  margin-bottom:7px;
 }
+
 .details p{
-  font-size:12px;
-  line-height:1.55;
+  min-height:36px;
   color:var(--muted);
-  min-height:37px;
+  font-size:12px;
+  line-height:1.5;
 }
+
 .buyline{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  margin-top:16px;
+  margin-top:14px;
 }
+
 .price{
-  color:#f0d99d;
+  color:#dff8ff;
   font-size:19px;
   font-weight:900;
   white-space:nowrap;
 }
+
 .add{
-  background:var(--aqua);
-  color:#062039;
+  padding:10px 13px;
   border:0;
   border-radius:30px;
-  padding:10px 13px;
+  background:var(--aqua);
+  color:#062039;
   font-size:11px;
   font-weight:900;
 }
-.empty{grid-column:1/-1;color:var(--muted);padding:20px 0}
 
-.subsection{
-  border-top:1px solid var(--line);
-  margin-top:34px;
-  padding-top:8px;
+.add:active{
+  transform:scale(.96);
 }
-.list-card{
-  margin:10px 0;
-  background:#0c2945;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:15px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-.list-card strong{font-size:14px}
-.list-card small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:11px;
-}
-.list-card .price{font-size:16px}
 
-.media-section{margin:42px 0}
-.media-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-}
-.media-card{
-  background:#0c2945;
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-}
-.media-card video{
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  object-fit:cover;
-  background:#06182a;
-}
-.media-caption{padding:13px 15px}
-.media-caption strong{font:bold 16px Georgia,serif}
-.media-caption p{
-  font-size:11px;
+.empty{
+  padding:20px 0;
   color:var(--muted);
-  margin-top:5px;
-  line-height:1.5;
+  font-size:13px;
 }
-.media-empty{
-  border:1px dashed rgba(88,198,210,.35);
-  border-radius:18px;
-  padding:26px;
+
+.carousel-hint{
+  margin-top:1px;
+  color:#91aabd;
   text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
+  font-size:11px;
 }
+
+/* INFORMAÇÕES */
+
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:30px 0;
+  padding:19px 12px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.benefit{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#eaf5fc;
+  font-size:12px;
+  line-height:1.4;
+  text-align:left;
+}
+
+.benefit-icon{
+  color:var(--aqua);
+  font-size:24px;
+}
+
+/* SOBRE E CONTATO */
 
 .about{
-  margin:35px 0;
+  margin:28px 0;
+  padding:27px 20px;
+  border:1px solid var(--line);
+  border-radius:17px;
   background:linear-gradient(130deg,#0d3454,#0a243e);
-  border:1px solid rgba(88,198,210,.2);
-  border-radius:20px;
-  padding:28px;
   text-align:center;
 }
+
 .about h2{
-  font:bold 25px Georgia,serif;
   color:var(--aqua);
+  font-family:Georgia,serif;
+  font-size:25px;
   margin-bottom:10px;
 }
+
 .about p{
-  color:#c5d5e2;
+  max-width:650px;
+  margin:auto;
+  color:#d0e0eb;
   font-size:13px;
   line-height:1.7;
-  max-width:690px;
-  margin:auto;
 }
+
 .contact-links{
   display:flex;
   justify-content:center;
@@ -424,178 +565,336 @@ nav{padding:0 14px 12px}
   flex-wrap:wrap;
   margin-top:17px;
 }
+
 .contact-links a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 17px;
   border:1px solid var(--line);
   border-radius:30px;
-  padding:10px 15px;
   font-size:12px;
-  font-weight:800;
+  font-weight:bold;
 }
 
+.contact-links svg{
+  width:19px;
+  height:19px;
+}
+
+/* RODAPÉ */
+
 footer{
-  text-align:center;
+  padding:26px 15px;
   border-top:1px solid var(--line);
-  padding:27px 15px;
   color:#9fb4c6;
+  text-align:center;
   font-size:12px;
 }
-footer strong{color:var(--aqua);letter-spacing:.1em}
-.developer{margin-top:10px;color:#71899e;font-size:10px}
+
+footer strong{
+  color:var(--aqua);
+  letter-spacing:1.5px;
+}
+
+.developer{
+  margin-top:10px;
+  color:#71899e;
+  font-size:10px;
+}
+
+/* BOTÕES FLUTUANTES */
 
 .float{
   position:fixed;
   right:14px;
   bottom:105px;
-  z-index:18;
+  z-index:20;
   display:flex;
   flex-direction:column;
   gap:9px;
 }
+
 .float a{
-  width:43px;
-  height:43px;
-  border-radius:50%;
+  width:45px;
+  height:45px;
   display:grid;
   place-items:center;
+  border-radius:50%;
   color:white;
-  font-size:19px;
   box-shadow:0 5px 15px #0005;
 }
-.wa{background:#159b65}
-.ig{background:#a43c87}
+
+.float svg{
+  width:23px;
+  height:23px;
+}
+
+.wa{
+  background:#159b65;
+}
+
+.ig{
+  background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+/* BARRA DO PEDIDO */
 
 .bottom-order{
   position:fixed;
+  right:0;
   bottom:0;
   left:0;
-  right:0;
   z-index:25;
   padding:10px 14px;
-  background:rgba(5,22,40,.97);
   border-top:1px solid var(--line);
+  background:rgba(5,22,40,.97);
   backdrop-filter:blur(12px);
 }
+
 .order-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
   max-width:1150px;
   margin:auto;
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+  padding:15px 18px;
+  border:0;
+  border-radius:13px;
   background:var(--aqua);
   color:#062039;
-  border:0;
-  border-radius:14px;
-  padding:16px 18px;
   font-size:15px;
   font-weight:900;
 }
 
+/* CARRINHO */
+
 .modal-bg{
-  display:none;
   position:fixed;
   inset:0;
-  background:#000b;
-  z-index:50;
+  z-index:60;
+  display:none;
   align-items:center;
   justify-content:center;
   padding:15px;
+  background:#000b;
 }
-.modal-bg.show{display:flex}
+
+.modal-bg.show{
+  display:flex;
+}
+
 .modal{
-  background:#0d2945;
-  border:1px solid rgba(88,198,210,.35);
-  border-radius:19px;
   width:100%;
   max-width:460px;
   max-height:88vh;
   overflow:auto;
   padding:21px;
+  border:1px solid rgba(99,201,213,.35);
+  border-radius:18px;
+  background:#0d2945;
   box-shadow:var(--shadow);
 }
+
 .modal h2{
-  font:bold 24px Georgia,serif;
-  color:var(--aqua);
   margin-bottom:15px;
+  color:var(--aqua);
+  font-family:Georgia,serif;
+  font-size:24px;
 }
+
 .cart-row{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:10px;
   padding:13px 0;
   border-bottom:1px solid var(--line);
   font-size:12px;
 }
-.qty{display:flex;align-items:center;gap:9px}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
 .qty button{
+  padding:7px 11px;
+  border:0;
+  border-radius:7px;
   background:#1a4566;
   color:white;
-  border:0;
-  padding:7px 11px;
-  border-radius:7px;
 }
+
 .modal label{
   display:block;
   margin:13px 0 6px;
-  font-size:12px;
   color:#d6e5ef;
+  font-size:12px;
 }
+
 .modal input{
   width:100%;
   padding:12px;
   border:1px solid var(--line);
   border-radius:9px;
+  outline:none;
   background:#071b31;
   color:white;
-  outline:none;
 }
+
 .total{
   display:flex;
   justify-content:space-between;
-  color:#f0d99d;
+  padding:17px 0;
+  color:#dff8ff;
   font-size:19px;
   font-weight:bold;
-  padding:17px 0;
 }
+
 .send{
   width:100%;
+  margin-top:11px;
+  padding:14px;
   border:0;
   border-radius:10px;
-  padding:14px;
   background:var(--aqua);
   color:#062039;
   font-weight:900;
-  margin-top:11px;
-}
-.send.secondary{
-  background:#173b59;
-  color:white;
-  border:1px solid var(--line);
 }
 
-@media(max-width:700px){
-  .head{min-height:73px;padding:8px 12px}
-  .logo{height:49px}
-  .pill{font-size:10px;padding:9px 11px}
-  .navbar{border-radius:15px}
-  .navbar a{font-size:10px}
-  .navbar span{font-size:17px}
-  .hero-inner{min-height:330px;border-radius:18px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .photo,.photo-placeholder{height:155px}
-  .details{padding:12px}
-  .details h3{font-size:16px}
-  .details p{font-size:11px}
-  .price{font-size:16px}
-  .add{padding:9px 10px;font-size:10px}
-  .media-grid{grid-template-columns:1fr}
-  .section-head h2{font-size:22px}
+.send.secondary{
+  border:1px solid var(--line);
+  background:#173b59;
+  color:white;
 }
+
+/* CELULAR */
+
+@media(max-width:700px){
+  .head{
+    min-height:70px;
+    padding:8px 11px;
+  }
+
+  .logo{
+    height:48px;
+  }
+
+  .pill{
+    padding:9px 11px;
+    font-size:10px;
+  }
+
+  .hero{
+    margin-top:11px;
+  }
+
+  .hero-inner{
+    min-height:320px;
+    border-radius:15px;
+  }
+
+  .hero-copy{
+    padding:25px 21px;
+  }
+
+  .hero p{
+    max-width:310px;
+    font-size:13px;
+  }
+
+  .navbar a{
+    font-size:9px;
+  }
+
+  .navbar span{
+    font-size:17px;
+  }
+
+  .card{
+    flex-basis:220px;
+    max-width:220px;
+  }
+
+  .photo,
+  .photo-placeholder{
+    height:140px;
+  }
+
+  .details{
+    padding:12px;
+  }
+
+  .details h3{
+    font-size:16px;
+  }
+
+  .price{
+    font-size:17px;
+  }
+
+  .add{
+    padding:9px 11px;
+    font-size:10px;
+  }
+
+  .benefits{
+    gap:5px;
+    padding:15px 4px;
+  }
+
+  .benefit{
+    gap:5px;
+    font-size:10px;
+  }
+
+  .benefit-icon{
+    font-size:20px;
+  }
+}
+
 @media(max-width:390px){
-  .cards{grid-template-columns:1fr}
-  .photo,.photo-placeholder{height:220px}
-  .actions .pill:first-child{display:none}
+  .brand{
+    gap:4px;
+  }
+
+  .logo{
+    max-width:37vw;
+  }
+
+  .pill{
+    padding:8px;
+    font-size:9px;
+  }
+
+  .navbar{
+    padding:9px 2px;
+  }
+
+  .navbar a{
+    font-size:8px;
+  }
+
+  .card{
+    flex-basis:205px;
+    max-width:205px;
+  }
+
+  .photo,
+  .photo-placeholder{
+    height:130px;
+  }
+
+  .buyline{
+    gap:5px;
+  }
+
+  .add{
+    padding:9px;
+  }
 }
 </style>
 </head>
@@ -604,35 +903,54 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
 
 <header>
   <div class="head">
-    <a class="brand" href="#inicio" aria-label="O Rei das Ostras">
+
+    <a class="brand" href="#inicio" aria-label="O Rei das Ostras - início">
       <img
         class="logo"
+        id="site-logo"
         src="assets/logo.png"
         alt="O Rei das Ostras"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        onerror="this.style.display='none';document.getElementById('brand-fallback').style.display='block'"
       >
-      <span class="brand-fallback">👑 O REI DAS OSTRAS</span>
+      <span class="brand-fallback" id="brand-fallback">O REI DAS OSTRAS</span>
     </a>
 
-    <div class="actions">
-      <a class="pill" href="#contato">Contato</a>
-      <a class="pill primary" href="#cardapio">Fazer pedido</a>
+    <div class="head-actions">
+      <a class="pill" href="#sobre">Nossa qualidade</a>
+      <a class="pill primary" href="#cardapio">Fazer pedido →</a>
     </div>
+
   </div>
 
-  <nav>
+  <nav aria-label="Navegação principal">
     <div class="navbar">
       <a href="#inicio"><span>⌂</span>Início</a>
       <a href="#cardapio"><span>🦪</span>Cardápio</a>
-      <a href="#rotina"><span>▶</span>Bastidores</a>
       <a href="#sobre"><span>✦</span>Sobre</a>
       <a href="#contato"><span>☎</span>Contato</a>
     </div>
   </nav>
 </header>
 
+<!-- DESTAQUE PRINCIPAL -->
 <section class="hero" id="inicio">
   <div class="hero-inner">
+
+    <!--
+      ESTA É A FOTO PRINCIPAL DO SITE.
+      Futuramente o painel administrativo poderá trocar este arquivo.
+      Arquivo atual: assets/banner.png
+    -->
+
+    <img
+      class="hero-image"
+      id="hero-image"
+      src="assets/banner.png"
+      alt="Ostras frescas do Rei das Ostras"
+    >
+
+    <div class="hero-overlay"></div>
+
     <div class="hero-copy">
       <div class="eyebrow">Frescor • Cuidado • Sabor do mar</div>
 
@@ -640,14 +958,14 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
 
       <p>
         O sabor do mar com cuidado em cada detalhe.
-        Conheça nossas opções e escolha suas ostras favoritas.
+        Escolha suas ostras favoritas e faça seu pedido.
       </p>
 
-      <div class="hero-actions">
-        <a class="cta" href="#cardapio">Conhecer o cardápio</a>
-        <a class="ghost" href="#rotina">Ver nossos bastidores</a>
-      </div>
+      <a class="hero-button" href="#cardapio">
+        VER CARDÁPIO →
+      </a>
     </div>
+
   </div>
 </section>
 
@@ -657,18 +975,19 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
     <div class="eyebrow">Bem-vindo</div>
     <h2>Qualidade que vem do mar</h2>
     <p>
-      Conheça nossas ostras, veja um pouco do cuidado na preparação
-      e escolha a opção ideal para você.
+      Conheça nossas opções, escolha o tamanho ideal
+      e peça suas ostras de maneira simples e rápida.
     </p>
   </section>
 
+  <!-- CARDÁPIO -->
   <section id="cardapio">
 
     <div class="section-head">
       <div>
         <div class="section-kicker">Escolha a sua</div>
         <h2>Nosso cardápio</h2>
-        <p>Selecione o tamanho e adicione ao seu pedido.</p>
+        <p>Arraste para o lado e conheça nossos produtos.</p>
       </div>
     </div>
 
@@ -680,79 +999,83 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
     </div>
 
     <div class="search">
-      <span>⌕</span>
+      <span class="search-icon">⌕</span>
       <input
         id="search"
         type="search"
-        placeholder="Buscar no cardápio..."
-        aria-label="Buscar no cardápio"
+        placeholder="Buscar ostras..."
+        aria-label="Buscar produtos"
       >
     </div>
 
-    <div class="cards" id="cards"></div>
-
-    <div class="subsection">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Mais detalhes</div>
-          <h2>Opções e tamanhos</h2>
-        </div>
-      </div>
-
-      <h3 class="section-kicker">Ostras pequenas</h3>
-      <div id="small-list"></div>
-
-      <h3 class="section-kicker" style="margin-top:22px">Ostras médias</h3>
-      <div id="medium-list"></div>
-
-      <h3 class="section-kicker" style="margin-top:22px">Ostras grandes</h3>
-      <div id="large-list"></div>
+    <!-- CARROSSEL HORIZONTAL -->
+    <div class="carousel-area">
+      <div class="products-grid" id="cards"></div>
     </div>
+
+    <p class="carousel-hint">
+      ← Deslize para o lado para ver os produtos →
+    </p>
+
   </section>
 
-  <section class="media-section" id="rotina">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Por trás de cada detalhe</div>
-        <h2>Nossa rotina</h2>
-        <p>Um pouco do cuidado e da preparação das nossas ostras.</p>
-      </div>
+  <!-- INFORMAÇÕES DE ENTREGA -->
+  <section class="benefits">
+
+    <div class="benefit">
+      <span class="benefit-icon">🛵</span>
+      <span>Delivery<br>disponível</span>
     </div>
 
-    <div class="media-grid" id="video-gallery">
-      <div class="media-empty">
-        Os vídeos da nossa rotina serão publicados aqui em breve.
-      </div>
+    <div class="benefit">
+      <span class="benefit-icon">🛍</span>
+      <span>Retirada<br>no local</span>
     </div>
+
+    <div class="benefit">
+      <span class="benefit-icon">✓</span>
+      <span>Atendimento<br>com qualidade</span>
+    </div>
+
   </section>
 
+  <!-- SOBRE -->
   <section class="about" id="sobre">
     <h2>O Rei das Ostras</h2>
     <p>
-      Nosso compromisso é valorizar o sabor do mar e o cuidado
-      em cada etapa. Escolha suas ostras e faça seu pedido com a gente!
+      Nosso compromisso é valorizar o sabor do mar
+      e o cuidado em cada etapa. Escolha suas ostras
+      e faça seu pedido com a gente!
     </p>
   </section>
 
+  <!-- CONTATO -->
   <section class="about" id="contato">
     <h2>Faça seu pedido</h2>
+
     <p>
-      Fale com a nossa equipe pelo WhatsApp ou acompanhe
-      nossas novidades pelo Instagram.
+      Fale com a nossa equipe pelo WhatsApp
+      ou acompanhe as novidades pelo Instagram.
     </p>
 
     <div class="contact-links">
+
       <a id="contact-whatsapp" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
+        </svg>
         WhatsApp
       </a>
 
-      <a
-        href="https://instagram.com/oreisdasostras"
-        target="_blank"
-        rel="noopener"
-      >
+      <a href="https://instagram.com/oreisdasostras" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
+        </svg>
         Instagram @oreisdasostras
       </a>
+
     </div>
   </section>
 
@@ -764,14 +1087,22 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
   <div class="developer">Site desenvolvido por Design Nova Oficial</div>
 </footer>
 
+<!-- BOTÕES FLUTUANTES -->
 <div class="float">
+
   <a
     class="ig"
     href="https://instagram.com/oreisdasostras"
     target="_blank"
     rel="noopener"
     aria-label="Instagram"
-  >◎</a>
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
 
   <a
     class="wa"
@@ -780,9 +1111,15 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
     target="_blank"
     rel="noopener"
     aria-label="WhatsApp"
-  >◉</a>
+  >
+    <svg viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
+    </svg>
+  </a>
+
 </div>
 
+<!-- BARRA FIXA DO CARRINHO -->
 <div class="bottom-order">
   <button class="order-btn" onclick="openCart()">
     <span>🛒 Meu pedido (<b id="count">0</b>)</span>
@@ -790,8 +1127,11 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
   </button>
 </div>
 
+<!-- MODAL DO CARRINHO -->
 <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+
   <div class="modal">
+
     <h2 id="cart-title">🛒 Meu pedido</h2>
 
     <div id="cart-list"></div>
@@ -802,10 +1142,18 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
     </div>
 
     <label for="customer">Seu nome</label>
-    <input id="customer" autocomplete="name" placeholder="Nome completo">
+    <input
+      id="customer"
+      autocomplete="name"
+      placeholder="Nome completo"
+    >
 
     <label for="address">Endereço para entrega</label>
-    <input id="address" autocomplete="street-address" placeholder="Rua, número e bairro">
+    <input
+      id="address"
+      autocomplete="street-address"
+      placeholder="Rua, número e bairro"
+    >
 
     <button class="send" onclick="sendOrder()">
       Enviar pedido pelo WhatsApp
@@ -814,27 +1162,39 @@ footer strong{color:var(--aqua);letter-spacing:.1em}
     <button class="send secondary" onclick="closeCart()">
       Continuar comprando
     </button>
+
   </div>
 </div>
 
 <script>
+
 /* =========================================
    CONFIGURAÇÕES DA LOJA
-   ========================================= */
+========================================= */
 
-/* Substitua pelo número verdadeiro.
-   Formato: 55 + DDD + número, somente números. */
+/*
+  Troque pelo WhatsApp verdadeiro:
+  país + DDD + número, somente números.
+  Exemplo: 55DD9XXXXXXXX
+*/
+
 const WHATSAPP = "5598999999999";
 
-/* Instagram */
 const INSTAGRAM = "https://instagram.com/oreisdasostras";
 
 
 /* =========================================
    PRODUTOS
-   ========================================= */
+========================================= */
+
+/*
+  FUTURO PAINEL ADMINISTRATIVO:
+  Esta lista poderá ser gerenciada pelo painel.
+  As imagens e os preços também poderão ser alterados.
+*/
 
 const products = [
+
   {
     id:1,
     name:"Ostra Pequena",
@@ -843,6 +1203,7 @@ const products = [
     img:"assets/ostra-pequena.jpg",
     desc:"Frescor e qualidade em cada detalhe."
   },
+
   {
     id:2,
     name:"Ostra Média",
@@ -851,6 +1212,7 @@ const products = [
     img:"assets/ostra-media.jpg",
     desc:"O equilíbrio perfeito entre sabor e tamanho."
   },
+
   {
     id:3,
     name:"Ostra Grande",
@@ -859,52 +1221,34 @@ const products = [
     img:"assets/ostra-grande.jpg",
     desc:"Para quem busca o melhor."
   }
+
 ];
 
-
-/* =========================================
-   VÍDEOS
-   Limite de dois vídeos.
-   ========================================= */
-
-const videos = [
-  /*
-  {
-    src:"assets/video-rotina-1.mp4",
-    title:"Cuidado com as ostras",
-    description:"Nossa rotina de preparação."
-  },
-  {
-    src:"assets/video-rotina-2.mp4",
-    title:"Preparação",
-    description:"Um pouco dos nossos bastidores."
-  }
-  */
-];
-
-
-/* =========================================
-   VARIÁVEIS
-   ========================================= */
 
 let cart = [];
 let filter = "todos";
 
-const brl = value => value.toLocaleString("pt-BR", {
-  style:"currency",
-  currency:"BRL"
-});
+
+/* =========================================
+   FORMATAÇÃO DE PREÇO
+========================================= */
+
+const brl = value =>
+  value.toLocaleString("pt-BR",{
+    style:"currency",
+    currency:"BRL"
+  });
 
 
 /* =========================================
-   MOSTRAR PRODUTOS
-   ========================================= */
+   RENDERIZAR PRODUTOS
+========================================= */
 
 function render(){
 
-  const term = document
-    .getElementById("search")
-    .value
+  const searchInput = document.getElementById("search");
+
+  const term = searchInput.value
     .trim()
     .toLocaleLowerCase("pt-BR");
 
@@ -913,155 +1257,76 @@ function render(){
     const matchesFilter =
       filter === "todos" || product.size === filter;
 
-    const searchable =
-      (
-        product.name + " " +
-        product.desc + " " +
-        product.size
-      ).toLocaleLowerCase("pt-BR");
+    const text = (
+      product.name + " " +
+      product.desc + " " +
+      product.size
+    ).toLocaleLowerCase("pt-BR");
 
-    return matchesFilter && searchable.includes(term);
+    return matchesFilter && text.includes(term);
+
   });
 
-  document.getElementById("cards").innerHTML =
-    shown.map(product => `
 
-      <article class="card">
+  const cards = document.getElementById("cards");
 
-        <span class="tag">✦ DESTAQUE</span>
+  cards.innerHTML = shown.map(product => `
 
-        <img
-          class="photo"
-          src="${product.img}"
-          alt="${product.name}"
-          loading="lazy"
-          onerror="
-            this.style.display='none';
-            this.nextElementSibling.style.display='grid';
-          "
-        >
+    <article class="card">
 
-        <div class="photo-placeholder" style="display:none">
-          🦪
-        </div>
+      <span class="tag">✦ DESTAQUE</span>
 
-        <div class="details">
+      <img
+        class="photo"
+        src="${product.img}"
+        alt="${product.name}"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
 
-          <h3>${product.name}</h3>
+      <div class="photo-placeholder">
+        🦪
+      </div>
 
-          <p>${product.desc}</p>
+      <div class="details">
 
-          <div class="buyline">
+        <h3>${product.name}</h3>
 
-            <span class="price">
-              ${brl(product.price)}
-            </span>
+        <p>${product.desc}</p>
 
-            <button
-              class="add"
-              onclick="add(${product.id})"
-            >
-              Adicionar +
-            </button>
-
-          </div>
-        </div>
-      </article>
-
-    `).join("") ||
-    '<p class="empty">Nenhum produto encontrado.</p>';
-
-
-  const categories = [
-    ["Pequena","small-list"],
-    ["Média","medium-list"],
-    ["Grande","large-list"]
-  ];
-
-  categories.forEach(([size,id]) => {
-
-    const list = products.filter(product => product.size === size);
-
-    document.getElementById(id).innerHTML =
-      list.map(product => `
-
-        <div class="list-card">
-
-          <div>
-            <strong>${product.name}</strong>
-            <small>${product.desc}</small>
-          </div>
+        <div class="buyline">
 
           <span class="price">
             ${brl(product.price)}
           </span>
 
+          <button
+            class="add"
+            onclick="add(${product.id})"
+          >
+            Adicionar +
+          </button>
+
         </div>
 
-      `).join("") ||
-      '<p class="empty">Nenhum item cadastrado nesta categoria.</p>';
-
-  });
-}
-
-
-/* =========================================
-   MOSTRAR VÍDEOS
-   ========================================= */
-
-function renderVideos(){
-
-  const element = document.getElementById("video-gallery");
-
-  const validVideos = videos
-    .filter(video => video.src)
-    .slice(0,2);
-
-  if(!validVideos.length){
-    element.innerHTML = `
-      <div class="media-empty">
-        Os vídeos da nossa rotina serão publicados aqui em breve.
       </div>
-    `;
-    return;
-  }
 
-  element.innerHTML = validVideos.map(video => `
-
-    <article class="media-card">
-
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        poster="${video.poster || ""}"
-      >
-        <source src="${video.src}" type="video/mp4">
-        Seu navegador não reproduz este vídeo.
-      </video>
-
-      <div class="media-caption">
-
-        <strong>${video.title || "Nossa rotina"}</strong>
-
-        <p>
-          ${video.description || "Um pouco do cuidado com as nossas ostras."}
-        </p>
-
-      </div>
     </article>
 
-  `).join("");
+  `).join("") || `
+    <p class="empty">Nenhum produto encontrado.</p>
+  `;
+
 }
 
 
 /* =========================================
-   FILTROS
-   ========================================= */
+   FILTROS DO CARDÁPIO
+========================================= */
 
 document.querySelectorAll(".cat").forEach(button => {
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
 
     document.querySelectorAll(".cat").forEach(item => {
       item.classList.remove("active");
@@ -1078,16 +1343,14 @@ document.querySelectorAll(".cat").forEach(button => {
 });
 
 
-/* =========================================
-   BUSCA
-   ========================================= */
+/* BUSCA */
 
-document.getElementById("search").addEventListener("input", render);
+document.getElementById("search").addEventListener("input",render);
 
 
 /* =========================================
    ADICIONAR AO CARRINHO
-   ========================================= */
+========================================= */
 
 function add(id){
 
@@ -1098,12 +1361,16 @@ function add(id){
   const existing = cart.find(item => item.id === id);
 
   if(existing){
+
     existing.qty++;
+
   }else{
+
     cart.push({
       ...product,
       qty:1
     });
+
   }
 
   update();
@@ -1113,7 +1380,7 @@ function add(id){
 
 /* =========================================
    ATUALIZAR CARRINHO
-   ========================================= */
+========================================= */
 
 function update(){
 
@@ -1127,58 +1394,68 @@ function update(){
     0
   );
 
+
   document.getElementById("count").textContent = quantity;
 
   document.getElementById("bottom-total").textContent =
     brl(total) + " →";
 
-  document.getElementById("total").textContent = brl(total);
+  document.getElementById("total").textContent =
+    brl(total);
+
+
+  const cartList = document.getElementById("cart-list");
 
 
   if(!cart.length){
 
-    document.getElementById("cart-list").innerHTML =
-      '<p style="color:#b9c9d8;padding:12px 0">Sua sacola está vazia.</p>';
+    cartList.innerHTML = "Sua sacola está vazia.";
 
     return;
+
   }
 
-  document.getElementById("cart-list").innerHTML =
-    cart.map(product => `
 
-      <div class="cart-row">
+  cartList.innerHTML = cart.map(product => `
 
-        <span>
-          <strong>${product.name}</strong><br>
-          ${brl(product.price)} cada
-        </span>
+    <div class="cart-row">
 
-        <span class="qty">
+      <span>
+        <strong>${product.name}</strong>
+        <br>
+        ${brl(product.price)} cada
+      </span>
 
-          <button
-            aria-label="Diminuir ${product.name}"
-            onclick="change(${product.id},-1)"
-          >−</button>
+      <span class="qty">
 
-          ${product.qty}
+        <button
+          aria-label="Diminuir ${product.name}"
+          onclick="change(${product.id},-1)"
+        >
+          −
+        </button>
 
-          <button
-            aria-label="Aumentar ${product.name}"
-            onclick="change(${product.id},1)"
-          >+</button>
+        ${product.qty}
 
-        </span>
+        <button
+          aria-label="Aumentar ${product.name}"
+          onclick="change(${product.id},1)"
+        >
+          +
+        </button>
 
-      </div>
+      </span>
 
-    `).join("");
+    </div>
+
+  `).join("");
 
 }
 
 
 /* =========================================
    ALTERAR QUANTIDADE
-   ========================================= */
+========================================= */
 
 function change(id,amount){
 
@@ -1188,7 +1465,7 @@ function change(id,amount){
 
   product.qty += amount;
 
-  if(product.qty <= 0){
+  if(product.qty < 1){
 
     cart = cart.filter(item => item.id !== id);
 
@@ -1201,7 +1478,7 @@ function change(id,amount){
 
 /* =========================================
    ABRIR E FECHAR CARRINHO
-   ========================================= */
+========================================= */
 
 function openCart(){
 
@@ -1211,41 +1488,50 @@ function openCart(){
 
 }
 
+
 function closeCart(){
 
   document.getElementById("modal").classList.remove("show");
 
 }
 
+
 document.getElementById("modal").addEventListener("click",event => {
 
   if(event.target.id === "modal"){
+
     closeCart();
+
   }
 
 });
 
+
 document.addEventListener("keydown",event => {
 
   if(event.key === "Escape"){
+
     closeCart();
+
   }
 
 });
 
 
 /* =========================================
-   FINALIZAR PEDIDO NO WHATSAPP
-   ========================================= */
+   ENVIAR PEDIDO PELO WHATSAPP
+========================================= */
 
 function sendOrder(){
 
   if(!cart.length){
 
-    alert("Adicione pelo menos um produto ao pedido.");
+    alert("Adicione um produto primeiro.");
 
     return;
+
   }
+
 
   const name = document
     .getElementById("customer")
@@ -1257,48 +1543,64 @@ function sendOrder(){
     .value
     .trim();
 
+
   if(!name || !address){
 
     alert("Preencha seu nome e endereço.");
 
     return;
+
   }
+
 
   if(WHATSAPP === "5598999999999"){
 
     alert(
-      "Configure o número verdadeiro do WhatsApp da loja no código antes de receber pedidos."
+      "Configure o número verdadeiro do WhatsApp da loja no código."
     );
 
     return;
+
   }
+
 
   const total = cart.reduce(
     (sum,item) => sum + item.qty * item.price,
     0
   );
 
-  const lines = cart.map(item => {
 
-    const subtotal = item.qty * item.price;
+  const lines = cart.map(product => {
 
     return (
-      `${item.name}\n` +
-      `${item.qty} x ${brl(item.price)} = ${brl(subtotal)}`
+      product.name +
+      " — " +
+      product.qty +
+      " x " +
+      brl(product.price) +
+      " = " +
+      brl(product.qty * product.price)
     );
 
-  }).join("\n\n");
+  }).join("\n");
 
-  const orderCode =
-    "REI-" + Math.floor(10000 + Math.random() * 90000);
+
+  const code = "REI-" + Math.floor(
+    10000 + Math.random() * 90000
+  );
+
 
   const message =
-    `👑 *O REI DAS OSTRAS*\n\n` +
-    `*Pedido:* ${orderCode}\n` +
-    `*Cliente:* ${name}\n` +
-    `*Endereço:* ${address}\n\n` +
-    `*PRODUTOS:*\n${lines}\n\n` +
-    `*TOTAL: ${brl(total)}*`;
+
+`👑 *O REI DAS OSTRAS*
+Pedido: ${code}
+Cliente: ${name}
+Endereço: ${address}
+
+${lines}
+
+*Total: ${brl(total)}*`;
+
 
   const url =
     "https://wa.me/" +
@@ -1306,28 +1608,29 @@ function sendOrder(){
     "?text=" +
     encodeURIComponent(message);
 
+
   window.open(url,"_blank","noopener");
 
 }
 
 
 /* =========================================
-   CONFIGURAR LINKS DO WHATSAPP
-   ========================================= */
+   LINKS DO WHATSAPP
+========================================= */
 
-const whatsappURL = "https://wa.me/" + WHATSAPP;
+const waUrl = "https://wa.me/" + WHATSAPP;
 
-document.getElementById("wa-float").href = whatsappURL;
+document.getElementById("wa-float").href = waUrl;
 
-document.getElementById("contact-whatsapp").href = whatsappURL;
+document.getElementById("contact-whatsapp").href = waUrl;
 
 
 /* =========================================
-   INICIALIZAR SITE
-   ========================================= */
+   INICIAR SITE
+========================================= */
 
 render();
-renderVideos();
+
 update();
 
 </script>
