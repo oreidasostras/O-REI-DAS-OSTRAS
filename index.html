@@ -11,22 +11,16 @@
 <style>
 :root{
   --navy:#071b31;
-  --navy2:#ffffff;
-  --navy3:#f5f8fa;
   --blue:#167da0;
-  --aqua:#63c9d5;
-  --white:#ffffff;
-  --soft:#f5f8fa;
+  --white:#fff;
   --muted:#687987;
-  --gold:#d8bd79;
   --line:#e5eaee;
   --shadow:0 8px 24px rgba(0,0,0,.07);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:145px}
 body{
-  background:#fff;
-  color:var(--navy);
+  background:#fff;color:var(--navy);
   font-family:Arial,Helvetica,sans-serif;
   padding-bottom:88px;
 }
@@ -35,408 +29,234 @@ button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
-/* CABEÇALHO BRANCO */
+/* CABEÇALHO */
 header{
-  position:sticky;
-  top:0;
-  z-index:30;
-  background:#fff;
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:30;
+  background:#fff;border-bottom:1px solid var(--line);
 }
 .head{
-  max-width:1180px;
-  min-height:78px;
-  margin:auto;
-  padding:9px 17px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  max-width:1180px;min-height:78px;margin:auto;
+  padding:9px 17px;display:flex;
+  align-items:center;justify-content:space-between;gap:12px;
 }
 .brand{display:flex;align-items:center;min-width:0}
 .logo{
-  width:190px;
-  max-width:43vw;
-  height:58px;
-  object-fit:contain;
-  object-position:left center;
+  width:190px;max-width:43vw;height:58px;
+  object-fit:contain;object-position:left center;
 }
 .brand-fallback{
-  display:none;
-  font-family:Georgia,serif;
-  font-size:20px;
-  font-weight:bold;
-  color:var(--navy);
+  display:none;font-family:Georgia,serif;
+  font-size:20px;font-weight:bold;color:var(--navy);
 }
 .head-actions{display:flex;align-items:center;gap:8px}
 .pill{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 15px;
-  border:1px solid #dce5eb;
-  border-radius:30px;
-  color:var(--navy);
-  font-size:12px;
-  font-weight:bold;
-  white-space:nowrap;
-  background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 15px;border:1px solid #dce5eb;
+  border-radius:30px;color:var(--navy);
+  font-size:12px;font-weight:bold;white-space:nowrap;background:#fff;
 }
-.pill.primary{
-  background:var(--navy);
-  color:#fff;
-  border-color:var(--navy);
-}
+.pill.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 nav{padding:0 14px 11px}
 .navbar{
-  max-width:1180px;
-  margin:auto;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  gap:5px;
-  padding:10px 6px;
-  border:1px solid var(--line);
-  border-radius:40px;
-  background:#fff;
+  max-width:1180px;margin:auto;display:flex;
+  justify-content:space-around;align-items:center;gap:5px;
+  padding:10px 6px;border:1px solid var(--line);
+  border-radius:40px;background:#fff;
 }
 .navbar a{
-  flex:1;
-  text-align:center;
-  color:var(--navy);
-  font-size:11px;
-  font-weight:bold;
+  flex:1;text-align:center;color:var(--navy);
+  font-size:11px;font-weight:bold;
 }
 .navbar span{
-  display:block;
-  margin-bottom:3px;
-  color:var(--blue);
-  font-size:19px;
+  display:block;margin-bottom:3px;
+  color:var(--blue);font-size:19px;
 }
 
-/* BANNER: SOMENTE A FOTOGRAFIA */
-.hero{
-  width:100%;
-  max-width:1180px;
-  margin:15px auto 0;
-  padding:0 14px;
-}
+/* BANNER LIMPO */
+.hero{width:100%;max-width:1180px;margin:15px auto 0;padding:0 14px}
 .hero-inner{
-  width:100%;
-  aspect-ratio:16/9;
-  min-height:0;
-  position:relative;
-  overflow:hidden;
-  display:block;
-  border:0;
-  border-radius:14px;
-  background:#fff;
-  box-shadow:none;
+  width:100%;aspect-ratio:16/9;position:relative;
+  overflow:hidden;border-radius:14px;background:#fff;
 }
 .hero-image{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-  background:#fff;
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center;background:#fff;
 }
-.hero-overlay,.hero-copy{display:none!important}
 
 /* CONTEÚDO */
 .wrap{max-width:1180px;margin:auto;padding:0 16px}
 .intro{padding:32px 0 12px;text-align:center}
-.intro .eyebrow{margin-bottom:8px}
-.eyebrow{
-  color:var(--blue);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-bottom:13px;
+.eyebrow,.section-kicker{
+  color:var(--blue);font-size:11px;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;
 }
-.intro h2{
-  font-family:Georgia,serif;
-  font-size:clamp(25px,4vw,35px);
-  color:var(--navy);
-  margin-bottom:9px;
+.intro h2,.section-head h2,.about h2{
+  font-family:Georgia,serif;color:var(--navy);
 }
+.intro h2{font-size:clamp(25px,4vw,35px);margin-bottom:9px}
 .intro p{
-  max-width:600px;
-  margin:auto;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+  max-width:600px;margin:auto;color:var(--muted);
+  font-size:13px;line-height:1.7;
 }
 
 /* CARDÁPIO */
 .section-head{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:12px;
-  margin:25px 0 15px;
+  display:flex;align-items:end;justify-content:space-between;
+  gap:12px;margin:25px 0 15px;
 }
-.section-kicker{
-  color:var(--blue);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  margin-bottom:6px;
-}
-.section-head h2{
-  font-family:Georgia,serif;
-  font-size:25px;
-  color:var(--navy);
-}
+.section-kicker{font-size:10px;letter-spacing:1.5px;margin-bottom:6px}
+.section-head h2{font-size:25px}
 .section-head p{color:var(--muted);font-size:12px;margin-top:5px}
 .categories{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:4px 0 13px;
-  scrollbar-width:none;
+  display:flex;gap:9px;overflow-x:auto;
+  padding:4px 0 13px;scrollbar-width:none;
 }
 .categories::-webkit-scrollbar{display:none}
 .cat{
-  flex:0 0 auto;
-  padding:11px 19px;
-  border:1px solid #dce5eb;
-  border-radius:30px;
-  background:#fff;
-  color:var(--navy);
-  font-size:12px;
-  font-weight:bold;
+  flex:0 0 auto;padding:11px 19px;border:1px solid #dce5eb;
+  border-radius:30px;background:#fff;color:var(--navy);
+  font-size:12px;font-weight:bold;
 }
-.cat.active{
-  background:var(--navy);
-  color:#fff;
-  border-color:var(--navy);
-}
+.cat.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .search{
-  height:50px;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:0 15px;
-  margin:2px 0 19px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fff;
+  height:50px;display:flex;align-items:center;gap:11px;
+  padding:0 15px;margin:2px 0 19px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;
 }
 .search-icon{color:var(--blue);font-size:22px}
 .search input{
-  width:100%;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:var(--navy);
-  font-size:14px;
+  width:100%;border:0;outline:0;background:transparent;
+  color:var(--navy);font-size:14px;
 }
 .search input::placeholder{color:#91a0aa}
 
 /* CARROSSEL */
-.carousel-area{position:relative}
 .products-grid{
-  display:flex;
-  gap:14px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:3px 2px 16px;
-  scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;
-  scrollbar-width:thin;
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+  padding:3px 2px 16px;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;scrollbar-width:thin;
   scrollbar-color:var(--blue) transparent;
 }
 .products-grid::-webkit-scrollbar{height:5px}
-.products-grid::-webkit-scrollbar-track{
-  background:#edf1f4;
-  border-radius:10px;
-}
-.products-grid::-webkit-scrollbar-thumb{
-  background:var(--blue);
-  border-radius:10px;
-}
+.products-grid::-webkit-scrollbar-track{background:#edf1f4;border-radius:10px}
+.products-grid::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
 .card{
-  position:relative;
-  flex:0 0 255px;
-  max-width:255px;
-  overflow:hidden;
-  scroll-snap-align:start;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#fff;
-  box-shadow:var(--shadow);
+  position:relative;flex:0 0 255px;max-width:255px;
+  overflow:hidden;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:15px;
+  background:#fff;box-shadow:var(--shadow);
 }
-.photo{
-  display:block;
-  width:100%;
-  height:165px;
-  object-fit:cover;
-  background:#f3f6f8;
+.photo,.photo-placeholder{
+  display:block;width:100%;height:165px;object-fit:cover;background:#f3f6f8;
 }
 .photo-placeholder{
-  display:none;
-  width:100%;
-  height:165px;
-  align-items:center;
-  justify-content:center;
-  background:#f3f6f8;
-  font-size:65px;
+  display:none;align-items:center;justify-content:center;font-size:65px;
 }
 .tag{
-  position:absolute;
-  top:10px;
-  left:10px;
-  padding:7px 11px;
-  border-radius:30px;
-  background:var(--navy);
-  color:#fff;
-  font-size:9px;
-  font-weight:900;
+  position:absolute;top:10px;left:10px;padding:7px 11px;
+  border-radius:30px;background:var(--navy);color:#fff;
+  font-size:9px;font-weight:900;
 }
 .details{padding:14px}
 .details h3{
-  font-family:Georgia,serif;
-  font-size:18px;
-  color:var(--navy);
-  margin-bottom:7px;
+  font-family:Georgia,serif;font-size:18px;
+  color:var(--navy);margin-bottom:7px;
 }
-.details p{
-  min-height:36px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
+.details p{min-height:36px;color:var(--muted);font-size:12px;line-height:1.5}
 .buyline{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:14px;
 }
-.price{
-  color:var(--navy);
-  font-size:19px;
-  font-weight:900;
-  white-space:nowrap;
-}
+.price{color:var(--navy);font-size:19px;font-weight:900;white-space:nowrap}
 .add{
-  padding:10px 13px;
-  border:0;
-  border-radius:30px;
-  background:var(--navy);
-  color:#fff;
-  font-size:11px;
-  font-weight:900;
+  padding:10px 13px;border:0;border-radius:30px;
+  background:var(--navy);color:#fff;font-size:11px;font-weight:900;
 }
-.add:active{transform:scale(.96)}
 .empty{padding:20px 0;color:var(--muted);font-size:13px}
-.carousel-hint{
-  margin-top:1px;
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-}
+.carousel-hint{margin-top:1px;color:var(--muted);text-align:center;font-size:11px}
 
-/* INFORMAÇÕES */
+/* BENEFÍCIOS */
 .benefits{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:30px 0;
-  padding:19px 12px;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  margin:30px 0;padding:19px 12px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   background:#fff;
 }
 .benefit{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  color:var(--navy);
-  font-size:12px;
-  line-height:1.4;
-  text-align:left;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--navy);font-size:12px;line-height:1.4;text-align:left;
 }
 .benefit-icon{color:var(--blue);font-size:24px}
 
-/* SOBRE E CONTATO */
+/* SOBRE */
 .about{
-  margin:28px 0;
-  padding:27px 20px;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:#fff;
-  text-align:center;
+  margin:28px 0;padding:27px 20px;
+  border:1px solid var(--line);border-radius:17px;
+  background:#fff;text-align:center;
 }
-.about h2{
-  color:var(--navy);
-  font-family:Georgia,serif;
-  font-size:25px;
-  margin-bottom:10px;
-}
+.about h2{font-size:25px;margin-bottom:10px}
 .about p{
-  max-width:650px;
-  margin:auto;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+  max-width:650px;margin:auto;color:var(--muted);
+  font-size:13px;line-height:1.7;
 }
+
+/* ACOMPANHAMENTO */
+.tracking-box{
+  max-width:540px;margin:20px auto 0;
+  padding:17px;border:1px solid var(--line);
+  border-radius:13px;background:#f9fbfc;text-align:left;
+}
+.tracking-box label{
+  display:block;margin-bottom:7px;color:var(--navy);
+  font-size:12px;font-weight:bold;
+}
+.tracking-box input{
+  width:100%;padding:13px;border:1px solid #dce5eb;
+  border-radius:9px;background:#fff;color:var(--navy);
+  outline:none;text-transform:uppercase;
+}
+.track-button{
+  width:100%;margin-top:10px;padding:13px;
+  border:0;border-radius:9px;background:var(--navy);
+  color:#fff;font-weight:bold;
+}
+.track-result{
+  display:none;margin-top:15px;padding:15px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;
+}
+.track-result.show{display:block}
+.track-result h3{font-size:15px;margin-bottom:8px}
+.track-status{color:var(--blue);font-size:17px;font-weight:900}
+.track-details{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+
+/* CONTATO */
 .contact-links{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:17px;
+  display:flex;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin-top:17px;
 }
 .contact-links a{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:11px 17px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  color:var(--navy);
-  font-size:12px;
-  font-weight:bold;
-  background:#fff;
+  display:flex;align-items:center;gap:8px;padding:11px 17px;
+  border:1px solid var(--line);border-radius:30px;
+  color:var(--navy);font-size:12px;font-weight:bold;background:#fff;
 }
 .contact-links svg{width:19px;height:19px}
 
 /* RODAPÉ */
 footer{
-  padding:26px 15px;
-  border-top:1px solid var(--line);
-  background:#fff;
-  color:var(--muted);
-  text-align:center;
-  font-size:12px;
+  padding:26px 15px;border-top:1px solid var(--line);
+  background:#fff;color:var(--muted);text-align:center;font-size:12px;
 }
 footer strong{color:var(--navy);letter-spacing:1.5px}
 .developer{margin-top:10px;color:#9aa7b0;font-size:10px}
 
 /* BOTÕES FLUTUANTES */
 .float{
-  position:fixed;
-  right:14px;
-  bottom:105px;
-  z-index:20;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
+  position:fixed;right:14px;bottom:105px;z-index:20;
+  display:flex;flex-direction:column;gap:9px;
 }
 .float a{
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  color:white;
-  box-shadow:0 5px 15px #0002;
+  width:45px;height:45px;display:grid;place-items:center;
+  border-radius:50%;color:white;box-shadow:0 5px 15px #0002;
 }
 .float svg{width:23px;height:23px}
 .wa{background:#159b65}
@@ -444,124 +264,57 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 
 /* BARRA DO PEDIDO */
 .bottom-order{
-  position:fixed;
-  right:0;
-  bottom:0;
-  left:0;
-  z-index:25;
-  padding:10px 14px;
-  border-top:1px solid var(--line);
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(12px);
+  position:fixed;right:0;bottom:0;left:0;z-index:25;
+  padding:10px 14px;border-top:1px solid var(--line);
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
 }
 .order-btn{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  width:100%;
-  max-width:1150px;
-  margin:auto;
-  padding:15px 18px;
-  border:0;
-  border-radius:13px;
-  background:var(--navy);
-  color:#fff;
-  font-size:15px;
-  font-weight:900;
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:1150px;margin:auto;padding:15px 18px;
+  border:0;border-radius:13px;background:var(--navy);
+  color:#fff;font-size:15px;font-weight:900;
 }
 
 /* CARRINHO */
 .modal-bg{
-  position:fixed;
-  inset:0;
-  z-index:60;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  background:#0008;
+  position:fixed;inset:0;z-index:60;display:none;
+  align-items:center;justify-content:center;padding:15px;background:#0008;
 }
 .modal-bg.show{display:flex}
 .modal{
-  width:100%;
-  max-width:460px;
-  max-height:88vh;
-  overflow:auto;
-  padding:21px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:#fff;
-  color:var(--navy);
-  box-shadow:var(--shadow);
+  width:100%;max-width:460px;max-height:88vh;overflow:auto;
+  padding:21px;border:1px solid var(--line);border-radius:18px;
+  background:#fff;color:var(--navy);box-shadow:var(--shadow);
 }
 .modal h2{
-  margin-bottom:15px;
-  color:var(--navy);
-  font-family:Georgia,serif;
-  font-size:24px;
+  margin-bottom:15px;color:var(--navy);
+  font-family:Georgia,serif;font-size:24px;
 }
 .cart-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-  font-size:12px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;
 }
 .qty{display:flex;align-items:center;gap:9px}
 .qty button{
-  padding:7px 11px;
-  border:0;
-  border-radius:7px;
-  background:var(--navy);
-  color:white;
+  padding:7px 11px;border:0;border-radius:7px;
+  background:var(--navy);color:white;
 }
-.modal label{
-  display:block;
-  margin:13px 0 6px;
-  color:var(--navy);
-  font-size:12px;
-}
+.modal label{display:block;margin:13px 0 6px;color:var(--navy);font-size:12px}
 .modal input{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  outline:none;
-  background:#fff;
-  color:var(--navy);
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:9px;outline:none;background:#fff;color:var(--navy);
 }
 .total{
-  display:flex;
-  justify-content:space-between;
-  padding:17px 0;
-  color:var(--navy);
-  font-size:19px;
-  font-weight:bold;
+  display:flex;justify-content:space-between;padding:17px 0;
+  color:var(--navy);font-size:19px;font-weight:bold;
 }
 .send{
-  width:100%;
-  margin-top:11px;
-  padding:14px;
-  border:0;
-  border-radius:10px;
-  background:var(--navy);
-  color:#fff;
-  font-weight:900;
+  width:100%;margin-top:11px;padding:14px;border:0;
+  border-radius:10px;background:var(--navy);color:#fff;font-weight:900;
 }
-.send.secondary{
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--navy);
-}
-.loading-message{
-  padding:20px 0;
-  color:var(--muted);
-  font-size:13px;
-}
+.send:disabled{opacity:.6;cursor:wait}
+.send.secondary{border:1px solid var(--line);background:#fff;color:var(--navy)}
 
-/* CELULAR */
 @media(max-width:700px){
   .head{min-height:70px;padding:8px 11px}
   .logo{height:48px}
@@ -599,17 +352,12 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 <header>
   <div class="head">
     <a class="brand" href="#inicio" aria-label="O Rei das Ostras - início">
-      <img
-        class="logo"
-        id="site-logo"
-        src="assets/logo.png"
-        alt="O Rei das Ostras"
-      >
+      <img class="logo" id="site-logo" src="assets/logo.png" alt="O Rei das Ostras">
       <span class="brand-fallback" id="brand-fallback">O REI DAS OSTRAS</span>
     </a>
 
     <div class="head-actions">
-      <a class="pill" href="#sobre">Nossa qualidade</a>
+      <a class="pill" href="#acompanhar">Acompanhar pedido</a>
       <a class="pill primary" href="#cardapio">Fazer pedido →</a>
     </div>
   </div>
@@ -619,98 +367,77 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
       <a href="#inicio"><span>⌂</span>Início</a>
       <a href="#cardapio"><span>🦪</span>Cardápio</a>
       <a href="#sobre"><span>✦</span>Sobre</a>
-      <a href="#contato"><span>☎</span>Contato</a>
     </div>
   </nav>
 </header>
 
-<!-- BANNER LIMPO: SEM TEXTO OU BOTÕES SOBRE A FOTO -->
 <section class="hero" id="inicio">
   <div class="hero-inner">
-    <img
-      class="hero-image"
-      id="hero-image"
-      src="assets/banner.png"
-      alt="Ostras frescas do Rei das Ostras"
-    >
+    <img class="hero-image" id="hero-image" src="assets/banner.png" alt="Ostras frescas do Rei das Ostras">
   </div>
 </section>
 
 <main class="wrap">
+
   <section class="intro">
     <div class="eyebrow">Bem-vindo</div>
     <h2>Qualidade que vem do mar</h2>
-    <p>
-      Conheça nossas opções, escolha o tamanho ideal
-      e peça suas ostras de maneira simples e rápida.
-    </p>
+    <p>Conheça nossas opções, escolha suas ostras e faça seu pedido de maneira simples e rápida.</p>
   </section>
 
   <section id="cardapio">
     <div class="section-head">
       <div>
-        <div class="section-kicker">Escolha a sua</div>
+        <div class="section-kicker">Nossas ostras</div>
         <h2>Nosso cardápio</h2>
-        <p>Arraste para o lado e conheça nossos produtos.</p>
+        <p>Escolha seus produtos e adicione ao pedido.</p>
       </div>
     </div>
 
     <div class="categories">
-      <button class="cat active" data-filter="todos">🦪 Todas</button>
-      <button class="cat" data-filter="Pequena">Pequena</button>
-      <button class="cat" data-filter="Média">Média</button>
-      <button class="cat" data-filter="Grande">Grande</button>
+      <button class="cat active" data-filter="todos">🦪 Ostras</button>
     </div>
 
     <div class="search">
       <span class="search-icon">⌕</span>
-      <input
-        id="search"
-        type="search"
-        placeholder="Buscar ostras..."
-        aria-label="Buscar produtos"
-      >
+      <input id="search" type="search" placeholder="Buscar ostras..." aria-label="Buscar produtos">
     </div>
 
-    <div class="carousel-area">
-      <div class="products-grid" id="cards"></div>
-    </div>
-
-    <p class="carousel-hint">
-      ← Deslize para o lado para ver os produtos →
-    </p>
+    <div class="products-grid" id="cards"></div>
+    <p class="carousel-hint">← Deslize para o lado para ver os produtos →</p>
   </section>
 
   <section class="benefits">
-    <div class="benefit">
-      <span class="benefit-icon">🛵</span>
-      <span>Delivery<br>disponível</span>
-    </div>
-    <div class="benefit">
-      <span class="benefit-icon">🛍</span>
-      <span>Retirada<br>no local</span>
-    </div>
-    <div class="benefit">
-      <span class="benefit-icon">✓</span>
-      <span>Atendimento<br>com qualidade</span>
-    </div>
+    <div class="benefit"><span class="benefit-icon">🛵</span><span>Delivery<br>disponível</span></div>
+    <div class="benefit"><span class="benefit-icon">🛍</span><span>Retirada<br>no local</span></div>
+    <div class="benefit"><span class="benefit-icon">✓</span><span>Atendimento<br>com qualidade</span></div>
   </section>
 
   <section class="about" id="sobre">
     <h2>O Rei das Ostras</h2>
-    <p>
-      Nosso compromisso é valorizar o sabor do mar
-      e o cuidado em cada etapa. Escolha suas ostras
-      e faça seu pedido com a gente!
-    </p>
+    <p>Nosso compromisso é valorizar o sabor do mar e o cuidado em cada etapa. Escolha suas ostras e faça seu pedido com a gente!</p>
+  </section>
+
+  <section class="about" id="acompanhar">
+    <h2>📦 Acompanhar meu pedido</h2>
+    <p>Já fez seu pedido? Digite o código recebido para consultar o andamento.</p>
+
+    <div class="tracking-box">
+      <label for="tracking-code">Código do pedido</label>
+      <input id="tracking-code" type="text" placeholder="Ex.: REI-123456" maxlength="40" autocomplete="off">
+      <button class="track-button" id="track-button" type="button" onclick="trackOrder()">Consultar meu pedido</button>
+
+      <div class="track-result" id="track-result" aria-live="polite">
+        <h3 id="track-title">Resultado do pedido</h3>
+        <div class="track-status" id="track-status"></div>
+        <div class="track-details" id="track-details"></div>
+      </div>
+    </div>
   </section>
 
   <section class="about" id="contato">
-    <h2>Faça seu pedido</h2>
-    <p>
-      Fale com a nossa equipe pelo WhatsApp
-      ou acompanhe as novidades pelo Instagram.
-    </p>
+    <h2>Fale com a gente</h2>
+    <p>Entre em contato pelo WhatsApp ou acompanhe nossas novidades pelo Instagram.</p>
 
     <div class="contact-links">
       <a id="contact-whatsapp" href="#" target="_blank" rel="noopener">
@@ -720,12 +447,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
         WhatsApp
       </a>
 
-      <a
-        id="contact-instagram"
-        href="https://instagram.com/oreisdasostras"
-        target="_blank"
-        rel="noopener"
-      >
+      <a id="contact-instagram" href="https://instagram.com/oreisdasostras" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>
@@ -744,14 +466,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 </footer>
 
 <div class="float">
-  <a
-    class="ig"
-    id="ig-float"
-    href="https://instagram.com/oreisdasostras"
-    target="_blank"
-    rel="noopener"
-    aria-label="Instagram"
-  >
+  <a class="ig" id="ig-float" href="https://instagram.com/oreisdasostras" target="_blank" rel="noopener" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="3" width="18" height="18" rx="5"/>
       <circle cx="12" cy="12" r="4"/>
@@ -759,14 +474,7 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     </svg>
   </a>
 
-  <a
-    class="wa"
-    id="wa-float"
-    href="#"
-    target="_blank"
-    rel="noopener"
-    aria-label="WhatsApp"
-  >
+  <a class="wa" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" fill="currentColor">
       <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
     </svg>
@@ -796,13 +504,8 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <label for="address">Endereço para entrega</label>
     <input id="address" autocomplete="street-address" placeholder="Rua, número e bairro">
 
-    <button class="send" onclick="sendOrder()">
-      Enviar pedido pelo WhatsApp
-    </button>
-
-    <button class="send secondary" onclick="closeCart()">
-      Continuar comprando
-    </button>
+    <button class="send" id="send-button" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button>
+    <button class="send secondary" onclick="closeCart()">Continuar comprando</button>
   </div>
 </div>
 
@@ -849,13 +552,11 @@ const defaultProducts = [
 
 let products = [...defaultProducts];
 let cart = [];
-let filter = "todos";
 
-const brl = value =>
-  Number(value).toLocaleString("pt-BR",{
-    style:"currency",
-    currency:"BRL"
-  });
+const brl = value => Number(value).toLocaleString("pt-BR",{
+  style:"currency",
+  currency:"BRL"
+});
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g,character => ({
@@ -869,33 +570,22 @@ function escapeHTML(value){
 
 function safeImageURL(value){
   if(!value) return "";
-
   try{
     const url = new URL(String(value),window.location.href);
-
-    if(url.protocol === "http:" || url.protocol === "https:"){
-      return url.href;
-    }
+    if(url.protocol === "http:" || url.protocol === "https:") return url.href;
   }catch(error){}
-
   return "";
 }
 
 function getSettingURL(value){
   if(!value) return "";
-
   try{
     const parsed = JSON.parse(value);
-
-    if(typeof parsed === "string"){
-      return parsed;
-    }
-
+    if(typeof parsed === "string") return parsed;
     if(parsed && typeof parsed === "object"){
       return parsed.url || parsed.image_url || parsed.publicUrl || "";
     }
   }catch(error){}
-
   return String(value);
 }
 
@@ -905,12 +595,8 @@ function normalizeWhatsApp(value){
 
 function normalizeInstagram(value){
   let result = String(value || "").trim();
-
   if(!result) return "https://instagram.com/oreisdasostras";
-
-  if(result.startsWith("@")){
-    result = result.substring(1);
-  }
+  if(result.startsWith("@")) result = result.substring(1);
 
   if(!/^https?:\/\//i.test(result)){
     result = "https://instagram.com/" + result.replace(/^\/+/,"");
@@ -918,25 +604,20 @@ function normalizeInstagram(value){
 
   try{
     const url = new URL(result);
-
     if(url.protocol !== "https:" && url.protocol !== "http:"){
       return "https://instagram.com/oreisdasostras";
     }
-
     return url.href;
   }catch(error){
     return "https://instagram.com/oreisdasostras";
   }
 }
 
-/* APLICAR LOGO E BANNER */
+/* IMAGENS */
 function applyImage(elementId,url){
   const element = document.getElementById(elementId);
   const safeURL = safeImageURL(url);
-
-  if(!element || !safeURL) return;
-
-  element.src = safeURL;
+  if(element && safeURL) element.src = safeURL;
 }
 
 document.getElementById("site-logo").addEventListener("error",function(){
@@ -944,7 +625,7 @@ document.getElementById("site-logo").addEventListener("error",function(){
   document.getElementById("brand-fallback").style.display = "block";
 });
 
-/* CARREGAR CONFIGURAÇÕES */
+/* CONFIGURAÇÕES */
 async function loadSettings(){
   try{
     const {data,error} = await supabaseClient
@@ -955,35 +636,20 @@ async function loadSettings(){
     if(error) throw error;
 
     const settings = {};
+    (data || []).forEach(item => settings[item.setting_key] = item.setting_value);
 
-    (data || []).forEach(item => {
-      settings[item.setting_key] = item.setting_value;
-    });
-
-    if(settings.logo){
-      applyImage("site-logo",getSettingURL(settings.logo));
-    }
-
-    if(settings.banner){
-      applyImage("hero-image",getSettingURL(settings.banner));
-    }
+    if(settings.logo) applyImage("site-logo",getSettingURL(settings.logo));
+    if(settings.banner) applyImage("hero-image",getSettingURL(settings.banner));
 
     if(settings.whatsapp){
       const number = normalizeWhatsApp(settings.whatsapp);
-
-      if(number){
-        WHATSAPP = number;
-      }
+      if(number) WHATSAPP = number;
     }
 
-    if(settings.instagram){
-      INSTAGRAM = normalizeInstagram(settings.instagram);
-    }
-
+    if(settings.instagram) INSTAGRAM = normalizeInstagram(settings.instagram);
     updateContactLinks();
-
   }catch(error){
-    console.error("Não foi possível carregar as configurações:",error);
+    console.error("Erro ao carregar configurações:",error);
     updateContactLinks();
   }
 }
@@ -1012,57 +678,37 @@ async function loadProducts(){
 
     cart = cart.map(item => {
       const updated = products.find(product => String(product.id) === String(item.id));
-
       if(!updated) return item;
-
-      return {
-        ...updated,
-        qty:item.qty
-      };
+      return {...updated,qty:item.qty};
     }).filter(item => products.some(product => String(product.id) === String(item.id)));
 
     update();
-
   }catch(error){
-    console.error("Não foi possível carregar os produtos:",error);
-
+    console.error("Erro ao carregar produtos:",error);
     products = [...defaultProducts];
     render();
     update();
   }
 }
 
-/* LINKS DE CONTATO */
+/* LINKS */
 function updateContactLinks(){
   const waNumber = normalizeWhatsApp(WHATSAPP);
   const waUrl = waNumber ? "https://wa.me/" + waNumber : "#";
 
   document.getElementById("wa-float").href = waUrl;
   document.getElementById("contact-whatsapp").href = waUrl;
-
   document.getElementById("ig-float").href = INSTAGRAM;
   document.getElementById("contact-instagram").href = INSTAGRAM;
 }
 
-/* RENDERIZAR PRODUTOS */
+/* RENDERIZAR PRODUTOS - UMA ÚNICA CATEGORIA */
 function render(){
-  const searchInput = document.getElementById("search");
-
-  const term = searchInput.value
-    .trim()
-    .toLocaleLowerCase("pt-BR");
+  const term = document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR");
 
   const shown = products.filter(product => {
-    const matchesFilter =
-      filter === "todos" || product.size === filter;
-
-    const text = (
-      product.name + " " +
-      product.desc + " " +
-      product.size
-    ).toLocaleLowerCase("pt-BR");
-
-    return matchesFilter && text.includes(term);
+    const text = (product.name + " " + product.desc + " " + product.size).toLocaleLowerCase("pt-BR");
+    return text.includes(term);
   });
 
   const cards = document.getElementById("cards");
@@ -1078,30 +724,14 @@ function render(){
     return `
       <article class="card">
         <span class="tag">✦ DESTAQUE</span>
-
-        <img
-          class="photo"
-          src="${escapeHTML(image)}"
-          alt="${escapeHTML(product.name)}"
-          loading="lazy"
-        >
-
+        <img class="photo" src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">
         <div class="photo-placeholder">🦪</div>
-
         <div class="details">
           <h3>${escapeHTML(product.name)}</h3>
           <p>${escapeHTML(product.desc)}</p>
-
           <div class="buyline">
             <span class="price">${brl(product.price)}</span>
-
-            <button
-              class="add"
-              type="button"
-              data-add-id="${escapeHTML(product.id)}"
-            >
-              Adicionar +
-            </button>
+            <button class="add" type="button" data-add-id="${escapeHTML(product.id)}">Adicionar +</button>
           </div>
         </div>
       </article>
@@ -1116,61 +746,30 @@ function render(){
   });
 }
 
-/* FILTROS */
-document.querySelectorAll(".cat").forEach(button => {
-  button.addEventListener("click",() => {
-    document.querySelectorAll(".cat").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    filter = button.dataset.filter;
-
-    render();
-  });
-});
-
-document.getElementById("search").addEventListener("input",render);
-
 /* ADICIONAR AO CARRINHO */
 function add(id){
   const product = products.find(item => String(item.id) === String(id));
-
   if(!product) return;
 
   const existing = cart.find(item => String(item.id) === String(id));
 
-  if(existing){
-    existing.qty++;
-  }else{
-    cart.push({
-      ...product,
-      qty:1
-    });
-  }
+  if(existing) existing.qty++;
+  else cart.push({...product,qty:1});
 
   update();
 }
 
 document.getElementById("cards").addEventListener("click",event => {
   const button = event.target.closest("[data-add-id]");
-
-  if(button){
-    add(button.dataset.addId);
-  }
+  if(button) add(button.dataset.addId);
 });
+
+document.getElementById("search").addEventListener("input",render);
 
 /* ATUALIZAR CARRINHO */
 function update(){
-  const quantity = cart.reduce(
-    (sum,item) => sum + item.qty,
-    0
-  );
-
-  const total = cart.reduce(
-    (sum,item) => sum + item.qty * item.price,
-    0
-  );
+  const quantity = cart.reduce((sum,item) => sum + item.qty,0);
+  const total = cart.reduce((sum,item) => sum + item.qty * item.price,0);
 
   document.getElementById("count").textContent = quantity;
   document.getElementById("bottom-total").textContent = brl(total) + " →";
@@ -1186,27 +785,13 @@ function update(){
   cartList.innerHTML = cart.map(product => `
     <div class="cart-row">
       <span>
-        <strong>${escapeHTML(product.name)}</strong>
-        <br>
+        <strong>${escapeHTML(product.name)}</strong><br>
         ${brl(product.price)} cada
       </span>
-
       <span class="qty">
-        <button
-          type="button"
-          aria-label="Diminuir ${escapeHTML(product.name)}"
-          data-change-id="${escapeHTML(product.id)}"
-          data-change-amount="-1"
-        >−</button>
-
+        <button type="button" aria-label="Diminuir" data-change-id="${escapeHTML(product.id)}" data-change-amount="-1">−</button>
         ${product.qty}
-
-        <button
-          type="button"
-          aria-label="Aumentar ${escapeHTML(product.name)}"
-          data-change-id="${escapeHTML(product.id)}"
-          data-change-amount="1"
-        >+</button>
+        <button type="button" aria-label="Aumentar" data-change-id="${escapeHTML(product.id)}" data-change-amount="1">+</button>
       </span>
     </div>
   `).join("");
@@ -1214,27 +799,15 @@ function update(){
 
 document.getElementById("cart-list").addEventListener("click",event => {
   const button = event.target.closest("[data-change-id]");
-
-  if(button){
-    change(
-      button.dataset.changeId,
-      Number(button.dataset.changeAmount)
-    );
-  }
+  if(button) change(button.dataset.changeId,Number(button.dataset.changeAmount));
 });
 
-/* ALTERAR QUANTIDADE */
 function change(id,amount){
   const product = cart.find(item => String(item.id) === String(id));
-
   if(!product) return;
 
   product.qty += amount;
-
-  if(product.qty < 1){
-    cart = cart.filter(item => String(item.id) !== String(id));
-  }
-
+  if(product.qty < 1) cart = cart.filter(item => String(item.id) !== String(id));
   update();
 }
 
@@ -1249,19 +822,15 @@ function closeCart(){
 }
 
 document.getElementById("modal").addEventListener("click",event => {
-  if(event.target.id === "modal"){
-    closeCart();
-  }
+  if(event.target.id === "modal") closeCart();
 });
 
 document.addEventListener("keydown",event => {
-  if(event.key === "Escape"){
-    closeCart();
-  }
+  if(event.key === "Escape") closeCart();
 });
 
-/* ENVIAR PEDIDO PELO WHATSAPP */
-function sendOrder(){
+/* ENVIAR PEDIDO */
+async function sendOrder(){
   if(!cart.length){
     alert("Adicione um produto primeiro.");
     return;
@@ -1282,47 +851,182 @@ function sendOrder(){
     return;
   }
 
-  const total = cart.reduce(
-    (sum,item) => sum + item.qty * item.price,
-    0
-  );
+  const button = document.getElementById("send-button");
+  button.disabled = true;
+  button.textContent = "Salvando seu pedido...";
 
-  const lines = cart.map(product => {
-    return (
-      product.name +
-      " — " +
-      product.qty +
-      " x " +
-      brl(product.price) +
-      " = " +
+  let whatsappWindow = null;
+
+  try{
+    whatsappWindow = window.open("about:blank","_blank");
+
+    const total = cart.reduce((sum,item) => sum + item.qty * item.price,0);
+
+    const items = cart.map(product => ({
+      product_id:product.id,
+      name:product.name,
+      quantity:product.qty,
+      unit_price:Number(product.price),
+      subtotal:Number(product.price) * product.qty
+    }));
+
+    const {data,error} = await supabaseClient.rpc("create_order",{
+      p_customer_name:name,
+      p_address:address,
+      p_items:items,
+      p_total:total
+    });
+
+    if(error) throw error;
+
+    let orderCode = data;
+
+    if(Array.isArray(data)){
+      orderCode = data[0]?.code || data[0]?.order_code;
+    }else if(data && typeof data === "object"){
+      orderCode = data.code || data.order_code;
+    }
+
+    if(!orderCode || typeof orderCode !== "string"){
+      throw new Error("O Supabase não retornou o código do pedido.");
+    }
+
+    const lines = cart.map(product => (
+      product.name + " — " + product.qty + " x " +
+      brl(product.price) + " = " +
       brl(product.qty * product.price)
-    );
-  }).join("\n");
+    )).join("\n");
 
-  const code = "REI-" + Math.floor(
-    10000 + Math.random() * 90000
-  );
-
-  const message =
+    const message =
 `👑 *O REI DAS OSTRAS*
-Pedido: ${code}
+*PEDIDO: ${orderCode}*
+
 Cliente: ${name}
 Endereço: ${address}
 
 ${lines}
 
-*Total: ${brl(total)}*`;
+*Total: ${brl(total)}*
 
-  const url =
-    "https://wa.me/" +
-    number +
-    "?text=" +
-    encodeURIComponent(message);
+Acompanhe seu pedido pelo site:
+https://oreisdasostras.github.io/O-REI-DAS-OSTRAS/
+Código: ${orderCode}`;
 
-  window.open(url,"_blank","noopener");
+    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+
+    if(whatsappWindow && !whatsappWindow.closed){
+      whatsappWindow.location.href = url;
+    }else{
+      window.location.href = url;
+    }
+
+    alert("Pedido registrado! Seu código é: " + orderCode);
+
+    cart = [];
+    update();
+    closeCart();
+    document.getElementById("customer").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("tracking-code").value = orderCode;
+
+  }catch(error){
+    console.error("Erro ao registrar pedido:",error);
+
+    if(whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+
+    alert(
+      "Não foi possível registrar seu pedido no sistema.\n\n" +
+      "Detalhe: " + (error.message || "Erro desconhecido") +
+      "\n\nÉ necessário configurar as funções de pedidos no Supabase."
+    );
+  }finally{
+    button.disabled = false;
+    button.textContent = "Enviar pedido pelo WhatsApp";
+  }
 }
 
-/* INICIAR SITE */
+/* ACOMPANHAR PEDIDO */
+async function trackOrder(){
+  const input = document.getElementById("tracking-code");
+  const result = document.getElementById("track-result");
+  const button = document.getElementById("track-button");
+  const code = input.value.trim().toUpperCase();
+
+  if(!code){
+    alert("Digite o código do seu pedido.");
+    input.focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Consultando...";
+  result.classList.add("show");
+
+  document.getElementById("track-title").textContent = "Consultando pedido...";
+  document.getElementById("track-status").textContent = "";
+  document.getElementById("track-details").textContent = "";
+
+  try{
+    const {data,error} = await supabaseClient.rpc("track_order",{
+      p_code:code
+    });
+
+    if(error) throw error;
+
+    let order = Array.isArray(data) ? data[0] : data;
+
+    if(typeof order === "string"){
+      try{order = JSON.parse(order)}catch(e){}
+    }
+
+    if(!order || !(order.code || order.order_code)){
+      document.getElementById("track-title").textContent = "Pedido não encontrado";
+      document.getElementById("track-status").textContent = "Confira o código digitado.";
+      return;
+    }
+
+    const status = String(order.status || "recebido").toLowerCase();
+
+    const statusNames = {
+      recebido:"Pedido recebido",
+      preparando:"Em preparação",
+      em_preparacao:"Em preparação",
+      saiu_entrega:"Saiu para entrega",
+      saiu_para_entrega:"Saiu para entrega",
+      entregue:"Pedido entregue",
+      cancelado:"Pedido cancelado"
+    };
+
+    document.getElementById("track-title").textContent = "Pedido " + (order.code || order.order_code);
+    document.getElementById("track-status").textContent = statusNames[status] || status;
+
+    let details = "Guarde seu código para consultar novamente.";
+
+    if(order.created_at){
+      const date = new Date(order.created_at);
+      if(!isNaN(date.getTime())){
+        details = "Pedido registrado em " + date.toLocaleString("pt-BR") + ".";
+      }
+    }
+
+    document.getElementById("track-details").textContent = details;
+
+  }catch(error){
+    console.error("Erro ao consultar pedido:",error);
+    document.getElementById("track-title").textContent = "Não foi possível consultar";
+    document.getElementById("track-status").textContent = "O acompanhamento precisa ser configurado no Supabase.";
+    document.getElementById("track-details").textContent = error.message || "Tente novamente mais tarde.";
+  }finally{
+    button.disabled = false;
+    button.textContent = "Consultar meu pedido";
+  }
+}
+
+document.getElementById("tracking-code").addEventListener("keydown",event => {
+  if(event.key === "Enter") trackOrder();
+});
+
+/* INICIAR */
 render();
 update();
 updateContactLinks();
