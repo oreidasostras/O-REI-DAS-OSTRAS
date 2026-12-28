@@ -83,48 +83,6 @@ header{
   font-size:13px;line-height:1.7;
 }
 
-/* ENDEREÇO EM DESTAQUE */
-.store-address{
-  display:none;
-  position:relative;
-  margin:18px auto 25px;
-  padding:18px 20px;
-  border:1px solid #cfe3ec;
-  border-radius:16px;
-  background:linear-gradient(120deg,#eef8fc,#ffffff);
-  box-shadow:0 7px 22px rgba(7,27,49,.07);
-  text-align:left;
-}
-.store-address.visible{display:flex;align-items:center;gap:15px}
-.address-icon{
-  flex:0 0 49px;width:49px;height:49px;
-  display:grid;place-items:center;
-  border-radius:14px;background:var(--navy);color:#fff;
-  font-size:25px;
-}
-.address-content{min-width:0;flex:1}
-.address-label{
-  margin-bottom:5px;color:var(--blue);
-  font-size:10px;font-weight:900;
-  letter-spacing:1.5px;text-transform:uppercase;
-}
-.address-content h2{
-  margin-bottom:5px;color:var(--navy);
-  font-family:Georgia,serif;font-size:19px;
-}
-.address-content p{
-  color:#455b6b;font-size:13px;line-height:1.6;
-  overflow-wrap:anywhere;
-}
-.address-map{
-  flex:0 0 auto;display:inline-flex;
-  align-items:center;justify-content:center;
-  padding:11px 14px;border-radius:30px;
-  background:var(--navy);color:#fff;
-  font-size:11px;font-weight:900;white-space:nowrap;
-}
-.address-map:hover{background:var(--blue)}
-
 /* SEÇÕES */
 .section-head{
   display:flex;align-items:end;justify-content:space-between;
@@ -340,6 +298,29 @@ footer{
   background:#fff;color:var(--muted);text-align:center;font-size:12px;
 }
 footer strong{color:var(--navy);letter-spacing:1.5px}
+
+/* ENDEREÇO DISCRETO NO RODAPÉ */
+.store-location{
+  display:none;
+  max-width:600px;
+  margin:13px auto 0;
+  color:#a0aab2;
+  font-size:10px;
+  font-weight:normal;
+  line-height:1.6;
+  letter-spacing:.2px;
+  text-align:center;
+}
+.store-location.visible{display:block}
+.store-location a{
+  color:inherit;
+  text-decoration:none;
+}
+.store-location a:hover{
+  color:var(--muted);
+  text-decoration:underline;
+}
+
 .developer{
   margin-top:13px;padding:13px 10px;
   border:1px solid #dce5eb;border-radius:12px;
@@ -441,13 +422,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   .benefit-copy strong{font-size:12px}
   .benefit-copy small{font-size:10px}
   .video-card{flex-basis:245px;max-width:245px}
-
-  .store-address{padding:15px 13px}
-  .store-address.visible{gap:10px;flex-wrap:wrap}
-  .address-icon{flex-basis:42px;width:42px;height:42px;font-size:22px}
-  .address-content h2{font-size:17px}
-  .address-content p{font-size:12px}
-  .address-map{margin-left:52px;padding:10px 13px}
 }
 @media(max-width:390px){
   .brand{gap:4px}
@@ -494,20 +468,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <div class="eyebrow">Bem-vindo</div>
     <h2>Qualidade que vem do mar</h2>
     <p>Conheça nossas opções, escolha suas ostras e faça seu pedido de maneira simples e rápida.</p>
-  </section>
-
-  <!-- ENDEREÇO ATUALIZADO PELO PAINEL ADMINISTRATIVO -->
-  <section class="store-address" id="store-address">
-    <div class="address-icon">📍</div>
-    <div class="address-content">
-      <div class="address-label">Venha nos visitar</div>
-      <h2>Onde estamos</h2>
-      <p id="store-address-text"></p>
-    </div>
-    <a class="address-map" id="store-address-map"
-       href="#" target="_blank" rel="noopener">
-      Ver localização ↗
-    </a>
   </section>
 
   <section id="cardapio">
@@ -661,6 +621,8 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   <strong>👑 O REI DAS OSTRAS</strong>
   <p style="margin-top:7px">Frescor, cuidado e sabor do mar.</p>
 
+  <p class="store-location" id="store-location"></p>
+
   <div class="developer">
     <strong>DESENVOLVIDO POR DZ19 OFICIAL</strong>
     <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener noreferrer">
@@ -727,6 +689,14 @@ const supabaseClient = window.supabase.createClient(
 let WHATSAPP = "5598999999999";
 let INSTAGRAM = "https://instagram.com/oreisdasostras";
 
+const DEFAULT_STORE_ADDRESS =
+  "Raposa, SLZ • Próximo a Dunas Litorâneas • Bairro Farol";
+
+const brl = value => Number(value).toLocaleString("pt-BR",{
+  style:"currency",
+  currency:"BRL"
+});
+
 const defaultProducts = [
   {
     id:1,
@@ -756,11 +726,6 @@ const defaultProducts = [
 
 let products = [...defaultProducts];
 let cart = [];
-
-const brl = value => Number(value).toLocaleString("pt-BR",{
-  style:"currency",
-  currency:"BRL"
-});
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g,character => ({
@@ -904,28 +869,31 @@ document.getElementById("site-logo").addEventListener("error",function(){
   document.getElementById("brand-fallback").style.display = "block";
 });
 
-/* ENDEREÇO DA LOJA */
+/* ENDEREÇO DISCRETO DA LOJA NO RODAPÉ */
 function updateStoreAddress(value){
-  const section = document.getElementById("store-address");
-  const addressText = document.getElementById("store-address-text");
-  const mapLink = document.getElementById("store-address-map");
+  const locationElement = document.getElementById("store-location");
 
-  const address = String(value || "").trim();
+  if(!locationElement) return;
+
+  const address = String(value || DEFAULT_STORE_ADDRESS).trim();
 
   if(!address){
-    section.classList.remove("visible");
-    section.style.display = "none";
+    locationElement.classList.remove("visible");
+    locationElement.textContent = "";
     return;
   }
 
-  addressText.textContent = address;
-
-  mapLink.href =
+  const mapURL =
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(address);
 
-  section.style.display = "flex";
-  section.classList.add("visible");
+  locationElement.innerHTML =
+    '<a href="' + escapeHTML(mapURL) +
+    '" target="_blank" rel="noopener noreferrer">📍 ' +
+    escapeHTML(address) +
+    '</a>';
+
+  locationElement.classList.add("visible");
 }
 
 /* CONFIGURAÇÕES */
@@ -951,11 +919,11 @@ async function loadSettings(){
 
     if(settings.instagram) INSTAGRAM = normalizeInstagram(settings.instagram);
 
-    updateStoreAddress(settings.address || "");
+    updateStoreAddress(settings.address || DEFAULT_STORE_ADDRESS);
     updateContactLinks();
   }catch(error){
     console.error("Erro ao carregar configurações:",error);
-    updateStoreAddress("");
+    updateStoreAddress(DEFAULT_STORE_ADDRESS);
     updateContactLinks();
   }
 }
@@ -1466,6 +1434,7 @@ document.getElementById("tracking-code").addEventListener("keydown",event => {
 render();
 update();
 updateContactLinks();
+updateStoreAddress(DEFAULT_STORE_ADDRESS);
 
 Promise.all([
   loadSettings(),
