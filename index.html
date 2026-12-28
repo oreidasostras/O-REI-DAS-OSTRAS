@@ -7,448 +7,167 @@
 <meta name="description" content="O Rei das Ostras — frescor, qualidade e sabor do mar.">
 <title>O Rei das Ostras | Ostras disponíveis</title>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
 :root{
-  --navy:#071b31;
-  --blue:#167da0;
-  --white:#fff;
-  --muted:#687987;
-  --line:#e5eaee;
-  --shadow:0 8px 24px rgba(0,0,0,.07);
+  --navy:#071b31;--blue:#167da0;--white:#fff;
+  --muted:#687987;--line:#e5eaee;--shadow:0 8px 24px rgba(0,0,0,.07);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-  background:#fff;color:var(--navy);
-  font-family:Arial,Helvetica,sans-serif;
-  padding-bottom:88px;
-}
+body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif;padding-bottom:88px}
 button,input{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-
-/* CABEÇALHO */
-header{
-  position:sticky;top:0;z-index:30;
-  background:#fff;border-bottom:1px solid var(--line);
-}
-.head{
-  max-width:1180px;min-height:78px;margin:auto;
-  padding:9px 17px;display:flex;
-  align-items:center;justify-content:space-between;gap:12px;
-}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.head{max-width:1180px;min-height:78px;margin:auto;padding:9px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;min-width:0}
-.logo{
-  width:190px;max-width:43vw;height:58px;
-  object-fit:contain;object-position:left center;
-}
-.brand-fallback{
-  display:none;font-family:Georgia,serif;
-  font-size:20px;font-weight:bold;color:var(--navy);
-}
+.logo{width:190px;max-width:43vw;height:58px;object-fit:contain;object-position:left center}
+.brand-fallback{display:none;font-family:Georgia,serif;font-size:20px;font-weight:bold;color:var(--navy)}
 .head-actions{display:flex;align-items:center;gap:8px}
-.pill{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 15px;border:1px solid #dce5eb;
-  border-radius:30px;color:var(--navy);
-  font-size:12px;font-weight:bold;white-space:nowrap;background:#fff;
-}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #dce5eb;border-radius:30px;color:var(--navy);font-size:12px;font-weight:bold;white-space:nowrap;background:#fff}
 .pill.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-
-/* BANNER */
 .hero{width:100%;max-width:1180px;margin:15px auto 0;padding:0 14px}
-.hero-inner{
-  width:100%;aspect-ratio:16/9;position:relative;
-  overflow:hidden;border-radius:14px;background:#fff;
-}
-.hero-image{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain;object-position:center;background:#fff;
-}
-
-/* CONTEÚDO */
+.hero-inner{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:14px;background:#fff}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
 .wrap{max-width:1180px;margin:auto;padding:0 16px}
 .intro{padding:32px 0 12px;text-align:center}
-.eyebrow,.section-kicker{
-  color:var(--blue);font-size:11px;font-weight:900;
-  letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;
-}
-.intro h2,.section-head h2,.about h2{
-  font-family:Georgia,serif;color:var(--navy);
-}
+.eyebrow,.section-kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.intro h2,.section-head h2,.about h2{font-family:Georgia,serif;color:var(--navy)}
 .intro h2{font-size:clamp(25px,4vw,35px);margin-bottom:9px}
-.intro p{
-  max-width:600px;margin:auto;color:var(--muted);
-  font-size:13px;line-height:1.7;
-}
-
-/* SEÇÕES */
-.section-head{
-  display:flex;align-items:end;justify-content:space-between;
-  gap:12px;margin:25px 0 15px;
-}
+.intro p{max-width:600px;margin:auto;color:var(--muted);font-size:13px;line-height:1.7}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 15px}
 .section-kicker{font-size:10px;letter-spacing:1.5px;margin-bottom:6px}
 .section-head h2{font-size:25px}
 .section-head p{color:var(--muted);font-size:12px;margin-top:5px}
-.categories{
-  display:flex;gap:9px;overflow-x:auto;
-  padding:4px 0 13px;scrollbar-width:none;
-}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:4px 0 13px;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
-.cat{
-  flex:0 0 auto;padding:11px 19px;border:1px solid #dce5eb;
-  border-radius:30px;background:#fff;color:var(--navy);
-  font-size:12px;font-weight:bold;
-}
+.cat{flex:0 0 auto;padding:11px 19px;border:1px solid #dce5eb;border-radius:30px;background:#fff;color:var(--navy);font-size:12px;font-weight:bold}
 .cat.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-
-/* CARROSSEL DE PRODUTOS */
-.products-grid{
-  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
-  padding:3px 2px 16px;scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;scrollbar-width:thin;
-  scrollbar-color:var(--blue) transparent;
-}
-.products-grid::-webkit-scrollbar{height:5px}
+.products-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.products-grid::-webkit-scrollbar,.videos-track::-webkit-scrollbar{height:5px}
 .products-grid::-webkit-scrollbar-track{background:#edf1f4;border-radius:10px}
-.products-grid::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
-.card{
-  position:relative;flex:0 0 255px;max-width:255px;
-  overflow:hidden;scroll-snap-align:start;
-  border:1px solid var(--line);border-radius:15px;
-  background:#fff;box-shadow:var(--shadow);
-}
-.photo,.photo-placeholder{
-  display:block;width:100%;height:165px;object-fit:cover;background:#f3f6f8;
-}
-.photo-placeholder{
-  display:none;align-items:center;justify-content:center;font-size:65px;
-}
-.tag{
-  position:absolute;top:10px;left:10px;padding:7px 11px;
-  border-radius:30px;background:var(--navy);color:#fff;
-  font-size:9px;font-weight:900;
-}
+.products-grid::-webkit-scrollbar-thumb,.videos-track::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
+.card{position:relative;flex:0 0 255px;max-width:255px;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow)}
+.photo,.photo-placeholder{display:block;width:100%;height:165px;object-fit:cover;background:#f3f6f8}
+.photo-placeholder{display:none;align-items:center;justify-content:center;font-size:65px}
+.tag{position:absolute;top:10px;left:10px;padding:7px 11px;border-radius:30px;background:var(--navy);color:#fff;font-size:9px;font-weight:900}
 .details{padding:14px}
-.details h3{
-  font-family:Georgia,serif;font-size:18px;
-  color:var(--navy);margin-bottom:7px;
-}
+.details h3{font-family:Georgia,serif;font-size:18px;color:var(--navy);margin-bottom:7px}
 .details p{min-height:36px;color:var(--muted);font-size:12px;line-height:1.5}
-.buyline{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;margin-top:14px;
-}
+.buyline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
 .price{color:var(--navy);font-size:19px;font-weight:900;white-space:nowrap}
-.add{
-  padding:10px 13px;border:0;border-radius:30px;
-  background:var(--navy);color:#fff;font-size:11px;font-weight:900;
-}
+.add{padding:10px 13px;border:0;border-radius:30px;background:var(--navy);color:#fff;font-size:11px;font-weight:900}
 .empty{padding:20px 0;color:var(--muted);font-size:13px}
 .carousel-hint{margin-top:1px;color:var(--muted);text-align:center;font-size:11px}
-
-/* CARROSSEL DE VÍDEOS */
 .videos-section{margin:30px 0 25px}
-.videos-track{
-  display:flex;gap:14px;overflow-x:auto;
-  padding:3px 2px 15px;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:thin;
-  scrollbar-color:var(--blue) transparent;
-}
-.videos-track::-webkit-scrollbar{height:5px}
-.videos-track::-webkit-scrollbar-thumb{
-  background:var(--blue);border-radius:10px;
-}
-.video-card{
-  flex:0 0 280px;max-width:280px;
-  overflow:hidden;scroll-snap-align:start;
-  border:1px solid var(--line);border-radius:15px;
-  background:#fff;box-shadow:var(--shadow);
-}
-.video-frame{
-  position:relative;width:100%;aspect-ratio:9/16;
-  max-height:390px;background:#071b31;
-  overflow:hidden;
-}
-.video-frame video,.video-frame iframe{
-  width:100%;height:100%;display:block;
-  border:0;object-fit:contain;background:#071b31;
-}
+.videos-track{display:flex;gap:14px;overflow-x:auto;padding:3px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.video-card{flex:0 0 280px;max-width:280px;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow)}
+.video-frame{position:relative;width:100%;aspect-ratio:9/16;max-height:390px;background:#071b31;overflow:hidden}
+.video-frame video,.video-frame iframe{width:100%;height:100%;display:block;border:0;object-fit:contain;background:#071b31}
 .video-frame iframe{position:absolute;inset:0}
 .video-info{padding:13px}
-.video-info h3{
-  font-family:Georgia,serif;font-size:16px;
-  color:var(--navy);margin-bottom:5px;
-}
+.video-info h3{font-family:Georgia,serif;font-size:16px;color:var(--navy);margin-bottom:5px}
 .video-info p{font-size:11px;color:var(--muted);line-height:1.5}
-.videos-empty{
-  width:100%;padding:22px 15px;
-  border:1px dashed #dce5eb;border-radius:13px;
-  text-align:center;color:var(--muted);
-  font-size:12px;line-height:1.7;background:#fafcfd;
-}
-.video-loading{
-  width:100%;padding:18px;text-align:center;
-  color:var(--muted);font-size:12px;
-}
-
-/* CARROSSEL COMPACTO DE SERVIÇOS */
-.benefits{
-  position:relative;display:flex;align-items:center;
-  width:100%;max-width:650px;min-height:76px;
-  margin:23px auto;padding:10px 14px;
-  overflow:hidden;border:1px solid var(--line);
-  border-radius:14px;background:linear-gradient(110deg,#f8fbfd,#fff);
-  box-shadow:0 4px 15px rgba(7,27,49,.045);
-}
-.benefits-track{
-  display:flex;width:100%;
-  transition:transform .55s cubic-bezier(.22,.61,.36,1);
-  will-change:transform;
-}
-.benefit{
-  flex:0 0 100%;min-width:100%;
-  display:flex;align-items:center;justify-content:center;
-  gap:13px;padding:5px 8px;
-}
-.benefit-icon{
-  flex:0 0 43px;width:43px;height:43px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:12px;background:#eaf4f8;
-  color:var(--blue);font-size:23px;
-}
-.benefit-icon svg{
-  width:23px;height:23px;stroke:currentColor;fill:none;
-  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
-}
+.videos-empty{width:100%;padding:22px 15px;border:1px dashed #dce5eb;border-radius:13px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;background:#fafcfd}
+.video-loading{width:100%;padding:18px;text-align:center;color:var(--muted);font-size:12px}
+.benefits{position:relative;display:flex;align-items:center;width:100%;max-width:650px;min-height:76px;margin:23px auto;padding:10px 14px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#f8fbfd,#fff);box-shadow:0 4px 15px rgba(7,27,49,.045)}
+.benefits-track{display:flex;width:100%;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.benefit{flex:0 0 100%;min-width:100%;display:flex;align-items:center;justify-content:center;gap:13px;padding:5px 8px}
+.benefit-icon{flex:0 0 43px;width:43px;height:43px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#eaf4f8;color:var(--blue);font-size:23px}
+.benefit-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .benefit-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
 .benefit-copy strong{color:var(--navy);font-size:13px;font-weight:900;line-height:1.2}
 .benefit-copy small{color:var(--muted);font-size:11px;line-height:1.35}
 .benefit.quality .benefit-icon{background:#fff3d9;color:#b47b19}
 .benefit.quality .benefit-copy strong{color:#956313;font-size:13.5px}
-.benefit-dots{
-  position:absolute;bottom:6px;left:50%;
-  transform:translateX(-50%);
-  display:flex;align-items:center;gap:5px;
-}
-.benefit-dot{
-  width:5px;height:5px;padding:0;border:0;
-  border-radius:10px;background:#cbd6dd;transition:all .3s ease;
-}
+.benefit-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px}
+.benefit-dot{width:5px;height:5px;padding:0;border:0;border-radius:10px;background:#cbd6dd;transition:all .3s ease}
 .benefit-dot.active{width:17px;background:var(--blue)}
-
-/* SOBRE */
-.about{
-  margin:28px 0;padding:27px 20px;
-  border:1px solid var(--line);border-radius:17px;
-  background:#fff;text-align:center;
-}
+.about{margin:28px 0;padding:27px 20px;border:1px solid var(--line);border-radius:17px;background:#fff;text-align:center}
 .about h2{font-size:25px;margin-bottom:10px}
-.about p{
-  max-width:650px;margin:auto;color:var(--muted);
-  font-size:13px;line-height:1.7;
-}
-
-/* ACOMPANHAMENTO */
-.tracking-box{
-  max-width:540px;margin:20px auto 0;padding:17px;
-  border:1px solid var(--line);border-radius:13px;
-  background:#f9fbfc;text-align:left;
-}
-.tracking-box label{
-  display:block;margin-bottom:7px;color:var(--navy);
-  font-size:12px;font-weight:bold;
-}
-.tracking-box input{
-  width:100%;padding:13px;border:1px solid #dce5eb;
-  border-radius:9px;background:#fff;color:var(--navy);
-  outline:none;text-transform:uppercase;
-}
-.track-button{
-  width:100%;margin-top:10px;padding:13px;
-  border:0;border-radius:9px;background:var(--navy);
-  color:#fff;font-weight:bold;
-}
-.track-result{
-  display:none;margin-top:15px;padding:15px;
-  border:1px solid var(--line);border-radius:10px;background:#fff;
-}
+.about p{max-width:650px;margin:auto;color:var(--muted);font-size:13px;line-height:1.7}
+.tracking-box{max-width:540px;margin:20px auto 0;padding:17px;border:1px solid var(--line);border-radius:13px;background:#f9fbfc;text-align:left}
+.tracking-box label{display:block;margin-bottom:7px;color:var(--navy);font-size:12px;font-weight:bold}
+.tracking-box input{width:100%;padding:13px;border:1px solid #dce5eb;border-radius:9px;background:#fff;color:var(--navy);outline:none;text-transform:uppercase}
+.track-button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:bold}
+.track-result{display:none;margin-top:15px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .track-result.show{display:block}
 .track-result h3{font-size:15px;margin-bottom:8px}
 .track-status{color:var(--blue);font-size:17px;font-weight:900}
 .track-details{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
 
-/* CONTATO */
-.contact-links{
-  display:flex;justify-content:center;gap:10px;
-  flex-wrap:wrap;margin-top:17px;
-}
-.contact-links a{
-  display:flex;align-items:center;gap:8px;padding:11px 17px;
-  border:1px solid var(--line);border-radius:30px;
-  color:var(--navy);font-size:12px;font-weight:bold;background:#fff;
-}
+/* MAPA DO ENTREGADOR */
+.delivery-map-box{display:none;margin-top:15px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.delivery-map-box.show{display:block}
+.delivery-map-title{font-size:13px;font-weight:900;margin-bottom:6px}
+.delivery-map-message{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+#delivery-map{width:100%;height:270px;border-radius:10px;background:#edf2f5;z-index:1}
+.map-updated{font-size:10px;color:var(--muted);margin-top:8px}
+.map-google-link{display:inline-block;margin-top:9px;color:var(--blue);font-size:12px;font-weight:bold;text-decoration:underline}
+.contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.contact-links a{display:flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid var(--line);border-radius:30px;color:var(--navy);font-size:12px;font-weight:bold;background:#fff}
 .contact-links svg{width:19px;height:19px}
-
-/* RODAPÉ */
-footer{
-  padding:26px 15px;border-top:1px solid var(--line);
-  background:#fff;color:var(--muted);text-align:center;font-size:12px;
-}
+footer{padding:26px 15px;border-top:1px solid var(--line);background:#fff;color:var(--muted);text-align:center;font-size:12px}
 footer strong{color:var(--navy);letter-spacing:1.5px}
-
-/* ENDEREÇO DISCRETO NO RODAPÉ */
-.store-location{
-  display:none;
-  max-width:600px;
-  margin:13px auto 0;
-  color:#a0aab2;
-  font-size:10px;
-  font-weight:normal;
-  line-height:1.6;
-  letter-spacing:.2px;
-  text-align:center;
-}
+.store-location{display:none;max-width:600px;margin:13px auto 0;color:#a0aab2;font-size:10px;font-weight:normal;line-height:1.6;letter-spacing:.2px;text-align:center}
 .store-location.visible{display:block}
-.store-location a{
-  color:inherit;
-  text-decoration:none;
-}
-.store-location a:hover{
-  color:var(--muted);
-  text-decoration:underline;
-}
-
-.developer{
-  margin-top:13px;padding:13px 10px;
-  border:1px solid #dce5eb;border-radius:12px;
-  background:#f8fbfd;color:var(--navy);
-  font-size:11px;font-weight:bold;letter-spacing:1px;
-}
-.developer strong{
-  display:block;color:var(--navy);font-size:13px;
-  letter-spacing:1.5px;margin-bottom:5px;
-}
-.developer a{
-  display:inline-block;color:var(--blue);
-  font-size:12px;font-weight:900;letter-spacing:.5px;
-  text-decoration:none;
-}
+.store-location a{color:inherit;text-decoration:none}
+.store-location a:hover{color:var(--muted);text-decoration:underline}
+.developer{margin-top:13px;padding:13px 10px;border:1px solid #dce5eb;border-radius:12px;background:#f8fbfd;color:var(--navy);font-size:11px;font-weight:bold;letter-spacing:1px}
+.developer strong{display:block;color:var(--navy);font-size:13px;letter-spacing:1.5px;margin-bottom:5px}
+.developer a{display:inline-block;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.5px;text-decoration:none}
 .developer a:hover{text-decoration:underline}
-
-/* BOTÕES FLUTUANTES */
-.float{
-  position:fixed;right:14px;bottom:105px;z-index:20;
-  display:flex;flex-direction:column;gap:9px;
-}
-.float a{
-  width:45px;height:45px;display:grid;place-items:center;
-  border-radius:50%;color:white;box-shadow:0 5px 15px #0002;
-}
+.float{position:fixed;right:14px;bottom:105px;z-index:20;display:flex;flex-direction:column;gap:9px}
+.float a{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;color:white;box-shadow:0 5px 15px #0002}
 .float svg{width:23px;height:23px}
 .wa{background:#159b65}
 .ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
-
-/* BARRA DO PEDIDO */
-.bottom-order{
-  position:fixed;right:0;bottom:0;left:0;z-index:25;
-  padding:10px 14px;border-top:1px solid var(--line);
-  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
-}
-.order-btn{
-  display:flex;align-items:center;justify-content:space-between;
-  width:100%;max-width:1150px;margin:auto;padding:15px 18px;
-  border:0;border-radius:13px;background:var(--navy);
-  color:#fff;font-size:15px;font-weight:900;
-}
-
-/* CARRINHO */
-.modal-bg{
-  position:fixed;inset:0;z-index:60;display:none;
-  align-items:center;justify-content:center;padding:15px;background:#0008;
-}
+.bottom-order{position:fixed;right:0;bottom:0;left:0;z-index:25;padding:10px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(12px)}
+.order-btn{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1150px;margin:auto;padding:15px 18px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-size:15px;font-weight:900}
+.modal-bg{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:15px;background:#0008}
 .modal-bg.show{display:flex}
-.modal{
-  width:100%;max-width:460px;max-height:88vh;overflow:auto;
-  padding:21px;border:1px solid var(--line);border-radius:18px;
-  background:#fff;color:var(--navy);box-shadow:var(--shadow);
-}
-.modal h2{
-  margin-bottom:15px;color:var(--navy);
-  font-family:Georgia,serif;font-size:24px;
-}
-.cart-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;
-}
+.modal{width:100%;max-width:460px;max-height:88vh;overflow:auto;padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--navy);box-shadow:var(--shadow)}
+.modal h2{margin-bottom:15px;color:var(--navy);font-family:Georgia,serif;font-size:24px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
 .qty{display:flex;align-items:center;gap:9px}
-.qty button{
-  padding:7px 11px;border:0;border-radius:7px;
-  background:var(--navy);color:white;
-}
+.qty button{padding:7px 11px;border:0;border-radius:7px;background:var(--navy);color:white}
 .modal label{display:block;margin:13px 0 6px;color:var(--navy);font-size:12px}
-.modal input{
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:9px;outline:none;background:#fff;color:var(--navy);
-}
-.total{
-  display:flex;justify-content:space-between;padding:17px 0;
-  color:var(--navy);font-size:19px;font-weight:bold;
-}
-.send{
-  width:100%;margin-top:11px;padding:14px;border:0;
-  border-radius:10px;background:var(--navy);color:#fff;font-weight:900;
-}
+.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;outline:none;background:#fff;color:var(--navy)}
+.total{display:flex;justify-content:space-between;padding:17px 0;color:var(--navy);font-size:19px;font-weight:bold}
+.send{width:100%;margin-top:11px;padding:14px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:900}
 .send:disabled{opacity:.6;cursor:wait}
 .send.secondary{border:1px solid var(--line);background:#fff;color:var(--navy)}
-
 @media(max-width:700px){
-  .head{min-height:70px;padding:8px 11px}
-  .logo{height:48px}
-  .pill{padding:9px 11px;font-size:10px}
-  .hero{margin-top:11px}
-  .hero-inner{border-radius:10px}
-  .card{flex-basis:220px;max-width:220px}
-  .photo,.photo-placeholder{height:140px}
-  .details{padding:12px}
-  .details h3{font-size:16px}
-  .price{font-size:17px}
-  .add{padding:9px 11px;font-size:10px}
-  .benefits{min-height:72px;margin:19px auto;padding:9px 10px}
-  .benefit{gap:10px}
-  .benefit-icon{flex-basis:39px;width:39px;height:39px;font-size:21px}
-  .benefit-copy strong{font-size:12px}
-  .benefit-copy small{font-size:10px}
-  .video-card{flex-basis:245px;max-width:245px}
+.head{min-height:70px;padding:8px 11px}.logo{height:48px}.pill{padding:9px 11px;font-size:10px}
+.hero{margin-top:11px}.hero-inner{border-radius:10px}
+.card{flex-basis:220px;max-width:220px}.photo,.photo-placeholder{height:140px}
+.details{padding:12px}.details h3{font-size:16px}.price{font-size:17px}
+.add{padding:9px 11px;font-size:10px}
+.benefits{min-height:72px;margin:19px auto;padding:9px 10px}
+.benefit{gap:10px}.benefit-icon{flex-basis:39px;width:39px;height:39px;font-size:21px}
+.benefit-copy strong{font-size:12px}.benefit-copy small{font-size:10px}
+.video-card{flex-basis:245px;max-width:245px}
 }
 @media(max-width:390px){
-  .brand{gap:4px}
-  .logo{max-width:37vw}
-  .pill{padding:8px;font-size:9px}
-  .card{flex-basis:205px;max-width:205px}
-  .photo,.photo-placeholder{height:130px}
-  .buyline{gap:5px}
-  .add{padding:9px}
-  .benefits{min-height:69px;padding:8px 5px}
-  .benefit{gap:8px}
+.brand{gap:4px}.logo{max-width:37vw}.pill{padding:8px;font-size:9px}
+.card{flex-basis:205px;max-width:205px}.photo,.photo-placeholder{height:130px}
+.buyline{gap:5px}.add{padding:9px}
+.benefits{min-height:69px;padding:8px 5px}.benefit{gap:8px}
 }
-@media(prefers-reduced-motion:reduce){
-  .benefits-track,.benefit-dot{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.benefits-track,.benefit-dot{transition:none}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="head">
     <a class="brand" href="#inicio" aria-label="O Rei das Ostras - início">
       <img class="logo" id="site-logo" src="assets/logo.png" alt="O Rei das Ostras">
       <span class="brand-fallback" id="brand-fallback">O REI DAS OSTRAS</span>
     </a>
-
     <div class="head-actions">
       <a class="pill" href="#acompanhar">Acompanhar pedido</a>
       <a class="pill primary" href="#cardapio">Fazer pedido →</a>
@@ -463,7 +182,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 </section>
 
 <main class="wrap">
-
   <section class="intro">
     <div class="eyebrow">Bem-vindo</div>
     <h2>Qualidade que vem do mar</h2>
@@ -471,99 +189,34 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   </section>
 
   <section id="cardapio">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Nossas ostras</div>
-        <h2>Ostras disponíveis na casa</h2>
-        <p>Escolha seus produtos e adicione ao pedido.</p>
-      </div>
-    </div>
-
-    <div class="categories">
-      <button class="cat active" data-filter="todos">🦪 Ostras</button>
-    </div>
-
+    <div class="section-head"><div>
+      <div class="section-kicker">Nossas ostras</div>
+      <h2>Ostras disponíveis na casa</h2>
+      <p>Escolha seus produtos e adicione ao pedido.</p>
+    </div></div>
+    <div class="categories"><button class="cat active" data-filter="todos">🦪 Ostras</button></div>
     <div class="products-grid" id="cards"></div>
     <p class="carousel-hint">← Deslize para o lado para ver os produtos →</p>
   </section>
 
   <section class="videos-section" id="videos">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Por dentro da nossa loja</div>
-        <h2>Vídeos e bastidores</h2>
-        <p>Acompanhe um pouco mais do nosso dia a dia.</p>
-      </div>
-    </div>
-
-    <div class="videos-track" id="videos-track">
-      <div class="video-loading">Carregando vídeos...</div>
-    </div>
+    <div class="section-head"><div>
+      <div class="section-kicker">Por dentro da nossa loja</div>
+      <h2>Vídeos e bastidores</h2>
+      <p>Acompanhe um pouco mais do nosso dia a dia.</p>
+    </div></div>
+    <div class="videos-track" id="videos-track"><div class="video-loading">Carregando vídeos...</div></div>
     <p class="carousel-hint" id="videos-hint">← Deslize para o lado para assistir aos vídeos →</p>
   </section>
 
   <section class="benefits" aria-label="Serviços e vantagens">
     <div class="benefits-track" id="benefits-track">
-
-      <div class="benefit">
-        <span class="benefit-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 7h11v11H3z"/>
-            <path d="M14 11h4l3 3v4h-7z"/>
-            <circle cx="7.5" cy="18" r="2"/>
-            <circle cx="17.5" cy="18" r="2"/>
-          </svg>
-        </span>
-        <span class="benefit-copy">
-          <strong>Delivery</strong>
-          <small>Receba seu pedido com praticidade.</small>
-        </span>
-      </div>
-
-      <div class="benefit">
-        <span class="benefit-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 10h18"/>
-            <path d="M5 10v10h14V10"/>
-            <path d="M3 10l2-6h14l2 6"/>
-            <path d="M9 20v-6h6v6"/>
-          </svg>
-        </span>
-        <span class="benefit-copy">
-          <strong>Retirada no local</strong>
-          <small>Faça seu pedido e combine a retirada.</small>
-        </span>
-      </div>
-
-      <div class="benefit quality">
-        <span class="benefit-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
-          </svg>
-        </span>
-        <span class="benefit-copy">
-          <strong>Qualidade em cada detalhe</strong>
-          <small>Cuidado e atenção em cada pedido.</small>
-        </span>
-      </div>
-
-      <div class="benefit">
-        <span class="benefit-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 7v5l3 2"/>
-            <path d="M8 2h8"/>
-          </svg>
-        </span>
-        <span class="benefit-copy">
-          <strong>Acompanhamento em tempo real</strong>
-          <small>Consulte as atualizações do seu pedido.</small>
-        </span>
-      </div>
-
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span><span class="benefit-copy"><strong>Delivery</strong><small>Receba seu pedido com praticidade.</small></span></div>
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18"/><path d="M5 10v10h14V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/></svg></span><span class="benefit-copy"><strong>Retirada no local</strong><small>Faça seu pedido e combine a retirada.</small></span></div>
+      <div class="benefit quality"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="benefit-copy"><strong>Qualidade em cada detalhe</strong><small>Cuidado e atenção em cada pedido.</small></span></div>
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M8 2h8"/></svg></span><span class="benefit-copy"><strong>Acompanhamento em tempo real</strong><small>Consulte as atualizações do seu pedido.</small></span></div>
     </div>
-
-    <div class="benefit-dots" id="benefit-dots" aria-label="Selecionar benefício">
+    <div class="benefit-dots" id="benefit-dots">
       <button class="benefit-dot active" type="button" aria-label="Benefício 1"></button>
       <button class="benefit-dot" type="button" aria-label="Benefício 2"></button>
       <button class="benefit-dot" type="button" aria-label="Benefício 3"></button>
@@ -579,7 +232,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   <section class="about" id="acompanhar">
     <h2>📦 Acompanhar meu pedido</h2>
     <p>Já fez seu pedido? Digite o código recebido para consultar o andamento.</p>
-
     <div class="tracking-box">
       <label for="tracking-code">Código do pedido</label>
       <input id="tracking-code" type="text" placeholder="Ex.: REI-123456" maxlength="40" autocomplete="off">
@@ -589,6 +241,14 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
         <h3 id="track-title">Resultado do pedido</h3>
         <div class="track-status" id="track-status"></div>
         <div class="track-details" id="track-details"></div>
+
+        <div class="delivery-map-box" id="delivery-map-box">
+          <div class="delivery-map-title">📍 Localização do entregador</div>
+          <p class="delivery-map-message" id="delivery-map-message">Aguardando o compartilhamento da localização pelo entregador.</p>
+          <div id="delivery-map"></div>
+          <div class="map-updated" id="map-updated"></div>
+          <a class="map-google-link" id="map-google-link" href="#" target="_blank" rel="noopener" style="display:none">Abrir localização no Google Maps</a>
+        </div>
       </div>
     </div>
   </section>
@@ -596,21 +256,13 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   <section class="about" id="contato">
     <h2>Fale com a gente</h2>
     <p>Entre em contato pelo WhatsApp ou acompanhe nossas novidades pelo Instagram.</p>
-
     <div class="contact-links">
       <a id="contact-whatsapp" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-          <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
-        </svg>
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
         WhatsApp
       </a>
-
       <a id="contact-instagram" href="https://instagram.com/oreisdasostras" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
         Instagram @oreisdasostras
       </a>
     </div>
@@ -620,30 +272,19 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 <footer>
   <strong>👑 O REI DAS OSTRAS</strong>
   <p style="margin-top:7px">Frescor, cuidado e sabor do mar.</p>
-
   <p class="store-location" id="store-location"></p>
-
   <div class="developer">
     <strong>DESENVOLVIDO POR DZ19 OFICIAL</strong>
-    <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener noreferrer">
-      @dz19oficial
-    </a>
+    <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener noreferrer">@dz19oficial</a>
   </div>
 </footer>
 
 <div class="float">
   <a class="ig" id="ig-float" href="https://instagram.com/oreisdasostras" target="_blank" rel="noopener" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
-    </svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
   </a>
-
   <a class="wa" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 32 32" fill="currentColor">
-      <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
-    </svg>
+    <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
   </a>
 </div>
 
@@ -658,82 +299,51 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
   <div class="modal">
     <h2 id="cart-title">🛒 Meu pedido</h2>
     <div id="cart-list"></div>
-
-    <div class="total">
-      <span>Total</span>
-      <span id="total">R$ 0,00</span>
-    </div>
-
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
     <label for="customer">Seu nome</label>
     <input id="customer" autocomplete="name" placeholder="Nome completo">
-
     <label for="address">Endereço para entrega</label>
     <input id="address" autocomplete="street-address" placeholder="Rua, número e bairro">
-
     <button class="send" id="send-button" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button>
     <button class="send secondary" onclick="closeCart()">Continuar comprando</button>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 const SUPABASE_URL = "https://eduehgxzgwatxmzsuevg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_X19PjRSjO_xLumwxVzqbXQ_B45tz2gn";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let WHATSAPP = "5598999999999";
 let INSTAGRAM = "https://instagram.com/oreisdasostras";
 
-const DEFAULT_STORE_ADDRESS =
-  "Raposa, SLZ • Próximo a Dunas Litorâneas • Bairro Farol";
-
-const brl = value => Number(value).toLocaleString("pt-BR",{
-  style:"currency",
-  currency:"BRL"
-});
+const DEFAULT_STORE_ADDRESS = "Raposa, SLZ • Próximo a Dunas Litorâneas • Bairro Farol";
+const brl = value => Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
 const defaultProducts = [
-  {
-    id:1,
-    name:"Ostra Pequena",
-    size:"Pequena",
-    price:25,
-    img:"assets/ostra-pequena.jpg",
-    desc:"Frescor e qualidade em cada detalhe."
-  },
-  {
-    id:2,
-    name:"Ostra Média",
-    size:"Média",
-    price:35,
-    img:"assets/ostra-media.jpg",
-    desc:"O equilíbrio perfeito entre sabor e tamanho."
-  },
-  {
-    id:3,
-    name:"Ostra Grande",
-    size:"Grande",
-    price:51,
-    img:"assets/ostra-grande.jpg",
-    desc:"Para quem busca o melhor."
-  }
+  {id:1,name:"Ostra Pequena",size:"Pequena",price:25,img:"assets/ostra-pequena.jpg",desc:"Frescor e qualidade em cada detalhe."},
+  {id:2,name:"Ostra Média",size:"Média",price:35,img:"assets/ostra-media.jpg",desc:"O equilíbrio perfeito entre sabor e tamanho."},
+  {id:3,name:"Ostra Grande",size:"Grande",price:51,img:"assets/ostra-grande.jpg",desc:"Para quem busca o melhor."}
 ];
 
 let products = [...defaultProducts];
 let cart = [];
 
+/* VARIÁVEIS DO RASTREAMENTO AO VIVO */
+let deliveryMap = null;
+let deliveryMarker = null;
+let deliveryCircle = null;
+let locationPollingTimer = null;
+let currentTrackingCode = null;
+let lastMapPosition = null;
+
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g,character => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[character]);
 }
 
@@ -751,35 +361,23 @@ function getSettingURL(value){
   try{
     const parsed = JSON.parse(value);
     if(typeof parsed === "string") return parsed;
-    if(parsed && typeof parsed === "object"){
-      return parsed.url || parsed.image_url || parsed.publicUrl || "";
-    }
+    if(parsed && typeof parsed === "object") return parsed.url || parsed.image_url || parsed.publicUrl || "";
   }catch(error){}
   return String(value);
 }
 
-function normalizeWhatsApp(value){
-  return String(value || "").replace(/\D/g,"");
-}
+function normalizeWhatsApp(value){return String(value || "").replace(/\D/g,"")}
 
 function normalizeInstagram(value){
   let result = String(value || "").trim();
   if(!result) return "https://instagram.com/oreisdasostras";
   if(result.startsWith("@")) result = result.substring(1);
-
-  if(!/^https?:\/\//i.test(result)){
-    result = "https://instagram.com/" + result.replace(/^\/+/,"");
-  }
-
+  if(!/^https?:\/\//i.test(result)) result = "https://instagram.com/" + result.replace(/^\/+/,"");
   try{
     const url = new URL(result);
-    if(url.protocol !== "https:" && url.protocol !== "http:"){
-      return "https://instagram.com/oreisdasostras";
-    }
+    if(url.protocol !== "https:" && url.protocol !== "http:") return "https://instagram.com/oreisdasostras";
     return url.href;
-  }catch(error){
-    return "https://instagram.com/oreisdasostras";
-  }
+  }catch(error){return "https://instagram.com/oreisdasostras"}
 }
 
 /* CARROSSEL AUTOMÁTICO DE SERVIÇOS */
@@ -787,522 +385,269 @@ function normalizeInstagram(value){
   const track = document.getElementById("benefits-track");
   const dots = Array.from(document.querySelectorAll(".benefit-dot"));
   const carousel = document.querySelector(".benefits");
-
   if(!track || !dots.length || !carousel) return;
 
   const total = dots.length;
-  let current = 0;
-  let timer = null;
-  let touchStartX = 0;
+  let current = 0,timer = null,touchStartX = 0;
 
   function showBenefit(index){
     current = (index + total) % total;
     track.style.transform = "translateX(-" + (current * 100) + "%)";
-
-    dots.forEach((dot,i) => {
+    dots.forEach((dot,i)=>{
       dot.classList.toggle("active",i === current);
       dot.setAttribute("aria-current",i === current ? "true" : "false");
     });
   }
-
-  function nextBenefit(){
-    showBenefit(current + 1);
-  }
-
-  function stopAuto(){
-    if(timer){
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
+  function stopAuto(){if(timer){clearInterval(timer);timer=null}}
   function startAuto(){
     stopAuto();
     if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      timer = setInterval(nextBenefit,3500);
+      timer=setInterval(()=>showBenefit(current+1),3500);
     }
   }
-
-  dots.forEach((dot,index) => {
-    dot.addEventListener("click",() => {
-      showBenefit(index);
-      startAuto();
-    });
-  });
-
+  dots.forEach((dot,index)=>dot.addEventListener("click",()=>{showBenefit(index);startAuto()}));
   carousel.addEventListener("mouseenter",stopAuto);
   carousel.addEventListener("mouseleave",startAuto);
   carousel.addEventListener("focusin",stopAuto);
   carousel.addEventListener("focusout",startAuto);
-
-  carousel.addEventListener("touchstart",event => {
-    touchStartX = event.changedTouches[0].clientX;
+  carousel.addEventListener("touchstart",event=>{touchStartX=event.changedTouches[0].clientX},{passive:true});
+  carousel.addEventListener("touchend",event=>{
+    const difference=event.changedTouches[0].clientX-touchStartX;
+    if(Math.abs(difference)>40){showBenefit(difference<0?current+1:current-1);startAuto()}
   },{passive:true});
-
-  carousel.addEventListener("touchend",event => {
-    const difference = event.changedTouches[0].clientX - touchStartX;
-
-    if(Math.abs(difference) > 40){
-      showBenefit(difference < 0 ? current + 1 : current - 1);
-      startAuto();
-    }
-  },{passive:true});
-
-  document.addEventListener("visibilitychange",() => {
-    if(document.hidden) stopAuto();
-    else startAuto();
-  });
-
-  showBenefit(0);
-  startAuto();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAuto();else startAuto()});
+  showBenefit(0);startAuto();
 })();
 
 /* IMAGENS */
 function applyImage(elementId,url){
-  const element = document.getElementById(elementId);
-  const safeURL = safeImageURL(url);
-  if(element && safeURL) element.src = safeURL;
+  const element=document.getElementById(elementId);
+  const safeURL=safeImageURL(url);
+  if(element && safeURL) element.src=safeURL;
 }
-
 document.getElementById("site-logo").addEventListener("error",function(){
-  this.style.display = "none";
-  document.getElementById("brand-fallback").style.display = "block";
+  this.style.display="none";
+  document.getElementById("brand-fallback").style.display="block";
 });
 
-/* ENDEREÇO DISCRETO DA LOJA NO RODAPÉ */
+/* ENDEREÇO DA LOJA */
 function updateStoreAddress(value){
-  const locationElement = document.getElementById("store-location");
-
+  const locationElement=document.getElementById("store-location");
   if(!locationElement) return;
-
-  const address = String(value || DEFAULT_STORE_ADDRESS).trim();
-
-  if(!address){
-    locationElement.classList.remove("visible");
-    locationElement.textContent = "";
-    return;
-  }
-
-  const mapURL =
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(address);
-
-  locationElement.innerHTML =
-    '<a href="' + escapeHTML(mapURL) +
-    '" target="_blank" rel="noopener noreferrer">📍 ' +
-    escapeHTML(address) +
-    '</a>';
-
+  const address=String(value || DEFAULT_STORE_ADDRESS).trim();
+  if(!address){locationElement.classList.remove("visible");locationElement.textContent="";return}
+  const mapURL="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);
+  locationElement.innerHTML='<a href="'+escapeHTML(mapURL)+'" target="_blank" rel="noopener noreferrer">📍 '+escapeHTML(address)+'</a>';
   locationElement.classList.add("visible");
 }
 
 /* CONFIGURAÇÕES */
 async function loadSettings(){
   try{
-    const {data,error} = await supabaseClient
-      .from("site_settings")
+    const {data,error}=await supabaseClient.from("site_settings")
       .select("setting_key,setting_value")
       .in("setting_key",["logo","banner","whatsapp","instagram","address"]);
-
     if(error) throw error;
-
-    const settings = {};
-    (data || []).forEach(item => settings[item.setting_key] = item.setting_value);
-
+    const settings={};
+    (data||[]).forEach(item=>settings[item.setting_key]=item.setting_value);
     if(settings.logo) applyImage("site-logo",getSettingURL(settings.logo));
     if(settings.banner) applyImage("hero-image",getSettingURL(settings.banner));
-
-    if(settings.whatsapp){
-      const number = normalizeWhatsApp(settings.whatsapp);
-      if(number) WHATSAPP = number;
-    }
-
-    if(settings.instagram) INSTAGRAM = normalizeInstagram(settings.instagram);
-
+    if(settings.whatsapp){const number=normalizeWhatsApp(settings.whatsapp);if(number)WHATSAPP=number}
+    if(settings.instagram) INSTAGRAM=normalizeInstagram(settings.instagram);
     updateStoreAddress(settings.address || DEFAULT_STORE_ADDRESS);
     updateContactLinks();
   }catch(error){
     console.error("Erro ao carregar configurações:",error);
-    updateStoreAddress(DEFAULT_STORE_ADDRESS);
-    updateContactLinks();
+    updateStoreAddress(DEFAULT_STORE_ADDRESS);updateContactLinks();
   }
 }
 
-/* CARREGAR PRODUTOS */
+/* PRODUTOS */
 async function loadProducts(){
   try{
-    const {data,error} = await supabaseClient
-      .from("products")
+    const {data,error}=await supabaseClient.from("products")
       .select("id,name,size,description,price,image_url,active")
-      .eq("active",true)
-      .order("id",{ascending:true});
-
+      .eq("active",true).order("id",{ascending:true});
     if(error) throw error;
-
-    products = (data || []).map(product => ({
-      id:product.id,
-      name:product.name || "Produto",
-      size:product.size || "",
-      price:Number(product.price) || 0,
-      img:safeImageURL(product.image_url),
-      desc:product.description || ""
+    products=(data||[]).map(product=>({
+      id:product.id,name:product.name||"Produto",size:product.size||"",
+      price:Number(product.price)||0,img:safeImageURL(product.image_url),
+      desc:product.description||""
     }));
-
     render();
-
-    cart = cart.map(item => {
-      const updated = products.find(product => String(product.id) === String(item.id));
-      if(!updated) return item;
+    cart=cart.map(item=>{
+      const updated=products.find(product=>String(product.id)===String(item.id));
+      if(!updated)return item;
       return {...updated,qty:item.qty};
-    }).filter(item => products.some(product => String(product.id) === String(item.id)));
-
+    }).filter(item=>products.some(product=>String(product.id)===String(item.id)));
     update();
   }catch(error){
     console.error("Erro ao carregar produtos:",error);
-    products = [...defaultProducts];
-    render();
-    update();
+    products=[...defaultProducts];render();update();
   }
 }
 
-/* CARREGAR VÍDEOS PUBLICADOS NO PAINEL */
+/* VÍDEOS */
 function getVideoEmbedURL(value){
-  if(!value) return null;
-
-  const url = safeImageURL(value);
-  if(!url) return null;
-
+  if(!value)return null;
+  const url=safeImageURL(value);
+  if(!url)return null;
   try{
-    const parsed = new URL(url);
-    const host = parsed.hostname.replace(/^www\./,"");
-
-    if(host === "youtube.com" || host === "m.youtube.com"){
-      const videoId = parsed.searchParams.get("v");
-      if(videoId) return "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
-
-      if(parsed.pathname.startsWith("/embed/")){
-        return "https://www.youtube.com" + parsed.pathname;
-      }
+    const parsed=new URL(url);
+    const host=parsed.hostname.replace(/^www\./,"");
+    if(host==="youtube.com" || host==="m.youtube.com"){
+      const videoId=parsed.searchParams.get("v");
+      if(videoId)return "https://www.youtube.com/embed/"+encodeURIComponent(videoId);
+      if(parsed.pathname.startsWith("/embed/"))return "https://www.youtube.com"+parsed.pathname;
     }
-
-    if(host === "youtu.be"){
-      const videoId = parsed.pathname.replace(/^\/+/,"");
-      if(videoId) return "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
+    if(host==="youtu.be"){
+      const videoId=parsed.pathname.replace(/^\/+/,"");
+      if(videoId)return "https://www.youtube.com/embed/"+encodeURIComponent(videoId);
     }
-
-    if(host === "youtube-nocookie.com"){
-      return url;
-    }
-
+    if(host==="youtube-nocookie.com")return url;
     return null;
-  }catch(error){
-    return null;
-  }
+  }catch(error){return null}
 }
 
 function renderVideos(videos){
-  const track = document.getElementById("videos-track");
-  const hint = document.getElementById("videos-hint");
-
-  if(!track) return;
-
+  const track=document.getElementById("videos-track");
+  const hint=document.getElementById("videos-hint");
+  if(!track)return;
   if(!videos || !videos.length){
-    track.innerHTML = `
-      <div class="videos-empty">
-        <strong>Em breve teremos novidades por aqui! 🎥</strong><br>
-        Estamos preparando vídeos dos bastidores para você.
-      </div>
-    `;
-    if(hint) hint.style.display = "none";
+    track.innerHTML='<div class="videos-empty"><strong>Em breve teremos novidades por aqui! 🎥</strong><br>Estamos preparando vídeos dos bastidores para você.</div>';
+    if(hint)hint.style.display="none";
     return;
   }
-
-  if(hint) hint.style.display = "block";
-
-  track.innerHTML = videos.map(video => {
-    const title = escapeHTML(video.title || "Bastidores da loja");
-    const videoURL = safeImageURL(video.video_url || video.url);
-    const embedURL = getVideoEmbedURL(videoURL);
-
-    if(!videoURL) return "";
-
-    let media = "";
-
+  if(hint)hint.style.display="block";
+  track.innerHTML=videos.map(video=>{
+    const title=escapeHTML(video.title||"Bastidores da loja");
+    const videoURL=safeImageURL(video.video_url||video.url);
+    const embedURL=getVideoEmbedURL(videoURL);
+    if(!videoURL)return "";
+    let media="";
     if(embedURL){
-      media = `
-        <iframe
-          src="${escapeHTML(embedURL)}"
-          title="${title}"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      `;
+      media='<iframe src="'+escapeHTML(embedURL)+'" title="'+title+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     }else{
-      const poster = safeImageURL(video.thumbnail_url);
-      media = `
-        <video
-          controls
-          playsinline
-          preload="metadata"
-          ${poster ? 'poster="' + escapeHTML(poster) + '"' : ""}
-        >
-          <source src="${escapeHTML(videoURL)}">
-          Seu navegador não conseguiu reproduzir este vídeo.
-        </video>
-      `;
+      const poster=safeImageURL(video.thumbnail_url);
+      media='<video controls playsinline preload="metadata" '+(poster?'poster="'+escapeHTML(poster)+'"':"")+'><source src="'+escapeHTML(videoURL)+'">Seu navegador não conseguiu reproduzir este vídeo.</video>';
     }
-
-    return `
-      <article class="video-card">
-        <div class="video-frame">
-          ${media}
-        </div>
-        <div class="video-info">
-          <h3>${title}</h3>
-          <p>O Rei das Ostras • Bastidores</p>
-        </div>
-      </article>
-    `;
+    return '<article class="video-card"><div class="video-frame">'+media+'</div><div class="video-info"><h3>'+title+'</h3><p>O Rei das Ostras • Bastidores</p></div></article>';
   }).join("");
-
   if(!track.innerHTML.trim()){
-    track.innerHTML = `
-      <div class="videos-empty">
-        Nenhum vídeo disponível no momento.
-      </div>
-    `;
-    if(hint) hint.style.display = "none";
+    track.innerHTML='<div class="videos-empty">Nenhum vídeo disponível no momento.</div>';
+    if(hint)hint.style.display="none";
   }
 }
 
 async function loadVideos(){
-  const track = document.getElementById("videos-track");
-
+  const track=document.getElementById("videos-track");
   try{
-    const {data,error} = await supabaseClient
-      .from("videos")
-      .select("*")
-      .eq("active",true)
-      .order("created_at",{ascending:false});
-
-    if(error) throw error;
-
-    renderVideos(data || []);
+    const {data,error}=await supabaseClient.from("videos").select("*")
+      .eq("active",true).order("created_at",{ascending:false});
+    if(error)throw error;
+    renderVideos(data||[]);
   }catch(error){
     console.error("Erro ao carregar vídeos:",error);
-
-    track.innerHTML = `
-      <div class="videos-empty">
-        <strong>Vídeos e bastidores</strong><br>
-        Em breve você poderá acompanhar nossos vídeos por aqui.
-      </div>
-    `;
-
-    document.getElementById("videos-hint").style.display = "none";
+    track.innerHTML='<div class="videos-empty"><strong>Vídeos e bastidores</strong><br>Em breve você poderá acompanhar nossos vídeos por aqui.</div>';
+    document.getElementById("videos-hint").style.display="none";
   }
 }
 
 /* LINKS */
 function updateContactLinks(){
-  const waNumber = normalizeWhatsApp(WHATSAPP);
-  const waUrl = waNumber ? "https://wa.me/" + waNumber : "#";
-
-  document.getElementById("wa-float").href = waUrl;
-  document.getElementById("contact-whatsapp").href = waUrl;
-  document.getElementById("ig-float").href = INSTAGRAM;
-  document.getElementById("contact-instagram").href = INSTAGRAM;
+  const waNumber=normalizeWhatsApp(WHATSAPP);
+  const waUrl=waNumber?"https://wa.me/"+waNumber:"#";
+  document.getElementById("wa-float").href=waUrl;
+  document.getElementById("contact-whatsapp").href=waUrl;
+  document.getElementById("ig-float").href=INSTAGRAM;
+  document.getElementById("contact-instagram").href=INSTAGRAM;
 }
 
-/* RENDERIZAR PRODUTOS */
+/* PRODUTOS NA TELA */
 function render(){
-  const shown = products;
-  const cards = document.getElementById("cards");
-
-  if(!shown.length){
-    cards.innerHTML = '<p class="empty">Nenhuma ostra disponível no momento.</p>';
-    return;
-  }
-
-  cards.innerHTML = shown.map(product => {
-    const image = safeImageURL(product.img);
-
-    return `
-      <article class="card">
-        <span class="tag">✦ DESTAQUE</span>
-        <img class="photo" src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">
-        <div class="photo-placeholder">🦪</div>
-        <div class="details">
-          <h3>${escapeHTML(product.name)}</h3>
-          <p>${escapeHTML(product.desc)}</p>
-          <div class="buyline">
-            <span class="price">${brl(product.price)}</span>
-            <button class="add" type="button" data-add-id="${escapeHTML(product.id)}">Adicionar +</button>
-          </div>
-        </div>
-      </article>
-    `;
+  const cards=document.getElementById("cards");
+  if(!products.length){cards.innerHTML='<p class="empty">Nenhuma ostra disponível no momento.</p>';return}
+  cards.innerHTML=products.map(product=>{
+    const image=safeImageURL(product.img);
+    return '<article class="card"><span class="tag">✦ DESTAQUE</span><img class="photo" src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name)+'" loading="lazy"><div class="photo-placeholder">🦪</div><div class="details"><h3>'+escapeHTML(product.name)+'</h3><p>'+escapeHTML(product.desc)+'</p><div class="buyline"><span class="price">'+brl(product.price)+'</span><button class="add" type="button" data-add-id="'+escapeHTML(product.id)+'">Adicionar +</button></div></div></article>';
   }).join("");
-
-  cards.querySelectorAll(".photo").forEach(image => {
-    image.addEventListener("error",function(){
-      this.style.display = "none";
-      this.nextElementSibling.style.display = "flex";
-    });
-  });
+  cards.querySelectorAll(".photo").forEach(image=>image.addEventListener("error",function(){
+    this.style.display="none";this.nextElementSibling.style.display="flex";
+  }));
 }
 
-/* ADICIONAR AO CARRINHO */
+/* CARRINHO */
 function add(id){
-  const product = products.find(item => String(item.id) === String(id));
-  if(!product) return;
-
-  const existing = cart.find(item => String(item.id) === String(id));
-
-  if(existing) existing.qty++;
-  else cart.push({...product,qty:1});
-
+  const product=products.find(item=>String(item.id)===String(id));
+  if(!product)return;
+  const existing=cart.find(item=>String(item.id)===String(id));
+  if(existing)existing.qty++;else cart.push({...product,qty:1});
   update();
 }
-
-document.getElementById("cards").addEventListener("click",event => {
-  const button = event.target.closest("[data-add-id]");
-  if(button) add(button.dataset.addId);
+document.getElementById("cards").addEventListener("click",event=>{
+  const button=event.target.closest("[data-add-id]");
+  if(button)add(button.dataset.addId);
 });
 
-/* ATUALIZAR CARRINHO */
 function update(){
-  const quantity = cart.reduce((sum,item) => sum + item.qty,0);
-  const total = cart.reduce((sum,item) => sum + item.qty * item.price,0);
-
-  document.getElementById("count").textContent = quantity;
-  document.getElementById("bottom-total").textContent = brl(total) + " →";
-  document.getElementById("total").textContent = brl(total);
-
-  const cartList = document.getElementById("cart-list");
-
-  if(!cart.length){
-    cartList.textContent = "Sua sacola está vazia.";
-    return;
-  }
-
-  cartList.innerHTML = cart.map(product => `
-    <div class="cart-row">
-      <span>
-        <strong>${escapeHTML(product.name)}</strong><br>
-        ${brl(product.price)} cada
-      </span>
-      <span class="qty">
-        <button type="button" aria-label="Diminuir" data-change-id="${escapeHTML(product.id)}" data-change-amount="-1">−</button>
-        ${product.qty}
-        <button type="button" aria-label="Aumentar" data-change-id="${escapeHTML(product.id)}" data-change-amount="1">+</button>
-      </span>
-    </div>
-  `).join("");
+  const quantity=cart.reduce((sum,item)=>sum+item.qty,0);
+  const total=cart.reduce((sum,item)=>sum+item.qty*item.price,0);
+  document.getElementById("count").textContent=quantity;
+  document.getElementById("bottom-total").textContent=brl(total)+" →";
+  document.getElementById("total").textContent=brl(total);
+  const cartList=document.getElementById("cart-list");
+  if(!cart.length){cartList.textContent="Sua sacola está vazia.";return}
+  cartList.innerHTML=cart.map(product=>
+    '<div class="cart-row"><span><strong>'+escapeHTML(product.name)+'</strong><br>'+brl(product.price)+' cada</span><span class="qty"><button type="button" aria-label="Diminuir" data-change-id="'+escapeHTML(product.id)+'" data-change-amount="-1">−</button>'+product.qty+'<button type="button" aria-label="Aumentar" data-change-id="'+escapeHTML(product.id)+'" data-change-amount="1">+</button></span></div>'
+  ).join("");
 }
-
-document.getElementById("cart-list").addEventListener("click",event => {
-  const button = event.target.closest("[data-change-id]");
-  if(button) change(button.dataset.changeId,Number(button.dataset.changeAmount));
+document.getElementById("cart-list").addEventListener("click",event=>{
+  const button=event.target.closest("[data-change-id]");
+  if(button)change(button.dataset.changeId,Number(button.dataset.changeAmount));
 });
-
 function change(id,amount){
-  const product = cart.find(item => String(item.id) === String(id));
-  if(!product) return;
-
-  product.qty += amount;
-  if(product.qty < 1) cart = cart.filter(item => String(item.id) !== String(id));
+  const product=cart.find(item=>String(item.id)===String(id));
+  if(!product)return;
+  product.qty+=amount;
+  if(product.qty<1)cart=cart.filter(item=>String(item.id)!==String(id));
   update();
 }
-
-/* ABRIR E FECHAR CARRINHO */
-function openCart(){
-  document.getElementById("modal").classList.add("show");
-  update();
-}
-
-function closeCart(){
-  document.getElementById("modal").classList.remove("show");
-}
-
-document.getElementById("modal").addEventListener("click",event => {
-  if(event.target.id === "modal") closeCart();
-});
-
-document.addEventListener("keydown",event => {
-  if(event.key === "Escape") closeCart();
-});
+function openCart(){document.getElementById("modal").classList.add("show");update()}
+function closeCart(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("modal").addEventListener("click",event=>{if(event.target.id==="modal")closeCart()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart()});
 
 /* ENVIAR PEDIDO */
 async function sendOrder(){
-  if(!cart.length){
-    alert("Adicione um produto primeiro.");
-    return;
+  if(!cart.length){alert("Adicione um produto primeiro.");return}
+  const name=document.getElementById("customer").value.trim();
+  const address=document.getElementById("address").value.trim();
+  if(!name || !address){alert("Preencha seu nome e endereço.");return}
+  const number=normalizeWhatsApp(WHATSAPP);
+  if(!number || number==="5598999999999"){
+    alert("Configure o número verdadeiro do WhatsApp da loja no painel administrativo.");return;
   }
-
-  const name = document.getElementById("customer").value.trim();
-  const address = document.getElementById("address").value.trim();
-
-  if(!name || !address){
-    alert("Preencha seu nome e endereço.");
-    return;
-  }
-
-  const number = normalizeWhatsApp(WHATSAPP);
-
-  if(!number || number === "5598999999999"){
-    alert("Configure o número verdadeiro do WhatsApp da loja no painel administrativo.");
-    return;
-  }
-
-  const button = document.getElementById("send-button");
-  button.disabled = true;
-  button.textContent = "Salvando seu pedido...";
-
-  let whatsappWindow = null;
-
+  const button=document.getElementById("send-button");
+  button.disabled=true;button.textContent="Salvando seu pedido...";
+  let whatsappWindow=null;
   try{
-    whatsappWindow = window.open("about:blank","_blank");
-
-    const total = cart.reduce((sum,item) => sum + item.qty * item.price,0);
-
-    const items = cart.map(product => ({
-      product_id:product.id,
-      name:product.name,
-      quantity:product.qty,
-      unit_price:Number(product.price),
-      subtotal:Number(product.price) * product.qty
+    whatsappWindow=window.open("about:blank","_blank");
+    const total=cart.reduce((sum,item)=>sum+item.qty*item.price,0);
+    const items=cart.map(product=>({
+      product_id:product.id,name:product.name,quantity:product.qty,
+      unit_price:Number(product.price),subtotal:Number(product.price)*product.qty
     }));
-
-    const {data,error} = await supabaseClient.rpc("create_order",{
-      p_customer_name:name,
-      p_address:address,
-      p_items:items,
-      p_total:total
+    const {data,error}=await supabaseClient.rpc("create_order",{
+      p_customer_name:name,p_address:address,p_items:items,p_total:total
     });
+    if(error)throw error;
+    let orderCode=data;
+    if(Array.isArray(data))orderCode=data[0]?.code||data[0]?.order_code;
+    else if(data && typeof data==="object")orderCode=data.code||data.order_code;
+    if(!orderCode || typeof orderCode!=="string")throw new Error("O Supabase não retornou o código do pedido.");
 
-    if(error) throw error;
-
-    let orderCode = data;
-
-    if(Array.isArray(data)){
-      orderCode = data[0]?.code || data[0]?.order_code;
-    }else if(data && typeof data === "object"){
-      orderCode = data.code || data.order_code;
-    }
-
-    if(!orderCode || typeof orderCode !== "string"){
-      throw new Error("O Supabase não retornou o código do pedido.");
-    }
-
-    const lines = cart.map(product => (
-      product.name + " — " + product.qty + " x " +
-      brl(product.price) + " = " +
-      brl(product.qty * product.price)
-    )).join("\n");
-
-    const message =
-`👑 *O REI DAS OSTRAS*
+    const lines=cart.map(product=>product.name+" — "+product.qty+" x "+brl(product.price)+" = "+brl(product.qty*product.price)).join("\n");
+    const message=`👑 *O REI DAS OSTRAS*
 *PEDIDO: ${orderCode}*
 
 Cliente: ${name}
@@ -1315,83 +660,190 @@ ${lines}
 Acompanhe seu pedido pelo site:
 https://oreisdasostras.github.io/O-REI-DAS-OSTRAS/
 Código: ${orderCode}`;
+    const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);
+    if(whatsappWindow && !whatsappWindow.closed)whatsappWindow.location.href=url;
+    else window.location.href=url;
 
-    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-
-    if(whatsappWindow && !whatsappWindow.closed){
-      whatsappWindow.location.href = url;
-    }else{
-      window.location.href = url;
-    }
-
-    alert("Pedido registrado! Seu código é: " + orderCode);
-
-    cart = [];
-    update();
-    closeCart();
-    document.getElementById("customer").value = "";
-    document.getElementById("address").value = "";
-    document.getElementById("tracking-code").value = orderCode;
-
+    alert("Pedido registrado! Seu código é: "+orderCode);
+    cart=[];update();closeCart();
+    document.getElementById("customer").value="";
+    document.getElementById("address").value="";
+    document.getElementById("tracking-code").value=orderCode;
   }catch(error){
     console.error("Erro ao registrar pedido:",error);
-
-    if(whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
-
-    alert(
-      "Não foi possível registrar seu pedido no sistema.\n\n" +
-      "Detalhe: " + (error.message || "Erro desconhecido") +
-      "\n\nÉ necessário configurar as funções de pedidos no Supabase."
-    );
+    if(whatsappWindow && !whatsappWindow.closed)whatsappWindow.close();
+    alert("Não foi possível registrar seu pedido no sistema.\n\nDetalhe: "+(error.message||"Erro desconhecido")+"\n\nÉ necessário configurar as funções de pedidos no Supabase.");
   }finally{
-    button.disabled = false;
-    button.textContent = "Enviar pedido pelo WhatsApp";
+    button.disabled=false;button.textContent="Enviar pedido pelo WhatsApp";
   }
 }
 
-/* ACOMPANHAR PEDIDO */
-async function trackOrder(){
-  const input = document.getElementById("tracking-code");
-  const result = document.getElementById("track-result");
-  const button = document.getElementById("track-button");
-  const code = input.value.trim().toUpperCase();
+/* MAPA DO ENTREGADOR */
+function stopLocationPolling(){
+  if(locationPollingTimer){
+    clearInterval(locationPollingTimer);
+    locationPollingTimer=null;
+  }
+}
 
-  if(!code){
-    alert("Digite o código do seu pedido.");
-    input.focus();
+function hideDeliveryMap(){
+  document.getElementById("delivery-map-box").classList.remove("show");
+  stopLocationPolling();
+  currentTrackingCode=null;
+}
+
+function initializeDeliveryMap(){
+  if(deliveryMap || !window.L)return;
+  deliveryMap=L.map("delivery-map").setView([-2.5,-44.2],13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(deliveryMap);
+}
+
+function displayDeliveryLocation(location){
+  const latitude=Number(location.latitude ?? location.lat);
+  const longitude=Number(location.longitude ?? location.lng ?? location.lon);
+
+  if(!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+     latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180){
+    document.getElementById("delivery-map-message").textContent="A localização recebida está inválida.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "Consultando...";
-  result.classList.add("show");
+  initializeDeliveryMap();
+  if(!deliveryMap)return;
 
-  document.getElementById("track-title").textContent = "Consultando pedido...";
-  document.getElementById("track-status").textContent = "";
-  document.getElementById("track-details").textContent = "";
+  const position=[latitude,longitude];
+  const accuracy=Number(location.accuracy)||0;
+
+  if(!deliveryMarker){
+    deliveryMarker=L.marker(position).addTo(deliveryMap).bindPopup("📍 Entregador");
+  }else{
+    deliveryMarker.setLatLng(position);
+  }
+
+  if(accuracy>0){
+    if(!deliveryCircle){
+      deliveryCircle=L.circle(position,{radius:accuracy,color:"#167da0",fillOpacity:.10}).addTo(deliveryMap);
+    }else{
+      deliveryCircle.setLatLng(position);
+      deliveryCircle.setRadius(accuracy);
+    }
+  }
+
+  if(!lastMapPosition ||
+     lastMapPosition[0]!==latitude ||
+     lastMapPosition[1]!==longitude){
+    deliveryMap.setView(position,16);
+    lastMapPosition=position;
+  }
+
+  const googleURL="https://www.google.com/maps?q="+latitude+","+longitude;
+  const link=document.getElementById("map-google-link");
+  link.href=googleURL;
+  link.style.display="inline-block";
+
+  const updated=location.updated_at || location.created_at;
+  document.getElementById("map-updated").textContent=updated
+    ? "Última atualização: "+new Date(updated).toLocaleString("pt-BR")
+    : "Localização atualizada.";
+  document.getElementById("delivery-map-message").textContent=
+    "O mapa mostra a posição compartilhada pelo entregador. A localização é atualizada automaticamente.";
+  setTimeout(()=>deliveryMap.invalidateSize(),150);
+}
+
+async function refreshDeliveryLocation(code){
+  if(!code || code!==currentTrackingCode)return;
 
   try{
-    const {data,error} = await supabaseClient.rpc("track_order",{
+    /*
+      Esta RPC deverá ser criada no Supabase:
+      track_delivery_location(p_code text)
+
+      Ela deve primeiro validar o código do pedido e retornar
+      somente a localização associada àquele pedido.
+      Campos esperados: latitude, longitude, accuracy,
+      updated_at e is_active.
+    */
+    const {data,error}=await supabaseClient.rpc("track_delivery_location",{
       p_code:code
     });
 
-    if(error) throw error;
+    if(error)throw error;
 
-    let order = Array.isArray(data) ? data[0] : data;
-
-    if(typeof order === "string"){
-      try{order = JSON.parse(order)}catch(e){}
+    let location=Array.isArray(data)?data[0]:data;
+    if(typeof location==="string"){
+      try{location=JSON.parse(location)}catch(error){}
     }
 
-    if(!order || !(order.code || order.order_code)){
-      document.getElementById("track-title").textContent = "Pedido não encontrado";
-      document.getElementById("track-status").textContent = "Confira o código digitado.";
+    if(!location || location.is_active===false || location.active===false){
+      document.getElementById("delivery-map-message").textContent=
+        "O entregador ainda não iniciou o compartilhamento da localização.";
+      document.getElementById("map-updated").textContent="";
+      document.getElementById("map-google-link").style.display="none";
       return;
     }
 
-    const status = String(order.status || "recebido").toLowerCase();
+    displayDeliveryLocation(location);
+  }catch(error){
+    console.error("Erro ao consultar localização:",error);
+    document.getElementById("delivery-map-message").textContent=
+      "A localização ao vivo ainda não está disponível. O compartilhamento precisa ser configurado no painel administrativo e no Supabase.";
+  }
+}
 
-    const statusNames = {
+function startLocationPolling(code){
+  stopLocationPolling();
+  currentTrackingCode=code;
+  lastMapPosition=null;
+  document.getElementById("delivery-map-box").classList.add("show");
+  document.getElementById("delivery-map-message").textContent=
+    "Verificando se o entregador está compartilhando a localização...";
+  refreshDeliveryLocation(code);
+  locationPollingTimer=setInterval(()=>{
+    if(!document.hidden)refreshDeliveryLocation(code);
+  },5000);
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden && currentTrackingCode){
+    refreshDeliveryLocation(currentTrackingCode);
+  }
+});
+
+/* ACOMPANHAR PEDIDO */
+async function trackOrder(){
+  const input=document.getElementById("tracking-code");
+  const result=document.getElementById("track-result");
+  const button=document.getElementById("track-button");
+  const code=input.value.trim().toUpperCase();
+
+  if(!code){alert("Digite o código do seu pedido.");input.focus();return}
+
+  hideDeliveryMap();
+  result.classList.add("show");
+  button.disabled=true;
+  button.textContent="Consultando...";
+  document.getElementById("track-title").textContent="Consultando pedido...";
+  document.getElementById("track-status").textContent="";
+  document.getElementById("track-details").textContent="";
+
+  try{
+    const {data,error}=await supabaseClient.rpc("track_order",{p_code:code});
+    if(error)throw error;
+
+    let order=Array.isArray(data)?data[0]:data;
+    if(typeof order==="string"){try{order=JSON.parse(order)}catch(e){}}
+
+    if(!order || !(order.code || order.order_code)){
+      document.getElementById("track-title").textContent="Pedido não encontrado";
+      document.getElementById("track-status").textContent="Confira o código digitado.";
+      return;
+    }
+
+    const status=String(order.status||"recebido").toLowerCase();
+    const statusNames={
       recebido:"Pedido recebido",
       preparando:"Em preparação",
       em_preparacao:"Em preparação",
@@ -1401,33 +853,35 @@ async function trackOrder(){
       cancelado:"Pedido cancelado"
     };
 
-    document.getElementById("track-title").textContent = "Pedido " + (order.code || order.order_code);
-    document.getElementById("track-status").textContent = statusNames[status] || status;
+    document.getElementById("track-title").textContent="Pedido "+(order.code||order.order_code);
+    document.getElementById("track-status").textContent=statusNames[status]||status;
 
-    let details = "Guarde seu código para consultar novamente.";
-
+    let details="Guarde seu código para consultar novamente.";
     if(order.created_at){
-      const date = new Date(order.created_at);
-      if(!isNaN(date.getTime())){
-        details = "Pedido registrado em " + date.toLocaleString("pt-BR") + ".";
-      }
+      const date=new Date(order.created_at);
+      if(!isNaN(date.getTime()))details="Pedido registrado em "+date.toLocaleString("pt-BR")+".";
     }
+    document.getElementById("track-details").textContent=details;
 
-    document.getElementById("track-details").textContent = details;
+    if(status==="saiu_entrega" || status==="saiu_para_entrega"){
+      startLocationPolling(code);
+    }else{
+      hideDeliveryMap();
+    }
 
   }catch(error){
     console.error("Erro ao consultar pedido:",error);
-    document.getElementById("track-title").textContent = "Não foi possível consultar";
-    document.getElementById("track-status").textContent = "O acompanhamento precisa ser configurado no Supabase.";
-    document.getElementById("track-details").textContent = error.message || "Tente novamente mais tarde.";
+    document.getElementById("track-title").textContent="Não foi possível consultar";
+    document.getElementById("track-status").textContent="O acompanhamento precisa ser configurado no Supabase.";
+    document.getElementById("track-details").textContent=error.message||"Tente novamente mais tarde.";
   }finally{
-    button.disabled = false;
-    button.textContent = "Consultar meu pedido";
+    button.disabled=false;
+    button.textContent="Consultar meu pedido";
   }
 }
 
-document.getElementById("tracking-code").addEventListener("keydown",event => {
-  if(event.key === "Enter") trackOrder();
+document.getElementById("tracking-code").addEventListener("keydown",event=>{
+  if(event.key==="Enter")trackOrder();
 });
 
 /* INICIAR */
@@ -1436,12 +890,7 @@ update();
 updateContactLinks();
 updateStoreAddress(DEFAULT_STORE_ADDRESS);
 
-Promise.all([
-  loadSettings(),
-  loadProducts(),
-  loadVideos()
-]);
+Promise.all([loadSettings(),loadProducts(),loadVideos()]);
 </script>
-
 </body>
 </html>
