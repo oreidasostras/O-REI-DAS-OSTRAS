@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -193,6 +194,30 @@ button{cursor:pointer}
 .order-status.entregue{background:#e9f8ef;color:#187644}
 .order-status.cancelado{background:#fff0ed;color:#a53c2e}
 .orders-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+
+/* COMPARTILHAMENTO DE GPS */
+.gps-box{
+  margin-top:14px;padding:13px;border-radius:11px;
+  background:#f2f7fb;border:1px solid #d9e6ef
+}
+.gps-heading{
+  font-size:13px;font-weight:bold;color:var(--navy);margin-bottom:7px
+}
+.gps-status{
+  font-size:12px;color:var(--muted);line-height:1.5;
+  margin:7px 0
+}
+.gps-status.active{color:#167443;font-weight:bold}
+.gps-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gps-actions button{font-size:12px;padding:11px 13px}
+.gps-note{
+  font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px
+}
+.gps-indicator{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#a0aab4;margin-right:5px
+}
+.gps-indicator.active{background:#18a558;box-shadow:0 0 0 3px #18a55822}
 
 @media(max-width:650px){
   .grid,.product-list,.video-list{grid-template-columns:1fr}
@@ -438,7 +463,7 @@ button{cursor:pointer}
       <div class="panel">
         <h2>📦 Pedidos recebidos</h2>
         <p class="panel-desc">
-          Consulte os pedidos feitos pelo site e atualize o andamento para o cliente acompanhar.
+          Consulte os pedidos feitos pelo site, atualize o andamento e compartilhe sua localização com o cliente durante a entrega.
         </p>
 
         <div class="orders-toolbar">
@@ -461,8 +486,13 @@ button{cursor:pointer}
         </div>
 
         <p class="orders-note">
-          Quando você atualizar o status e salvar, o cliente poderá consultar a mudança pelo código do pedido no site.
+          Para compartilhar o GPS, marque o pedido como "Saiu para entrega" e toque em "Iniciar localização". O cliente poderá acompanhar quando a integração do site público estiver concluída.
         </p>
+
+        <p class="gps-note">
+          Importante: mantenha esta página aberta e permita o acesso à localização do celular. O navegador ou o sistema do aparelho pode limitar o GPS quando a tela estiver bloqueada ou o aplicativo estiver em segundo plano.
+        </p>
+
         <div class="message" id="ordersMessage"></div>
       </div>
     </section>
@@ -523,6 +553,15 @@ let productsCache = [];
 let ordersCache = [];
 let videosCache = [];
 let videoPreviewObjectURL = null;
+
+/* CONTROLE DO GPS */
+let gpsWatchId = null;
+let activeTrackingCode = null;
+let activeTrackingOrderId = null;
+let gpsLastSentAt = 0;
+let gpsLastPosition = null;
+let gpsSending = false;
+let gpsStopping = false;
 
 const loginScreen = document.getElementById("loginScreen");
 const dashboard = document.getElementById("dashboard");
@@ -648,6 +687,14 @@ async function openDashboard(){
 
 /* SAIR */
 document.getElementById("logoutButton").addEventListener("click",async()=>{
+  if(activeTrackingCode){
+    const confirmed=confirm(
+      "Você está compartilhando a localização de uma entrega. Deseja encerrar o compartilhamento e sair?"
+    );
+    if(!confirmed)return;
+    await stopDeliveryTracking();
+  }
+
   await supabaseClient.auth.signOut();
   currentUser=null;
   dashboard.classList.add("hidden");
@@ -1227,6 +1274,286 @@ function statusClass(status){
   return "recebido";
 }
 
+/* LOCALIZAR PEDIDO PELO CÓDIGO */
+function findOrderByCode(code){
+  return ordersCache.find(order=>{
+    const orderCode=String(order.code||order.order_code||"");
+    return orderCode===String(code);
+  });
+}
+
+/* DISTÂNCIA ENTRE DUAS POSIÇÕES EM METROS */
+function distanceBetween(lat1,lon1,lat2,lon2){
+  const earthRadius=6371000;
+  const toRad=value=>value*Math.PI/180;
+
+  const dLat=toRad(lat2-lat1);
+  const dLon=toRad(lon2-lon1);
+
+  const a=
+    Math.sin(dLat/2)**2+
+    Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*
+    Math.sin(dLon/2)**2;
+
+  return earthRadius*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+/* ATUALIZAR TEXTO DO GPS NO PEDIDO */
+function updateGpsStatus(code,message,active=false){
+  const elements=document.querySelectorAll("[data-gps-status]");
+
+  elements.forEach(element=>{
+    if(element.dataset.gpsStatus===String(code)){
+      element.textContent=message;
+      element.classList.toggle("active",active);
+    }
+  });
+
+  const indicators=document.querySelectorAll("[data-gps-indicator]");
+
+  indicators.forEach(element=>{
+    if(element.dataset.gpsIndicator===String(code)){
+      element.classList.toggle("active",active);
+    }
+  });
+}
+
+/* SALVAR POSIÇÃO NO SUPABASE */
+async function saveGpsPosition(position,code){
+  const now=Date.now();
+
+  const latitude=position.coords.latitude;
+  const longitude=position.coords.longitude;
+  const accuracy=position.coords.accuracy;
+
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){
+    throw new Error("O GPS retornou uma posição inválida.");
+  }
+
+  if(gpsLastPosition){
+    const distance=distanceBetween(
+      gpsLastPosition.latitude,
+      gpsLastPosition.longitude,
+      latitude,
+      longitude
+    );
+
+    const elapsed=now-gpsLastSentAt;
+
+    if(elapsed<5000&&distance<10){
+      return;
+    }
+  }
+
+  if(gpsSending)return;
+
+  gpsSending=true;
+
+  try{
+    const {error}=await supabaseClient
+      .from("delivery_locations")
+      .upsert({
+        order_code:code,
+        latitude:latitude,
+        longitude:longitude,
+        accuracy:accuracy,
+        updated_at:new Date().toISOString(),
+        is_active:true
+      },{onConflict:"order_code"});
+
+    if(error)throw error;
+
+    gpsLastSentAt=Date.now();
+    gpsLastPosition={latitude,longitude};
+
+    updateGpsStatus(
+      code,
+      "GPS compartilhado. Última atualização: "+new Date().toLocaleTimeString("pt-BR"),
+      true
+    );
+
+  }catch(error){
+    console.error("Erro ao salvar localização:",error);
+    updateGpsStatus(
+      code,
+      "Erro ao enviar localização: "+error.message,
+      false
+    );
+  }finally{
+    gpsSending=false;
+  }
+}
+
+/* TRATAR ERROS DO GPS */
+function handleGpsError(error,code){
+  let message="Não foi possível obter a localização.";
+
+  if(error.code===1){
+    message="Permissão de localização negada. Autorize o GPS no navegador.";
+  }else if(error.code===2){
+    message="Localização indisponível. Verifique o GPS do celular.";
+  }else if(error.code===3){
+    message="O GPS demorou demais para responder. Tentando novamente...";
+  }
+
+  console.error("Erro de GPS:",error);
+
+  updateGpsStatus(code,message,false);
+}
+
+/* INICIAR COMPARTILHAMENTO */
+async function startDeliveryTracking(orderId){
+  const order=ordersCache.find(item=>Number(item.id)===Number(orderId));
+
+  if(!order){
+    showMessage("ordersMessage","Pedido não encontrado. Atualize a lista.","error");
+    return;
+  }
+
+  const code=String(order.code||order.order_code||"").trim();
+
+  if(!code){
+    showMessage("ordersMessage","Este pedido não possui código de acompanhamento.","error");
+    return;
+  }
+
+  if(String(order.status||"recebido")!=="saiu_entrega"){
+    showMessage(
+      "ordersMessage",
+      "Primeiro altere o status do pedido para 'Saiu para entrega' e salve.",
+      "error"
+    );
+    return;
+  }
+
+  if(!window.isSecureContext){
+    showMessage(
+      "ordersMessage",
+      "O GPS exige uma conexão segura HTTPS. Abra o painel pelo endereço HTTPS.",
+      "error"
+    );
+    return;
+  }
+
+  if(!navigator.geolocation){
+    showMessage(
+      "ordersMessage",
+      "Este navegador não oferece suporte à localização.",
+      "error"
+    );
+    return;
+  }
+
+  if(gpsWatchId!==null&&activeTrackingCode===code){
+    showMessage("ordersMessage","Este pedido já está compartilhando a localização.");
+    return;
+  }
+
+  if(activeTrackingCode&&activeTrackingCode!==code){
+    const confirmed=confirm(
+      "Já existe uma entrega compartilhando localização. Deseja encerrar a localização anterior e iniciar esta?"
+    );
+
+    if(!confirmed)return;
+
+    await stopDeliveryTracking();
+  }
+
+  activeTrackingCode=code;
+  activeTrackingOrderId=orderId;
+  gpsLastSentAt=0;
+  gpsLastPosition=null;
+
+  updateGpsStatus(code,"Solicitando localização do celular...",true);
+  renderOrders();
+
+  updateGpsStatus(code,"Aguardando sinal do GPS...",true);
+
+  try{
+    gpsWatchId=navigator.geolocation.watchPosition(
+      position=>{
+        if(activeTrackingCode!==code)return;
+        saveGpsPosition(position,code);
+      },
+      error=>{
+        if(activeTrackingCode!==code)return;
+        handleGpsError(error,code);
+      },
+      {
+        enableHighAccuracy:true,
+        maximumAge:5000,
+        timeout:20000
+      }
+    );
+
+    showMessage(
+      "ordersMessage",
+      "Compartilhamento iniciado. Aguarde o GPS localizar o aparelho."
+    );
+
+  }catch(error){
+    gpsWatchId=null;
+    activeTrackingCode=null;
+    activeTrackingOrderId=null;
+
+    updateGpsStatus(code,"Não foi possível iniciar o GPS.",false);
+    showMessage("ordersMessage",error.message,"error");
+  }
+}
+
+/* FINALIZAR COMPARTILHAMENTO */
+async function stopDeliveryTracking(){
+  if(gpsStopping)return;
+
+  if(!activeTrackingCode){
+    return;
+  }
+
+  gpsStopping=true;
+
+  const code=activeTrackingCode;
+  const watchId=gpsWatchId;
+
+  gpsWatchId=null;
+  activeTrackingCode=null;
+  activeTrackingOrderId=null;
+
+  if(watchId!==null&&navigator.geolocation){
+    navigator.geolocation.clearWatch(watchId);
+  }
+
+  updateGpsStatus(code,"Encerrando compartilhamento...",false);
+
+  try{
+    const {error}=await supabaseClient
+      .from("delivery_locations")
+      .update({
+        is_active:false,
+        updated_at:new Date().toISOString()
+      })
+      .eq("order_code",code);
+
+    if(error)throw error;
+
+    gpsLastSentAt=0;
+    gpsLastPosition=null;
+
+    showMessage("ordersMessage","Compartilhamento de localização finalizado.");
+
+  }catch(error){
+    console.error("Erro ao finalizar GPS:",error);
+
+    showMessage(
+      "ordersMessage",
+      "O GPS foi interrompido no celular, mas houve um erro ao atualizar o banco: "+error.message,
+      "error"
+    );
+  }finally{
+    gpsStopping=false;
+    renderOrders();
+  }
+}
+
 /* CARREGAR PEDIDOS */
 async function loadOrders(){
   const list=document.getElementById("ordersList");
@@ -1270,7 +1597,7 @@ function renderOrders(){
   }
 
   list.innerHTML=filtered.map(order=>{
-    const code=order.code||order.order_code||("Pedido #"+order.id);
+    const code=String(order.code||order.order_code||("Pedido #"+order.id));
     const status=String(order.status||"recebido");
     const items=parseItems(order.items);
 
@@ -1286,6 +1613,17 @@ function renderOrders(){
     const customer=order.customer_name||order.customer||"Não informado";
     const address=order.address||"Não informado";
     const total=Number(order.total||0);
+    const isTracking=activeTrackingCode===code;
+    const canStart=status==="saiu_entrega"&&!isTracking;
+
+    let gpsMessage="Aguardando início do compartilhamento.";
+    if(isTracking){
+      gpsMessage="Compartilhamento ativo. Aguardando posição do GPS...";
+    }else if(status==="entregue"||status==="cancelado"){
+      gpsMessage="Entrega encerrada. GPS não está compartilhando.";
+    }else if(status!=="saiu_entrega"){
+      gpsMessage="Disponível quando o pedido sair para entrega.";
+    }
 
     return `
       <article class="order-card">
@@ -1322,6 +1660,34 @@ function renderOrders(){
             Salvar status
           </button>
         </div>
+
+        <div class="gps-box">
+          <div class="gps-heading">
+            <span class="gps-indicator ${isTracking?"active":""}" data-gps-indicator="${safeText(code)}"></span>
+            📍 Localização do entregador
+          </div>
+
+          <div
+            class="gps-status ${isTracking?"active":""}"
+            data-gps-status="${safeText(code)}"
+          >${safeText(gpsMessage)}</div>
+
+          <div class="gps-actions">
+            ${canStart?`
+              <button class="btn btn-primary"
+                onclick="startDeliveryTracking(${Number(order.id)})">
+                📍 Iniciar localização
+              </button>
+            `:""}
+
+            ${isTracking?`
+              <button class="btn btn-danger"
+                onclick="stopDeliveryTracking()">
+                Finalizar compartilhamento
+              </button>
+            `:""}
+          </div>
+        </div>
       </article>
     `;
   }).join("");
@@ -1343,6 +1709,17 @@ async function updateOrderStatus(id){
       .eq("id",id);
 
     if(error)throw error;
+
+    const order=ordersCache.find(item=>Number(item.id)===Number(id));
+    const code=order?String(order.code||order.order_code||""):"";
+
+    if(
+      activeTrackingCode&&
+      activeTrackingCode===code&&
+      (newStatus==="entregue"||newStatus==="cancelado")
+    ){
+      await stopDeliveryTracking();
+    }
 
     showMessage("ordersMessage","Status do pedido atualizado com sucesso!");
     await loadOrders();
