@@ -3,231 +3,212 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b31">
-<title>Painel Administrativo | O Rei das Ostras</title>
-
+<title>Administração | O Rei das Ostras</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
   --navy:#071b31;
-  --navy2:#102c49;
-  --blue:#147ca6;
+  --navy2:#102b46;
+  --blue:#1683b2;
+  --cyan:#37b8d5;
+  --bg:#f3f6fa;
   --white:#fff;
-  --bg:#f2f6fa;
   --text:#172b40;
   --muted:#718096;
-  --border:#dce5ed;
+  --border:#e1e8ef;
   --green:#16834b;
   --red:#c03939;
-  --radius:16px;
+  --orange:#d78a1d;
+  --radius:17px;
+  --shadow:0 8px 28px #102b460b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+button:disabled{opacity:.55;cursor:wait}
 .login-screen{
-  min-height:100vh;display:flex;justify-content:center;align-items:center;
-  padding:20px;background:linear-gradient(145deg,#061629,#123c5d)
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:radial-gradient(circle at top right,#17618b,#071b31 65%)
 }
 .login-card{
-  width:100%;max-width:420px;background:#fff;border-radius:22px;
-  padding:32px;box-shadow:0 20px 60px #0004
+ width:100%;max-width:410px;background:white;padding:34px;
+ border-radius:24px;box-shadow:0 25px 80px #0005
 }
-.login-logo{text-align:center;font-size:45px;margin-bottom:8px}
-.login-card h1{color:var(--navy);text-align:center;font-size:23px;margin:0 0 7px}
-.login-card p{text-align:center;color:var(--muted);font-size:14px;margin-bottom:25px}
+.login-logo{text-align:center;font-size:54px;margin-bottom:12px}
+.login-card h1{text-align:center;color:var(--navy);font-size:24px;margin:0}
+.login-card p{text-align:center;color:var(--muted);font-size:13px;margin:9px 0 26px}
 .field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
 .field input,.field textarea,.field select{
-  width:100%;border:1px solid var(--border);border-radius:10px;
-  padding:13px;background:#fff;outline:none;color:var(--text)
+ width:100%;padding:13px;border:1px solid var(--border);
+ border-radius:11px;background:white;color:var(--text);outline:none
 }
 .field input:focus,.field textarea:focus,.field select:focus{
-  border-color:var(--blue);box-shadow:0 0 0 3px #147ca61c
+ border-color:var(--blue);box-shadow:0 0 0 3px #1683b21b
 }
-.field textarea{min-height:90px;resize:vertical}
-.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:bold;transition:.2s}
-.btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.6;cursor:wait}
+.field textarea{min-height:95px;resize:vertical}
+.btn{
+ border:0;border-radius:10px;padding:11px 15px;font-weight:700;
+ transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px
+}
+.btn:hover{filter:brightness(1.06)}
 .btn-primary{background:var(--blue);color:white}
 .btn-dark{background:var(--navy);color:white}
-.btn-light{background:#eaf1f7;color:var(--navy)}
-.btn-danger{background:#fdecec;color:var(--red)}
+.btn-light{background:#edf3f8;color:var(--navy)}
+.btn-danger{background:#fff0ef;color:var(--red)}
 .btn-success{background:var(--green);color:white}
 .btn-block{width:100%}
-.message{
-  margin-top:14px;padding:12px;border-radius:9px;font-size:13px;
-  display:none;line-height:1.5
-}
+.message{display:none;margin-top:13px;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
 .message.error{display:block;background:#fff0f0;color:#a52323}
 .message.success{display:block;background:#eaf8ef;color:#176c3c}
+
+/* ESTRUTURA DO PAINEL */
 .dashboard{min-height:100vh}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;width:255px;
+ background:linear-gradient(180deg,var(--navy),#0b2944);
+ color:white;padding:23px 15px;z-index:20;
+ display:flex;flex-direction:column
+}
+.brand{padding:5px 10px 25px;border-bottom:1px solid #ffffff1b}
+.brand-icon{font-size:27px}
+.brand strong{display:block;font-size:16px;margin-top:8px;letter-spacing:.4px}
+.brand small{display:block;color:#9ab8cc;font-size:11px;margin-top:5px}
+.menu-label{font-size:10px;color:#7898af;font-weight:700;letter-spacing:1.4px;padding:23px 12px 10px}
+.menu{display:grid;gap:6px}
+.menu button{
+ border:0;background:transparent;color:#c2d2df;text-align:left;
+ padding:13px 12px;border-radius:11px;font-weight:700;font-size:13px;
+ display:flex;align-items:center;gap:11px
+}
+.menu button:hover,.menu button.active{background:#ffffff17;color:white}
+.menu button.active{box-shadow:inset 3px 0 var(--cyan)}
+.menu-icon{font-size:17px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff1b;padding-top:15px}
+.sidebar-bottom button{width:100%;margin-top:7px}
+.main-area{margin-left:255px;min-height:100vh}
 .topbar{
-  background:var(--navy);color:white;padding:16px 22px;
-  display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap
+ height:72px;background:white;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;position:sticky;top:0;z-index:10
 }
-.brand{font-size:18px;font-weight:bold}
-.brand small{display:block;color:#9bc5d9;font-size:11px;font-weight:normal;margin-top:4px}
-.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
-.topbar .btn-light{background:#ffffff1a;color:white}
-.container{max-width:1100px;padding:25px 16px 60px;margin:auto}
-.welcome{margin-bottom:22px}
-.welcome h1{font-size:25px;margin:0 0 7px;color:var(--navy)}
-.welcome p{color:var(--muted);margin:0;font-size:14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tab{
-  border:1px solid var(--border);background:white;color:var(--navy);
-  padding:12px 15px;border-radius:10px;font-weight:bold
+.topbar-title{font-size:14px;font-weight:700;color:var(--navy)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.admin-avatar{
+ width:36px;height:36px;border-radius:50%;background:#e4f3f9;
+ display:grid;place-items:center;font-size:17px
 }
-.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.mobile-menu{display:none}
+.content{max-width:1450px;margin:auto;padding:27px 30px 60px}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}
+.page-heading h1{font-size:25px;color:var(--navy);margin:0 0 7px}
+.page-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.section{display:none}
+.section.active{display:block}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px
+}
+.stat-card{
+ background:white;border:1px solid var(--border);border-radius:15px;
+ padding:19px;box-shadow:var(--shadow);min-width:0
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-label{font-size:12px;color:var(--muted);font-weight:700}
+.stat-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#eaf5fa;font-size:18px}
+.stat-number{font-size:27px;font-weight:900;color:var(--navy);margin-top:13px;overflow-wrap:anywhere}
+.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
 .panel{
-  background:white;border:1px solid var(--border);border-radius:var(--radius);
-  padding:22px;margin-bottom:18px;box-shadow:0 4px 15px #102c4908
+ background:white;border:1px solid var(--border);border-radius:var(--radius);
+ padding:22px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0
 }
-.panel h2{color:var(--navy);font-size:19px;margin:0 0 8px}
-.panel-desc{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.upload-box{border:1px dashed #9db3c4;border-radius:13px;padding:16px;background:#f8fbfd}
-.upload-box h3{margin:0 0 8px;color:var(--navy);font-size:15px}
+.panel h2{font-size:17px;color:var(--navy);margin:0 0 7px}
+.panel-desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.upload-box{border:1px dashed #b7c8d5;background:#f8fbfd;border-radius:14px;padding:16px;min-width:0}
+.upload-box h3{font-size:14px;color:var(--navy);margin:0 0 7px}
 .upload-box p{font-size:12px;color:var(--muted);line-height:1.5}
-.preview{
-  width:100%;height:170px;border-radius:10px;background:#e9eff4;
-  object-fit:contain;margin:10px 0;display:block
-}
-.product-list,.video-list{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;margin-top:20px
-}
-.product-item,.video-item{
-  border:1px solid var(--border);border-radius:13px;padding:12px;min-width:0
-}
-.product-item img{
-  width:100%;height:145px;object-fit:cover;border-radius:9px;background:#edf2f6
-}
-.product-item h3,.video-item h3{margin:10px 0 5px;font-size:15px;color:var(--navy)}
-.product-item p,.video-item p{font-size:12px;color:var(--muted);line-height:1.4;margin:5px 0}
-.product-price{font-weight:bold;color:var(--blue);font-size:17px;margin:8px 0}
-.product-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.product-actions button{flex:1;min-width:75px;padding:9px;font-size:12px}
-.status{
-  display:inline-block;padding:5px 8px;border-radius:20px;
-  font-size:11px;font-weight:bold;background:#e9f8ef;color:#187644
-}
+.preview{width:100%;height:170px;object-fit:contain;background:#edf2f6;border-radius:10px;margin:10px 0;display:block}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.product-list,.video-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}
+.product-item,.video-item{border:1px solid var(--border);border-radius:13px;padding:12px;min-width:0}
+.product-item img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#edf2f6}
+.product-item h3,.video-item h3{font-size:14px;color:var(--navy);margin:10px 0 5px}
+.product-item p,.video-item p{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.product-price{font-size:18px;font-weight:900;color:var(--blue);margin:9px 0}
+.product-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.product-actions button{flex:1;min-width:70px;font-size:11px;padding:9px 7px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e9f8ef;color:#187644}
 .status.off{background:#fff0ed;color:#a53c2e}
-.empty{
-  padding:25px;text-align:center;color:var(--muted);
-  border:1px dashed var(--border);border-radius:12px;font-size:14px;
-  grid-column:1/-1
-}
-.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.loading{color:var(--muted);font-size:13px;padding:15px 0}
-.video-preview{
-  width:100%;max-height:300px;aspect-ratio:9/16;
-  object-fit:contain;background:#071b31;border-radius:10px;
-  margin:10px 0;display:none
-}
-.video-item video{
-  display:block;width:100%;max-height:260px;
-  aspect-ratio:9/16;object-fit:contain;
-  background:#071b31;border-radius:9px
-}
-.video-item .video-url{
-  overflow-wrap:anywhere;font-size:11px
-}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;font-size:13px;grid-column:1/-1;line-height:1.6}
+.loading{padding:17px;color:var(--muted);font-size:13px}
 .help-text{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
+.video-preview{width:100%;max-height:300px;aspect-ratio:9/16;object-fit:contain;background:#071b31;border-radius:10px;margin:10px 0;display:none}
+.video-item video{width:100%;max-height:250px;aspect-ratio:9/16;object-fit:contain;background:#071b31;border-radius:9px}
+.video-url{overflow-wrap:anywhere;font-size:11px}
 
 /* PEDIDOS */
-.orders-toolbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:15px
-}
-.orders-toolbar select{
-  padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--navy)
-}
-.order-list{display:grid;gap:13px}
-.order-card{
-  border:1px solid var(--border);border-radius:13px;
-  padding:16px;background:#fff;min-width:0
-}
-.order-top{
-  display:flex;justify-content:space-between;align-items:flex-start;
-  gap:10px;flex-wrap:wrap;margin-bottom:12px
-}
-.order-code{font-size:16px;font-weight:900;color:var(--navy);word-break:break-word}
+.orders-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.orders-toolbar select,.order-controls select{padding:11px;border:1px solid var(--border);border-radius:10px;background:white;color:var(--navy)}
+.order-list{display:grid;gap:14px}
+.order-card{border:1px solid var(--border);border-radius:14px;padding:17px;background:white;min-width:0}
+.order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.order-code{font-size:16px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
 .order-date{font-size:11px;color:var(--muted);margin-top:5px}
-.order-info{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;margin:12px 0
-}
-.order-info div{
-  padding:10px;border-radius:9px;background:#f6f9fb;
-  overflow-wrap:anywhere
-}
+.order-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.order-info div{padding:11px;border-radius:10px;background:#f5f8fb;overflow-wrap:anywhere}
 .order-info small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.order-info strong{font-size:13px;color:var(--navy)}
-.order-items{
-  padding:12px 0;border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);font-size:12px;line-height:1.8
-}
-.order-total{
-  display:flex;justify-content:space-between;gap:10px;
-  padding:12px 0;font-weight:900;color:var(--navy)
-}
-.order-controls{
-  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px
-}
-.order-controls select{
-  flex:1;min-width:160px;padding:11px;border:1px solid var(--border);
-  border-radius:9px;background:white;color:var(--navy)
-}
-.order-controls button{padding:11px 14px}
-.order-status{
-  display:inline-block;padding:7px 10px;border-radius:20px;
-  font-size:11px;font-weight:bold;background:#eaf1f7;color:var(--navy)
-}
-.order-status.recebido{background:#eaf1f7;color:#225477}
+.order-info strong{font-size:12px;color:var(--navy)}
+.order-items{padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;line-height:1.9}
+.order-total{display:flex;justify-content:space-between;gap:10px;padding:13px 0;font-weight:900;color:var(--navy)}
+.order-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.order-controls select{flex:1;min-width:160px}
+.order-status{display:inline-block;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:700;background:#eaf1f7;color:var(--navy)}
 .order-status.preparando{background:#fff4dc;color:#8b5b00}
 .order-status.entrega{background:#e8f2ff;color:#185ca1}
 .order-status.entregue{background:#e9f8ef;color:#187644}
 .order-status.cancelado{background:#fff0ed;color:#a53c2e}
-.orders-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-
-/* COMPARTILHAMENTO DE GPS */
-.gps-box{
-  margin-top:14px;padding:13px;border-radius:11px;
-  background:#f2f7fb;border:1px solid #d9e6ef
-}
-.gps-heading{
-  font-size:13px;font-weight:bold;color:var(--navy);margin-bottom:7px
-}
-.gps-status{
-  font-size:12px;color:var(--muted);line-height:1.5;
-  margin:7px 0
-}
-.gps-status.active{color:#167443;font-weight:bold}
-.gps-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.gps-actions button{font-size:12px;padding:11px 13px}
-.gps-note{
-  font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px
-}
-.gps-indicator{
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#a0aab4;margin-right:5px
-}
+.gps-box{margin-top:14px;padding:13px;border-radius:11px;background:#f3f8fb;border:1px solid #dce8ef}
+.gps-heading{font-size:12px;font-weight:700;color:var(--navy)}
+.gps-status{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
+.gps-status.active{color:#167443;font-weight:700}
+.gps-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gps-actions button{font-size:11px}
+.gps-indicator{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a0aab4;margin-right:5px}
 .gps-indicator.active{background:#18a558;box-shadow:0 0 0 3px #18a55822}
+.orders-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
+.mobile-overlay{display:none}
 
-@media(max-width:650px){
-  .grid,.product-list,.video-list{grid-template-columns:1fr}
-  .login-card{padding:25px 20px}
-  .panel{padding:17px}
-  .topbar{padding:14px}
-  .container{padding:20px 12px 45px}
-  .welcome h1{font-size:22px}
-  .order-info{grid-template-columns:1fr}
-  .tab{padding:11px 12px;font-size:12px}
+@media(max-width:1050px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-list,.video-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:transform .25s;width:270px}
+ .sidebar.open{transform:translateX(0)}
+ .main-area{margin-left:0}
+ .mobile-menu{display:inline-flex}
+ .topbar{height:62px;padding:0 14px}
+ .content{padding:20px 13px 45px}
+ .page-heading h1{font-size:21px}
+ .panel{padding:16px}
+ .grid{grid-template-columns:1fr}
+ .product-list,.video-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .order-info{grid-template-columns:1fr}
+ .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:15}
+}
+@media(max-width:430px){
+ .stats{gap:9px}
+ .stat-card{padding:13px}
+ .stat-number{font-size:22px}
+ .stat-label{font-size:10px}
+ .product-list,.video-list{grid-template-columns:1fr}
+ .login-card{padding:26px 20px}
+ .topbar-title{font-size:12px}
 }
 </style>
 </head>
@@ -235,1564 +216,821 @@ button{cursor:pointer}
 <body>
 
 <section class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <div class="login-logo">👑</div>
-    <h1>O Rei das Ostras</h1>
-    <p>Painel administrativo</p>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="email">E-mail</label>
-        <input id="email" type="email" autocomplete="username" required placeholder="Seu e-mail">
-      </div>
-
-      <div class="field">
-        <label for="password">Senha</label>
-        <input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
-      </div>
-
-      <button class="btn btn-primary btn-block" id="loginButton" type="submit">
-        Entrar no painel
-      </button>
-    </form>
-
-    <div class="message" id="loginMessage"></div>
-  </div>
+ <div class="login-card">
+  <div class="login-logo">👑</div>
+  <h1>O Rei das Ostras</h1>
+  <p>Painel de gerenciamento da loja</p>
+  <form id="loginForm">
+   <div class="field">
+    <label for="email">E-mail administrativo</label>
+    <input id="email" type="email" autocomplete="username" required placeholder="Seu e-mail">
+   </div>
+   <div class="field">
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+   </div>
+   <button class="btn btn-primary btn-block" id="loginButton" type="submit">Entrar no painel</button>
+  </form>
+  <div class="message" id="loginMessage"></div>
+ </div>
 </section>
 
 <section class="dashboard hidden" id="dashboard">
+ <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMenu(false)"></div>
 
+ <aside class="sidebar" id="sidebar">
+  <div class="brand">
+   <div class="brand-icon">👑</div>
+   <strong>O REI DAS OSTRAS</strong>
+   <small>PAINEL DE ADMINISTRAÇÃO</small>
+  </div>
+
+  <div class="menu-label">MENU PRINCIPAL</div>
+  <nav class="menu">
+   <button class="active" data-section="overview"><span class="menu-icon">▦</span>Visão geral</button>
+   <button data-section="orders"><span class="menu-icon">📦</span>Pedidos</button>
+   <button data-section="products"><span class="menu-icon">🦪</span>Produtos</button>
+   <button data-section="photos"><span class="menu-icon">📸</span>Fotos e banners</button>
+   <button data-section="videos"><span class="menu-icon">🎬</span>Vídeos</button>
+   <button data-section="settings"><span class="menu-icon">⚙️</span>Configurações</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+   <button class="btn btn-light btn-block" onclick="window.open('./','_blank')">↗ Ver site</button>
+   <button class="btn btn-danger btn-block" id="logoutButton">Sair da administração</button>
+  </div>
+ </aside>
+
+ <div class="main-area">
   <header class="topbar">
-    <div class="brand">
-      👑 O REI DAS OSTRAS
-      <small>Painel de gerenciamento</small>
-    </div>
-
-    <div class="topbar-actions">
-      <button class="btn btn-light" onclick="window.open('./','_blank')">Ver site</button>
-      <button class="btn btn-light" id="logoutButton">Sair</button>
-    </div>
+   <div class="topbar-right">
+    <button class="btn btn-light mobile-menu" onclick="toggleMenu(true)">☰</button>
+    <span class="topbar-title" id="topbarTitle">Visão geral</span>
+   </div>
+   <div class="topbar-right">
+    <div class="admin-avatar">👑</div>
+    <span style="font-size:12px;font-weight:700;color:#40566a">Administrador</span>
+   </div>
   </header>
 
-  <main class="container">
+  <main class="content">
 
-    <div class="welcome">
-      <h1>Bem-vindo ao painel!</h1>
-      <p>Gerencie fotos, cardápio, vídeos, informações e pedidos dos clientes.</p>
+   <!-- VISÃO GERAL -->
+   <section class="section active" id="section-overview">
+    <div class="page-heading">
+     <div>
+      <h1>Visão geral</h1>
+      <p>Acompanhe a operação da sua loja em um só lugar.</p>
+     </div>
+     <button class="btn btn-light" onclick="refreshDashboard()">↻ Atualizar</button>
     </div>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="photos">📸 Fotos</button>
-      <button class="tab" data-tab="products">🦪 Produtos</button>
-      <button class="tab" data-tab="videos">🎬 Vídeos</button>
-      <button class="tab" data-tab="orders">📦 Pedidos</button>
-      <button class="tab" data-tab="settings">⚙️ Configurações</button>
-    </nav>
+    <div class="stats">
+     <div class="stat-card">
+      <div class="stat-top"><span class="stat-label">TOTAL DE PEDIDOS</span><span class="stat-icon">📦</span></div>
+      <div class="stat-number" id="statOrders">—</div>
+      <div class="stat-note">Pedidos encontrados no sistema</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-top"><span class="stat-label">EM ANDAMENTO</span><span class="stat-icon">🚚</span></div>
+      <div class="stat-number" id="statPending">—</div>
+      <div class="stat-note">Pedidos ainda não concluídos</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-top"><span class="stat-label">FATURAMENTO REGISTRADO</span><span class="stat-icon">💰</span></div>
+      <div class="stat-number" id="statRevenue">—</div>
+      <div class="stat-note">Soma dos pedidos não cancelados</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-top"><span class="stat-label">PRODUTOS</span><span class="stat-icon">🦪</span></div>
+      <div class="stat-number" id="statProducts">—</div>
+      <div class="stat-note">Produtos cadastrados</div>
+     </div>
+    </div>
 
-    <!-- FOTOS -->
-    <section id="tab-photos">
-      <div class="panel">
-        <h2>Fotos do site</h2>
-        <p class="panel-desc">Escolha imagens da galeria do celular para atualizar a logo e o banner principal.</p>
-
-        <div class="grid">
-          <div class="upload-box">
-            <h3>Logo da empresa</h3>
-            <p>Imagem que aparece na identificação do site.</p>
-            <img class="preview" id="logoPreview" alt="Prévia da logo">
-            <input type="file" id="logoFile" accept="image/*">
-            <div class="form-actions">
-              <button class="btn btn-primary" onclick="uploadSettingImage('logo')">Salvar logo</button>
-            </div>
-          </div>
-
-          <div class="upload-box">
-            <h3>Banner principal</h3>
-            <p>Foto grande que aparece na parte inicial do site.</p>
-            <img class="preview" id="bannerPreview" alt="Prévia do banner">
-            <input type="file" id="bannerFile" accept="image/*">
-            <div class="form-actions">
-              <button class="btn btn-primary" onclick="uploadSettingImage('banner')">Salvar banner</button>
-            </div>
-          </div>
-        </div>
-        <div class="message" id="photosMessage"></div>
+    <div class="panel">
+     <h2>Bem-vindo ao gerenciamento</h2>
+     <p class="panel-desc">Use o menu lateral para administrar sua loja. As informações são carregadas diretamente do Supabase.</p>
+     <div class="grid">
+      <div class="upload-box">
+       <h3>📦 Administração de pedidos</h3>
+       <p>Consulte pedidos, atualize o andamento e compartilhe a localização do entregador quando a estrutura de pedidos estiver configurada.</p>
+       <button class="btn btn-primary" onclick="showSection('orders')">Abrir pedidos</button>
       </div>
-    </section>
-
-    <!-- PRODUTOS -->
-    <section id="tab-products" class="hidden">
-      <div class="panel">
-        <h2 id="productFormTitle">Adicionar produto</h2>
-        <p class="panel-desc">Cadastre ostras, altere preços, descrições e fotos do cardápio.</p>
-
-        <form id="productForm">
-          <input type="hidden" id="productId">
-
-          <div class="grid">
-            <div class="field">
-              <label for="productName">Nome do produto</label>
-              <input id="productName" required placeholder="Ex.: Ostra Pequena">
-            </div>
-
-            <div class="field">
-              <label for="productSize">Tamanho</label>
-              <select id="productSize">
-                <option value="Pequena">Pequena</option>
-                <option value="Média">Média</option>
-                <option value="Grande">Grande</option>
-                <option value="Especial">Especial</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid">
-            <div class="field">
-              <label for="productPrice">Preço (R$)</label>
-              <input id="productPrice" type="number" min="0" step="0.01" required placeholder="25.00">
-            </div>
-
-            <div class="field">
-              <label for="productImage">Foto do produto</label>
-              <input id="productImage" type="file" accept="image/*">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="productDescription">Descrição</label>
-            <textarea id="productDescription" placeholder="Descreva seu produto..."></textarea>
-          </div>
-
-          <div class="field">
-            <label for="productActive">Disponibilidade</label>
-            <select id="productActive">
-              <option value="true">Disponível no cardápio</option>
-              <option value="false">Ocultar do cardápio</option>
-            </select>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" id="saveProductButton" type="submit">Salvar produto</button>
-            <button class="btn btn-light" type="button" id="cancelEditButton">Limpar formulário</button>
-          </div>
-        </form>
-        <div class="message" id="productMessage"></div>
+      <div class="upload-box">
+       <h3>🦪 Cardápio da loja</h3>
+       <p>Cadastre produtos, altere preços, descrições, fotos e disponibilidade no site.</p>
+       <button class="btn btn-primary" onclick="showSection('products')">Gerenciar produtos</button>
       </div>
+     </div>
+     <div class="message" id="dashboardMessage"></div>
+    </div>
+   </section>
 
-      <div class="panel">
-        <h2>Produtos cadastrados</h2>
-        <p class="panel-desc">Todos os produtos registrados no seu cardápio.</p>
-        <div id="productList" class="product-list">
-          <div class="loading">Carregando produtos...</div>
-        </div>
+   <!-- PEDIDOS -->
+   <section class="section" id="section-orders">
+    <div class="page-heading">
+     <div><h1>Pedidos</h1><p>Gerencie os pedidos e acompanhe as entregas.</p></div>
+     <button class="btn btn-primary" id="refreshOrdersButton">↻ Atualizar</button>
+    </div>
+    <div class="panel">
+     <div class="orders-toolbar">
+      <div>
+       <h2>Pedidos recebidos</h2>
+       <p class="panel-desc" style="margin:5px 0 0">Consulte os pedidos registrados no banco de dados.</p>
       </div>
-    </section>
+      <select id="orderFilter" aria-label="Filtrar pedidos">
+       <option value="todos">Todos os pedidos</option>
+       <option value="recebido">Pedido recebido</option>
+       <option value="preparando">Em preparação</option>
+       <option value="saiu_entrega">Saiu para entrega</option>
+       <option value="entregue">Pedido entregue</option>
+       <option value="cancelado">Cancelados</option>
+      </select>
+     </div>
+     <div id="ordersList" class="order-list"><div class="loading">Carregando pedidos...</div></div>
+     <p class="orders-note">O compartilhamento do GPS exige a tabela delivery_locations configurada no Supabase, além da permissão de localização do aparelho e conexão HTTPS.</p>
+     <div class="message" id="ordersMessage"></div>
+    </div>
+   </section>
 
-    <!-- VÍDEOS -->
-    <section id="tab-videos" class="hidden">
-      <div class="panel">
-        <h2 id="videoFormTitle">Adicionar vídeo</h2>
-        <p class="panel-desc">
-          Publique vídeos dos bastidores, produtos e novidades. Os vídeos publicados aparecem automaticamente na seção Vídeos do site.
-        </p>
-
-        <form id="videoForm">
-          <input type="hidden" id="videoId">
-
-          <div class="field">
-            <label for="videoTitle">Título do vídeo</label>
-            <input id="videoTitle" required maxlength="100" placeholder="Ex.: Preparação das nossas ostras">
-          </div>
-
-          <div class="field">
-            <label for="videoFile">Enviar vídeo do celular</label>
-            <input
-              id="videoFile"
-              type="file"
-              accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
-            >
-            <p class="help-text">
-              Formatos aceitos: MP4, WebM e MOV. Limite deste painel: 50 MB por arquivo.
-            </p>
-            <video id="videoPreview" class="video-preview" controls playsinline></video>
-          </div>
-
-          <div class="field">
-            <label for="videoUrl">Ou cole o link do vídeo</label>
-            <input id="videoUrl" type="url" placeholder="https://...">
-            <p class="help-text">
-              Pode usar um link direto de vídeo ou um link do YouTube. Se enviar um arquivo, ele será usado no lugar do link.
-            </p>
-          </div>
-
-          <div class="field">
-            <label for="videoActive">Publicação</label>
-            <select id="videoActive">
-              <option value="true">Publicado no site</option>
-              <option value="false">Salvar oculto</option>
-            </select>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" id="saveVideoButton" type="submit">
-              Salvar vídeo
-            </button>
-            <button class="btn btn-light" id="cancelVideoButton" type="button">
-              Limpar formulário
-            </button>
-          </div>
-        </form>
-
-        <div class="message" id="videoMessage"></div>
+   <!-- PRODUTOS -->
+   <section class="section" id="section-products">
+    <div class="page-heading"><div><h1>Produtos</h1><p>Gerencie o cardápio publicado no site.</p></div></div>
+    <div class="panel">
+     <h2 id="productFormTitle">Adicionar produto</h2>
+     <p class="panel-desc">Cadastre ostras, altere preços, descrições e fotos.</p>
+     <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="grid">
+       <div class="field"><label for="productName">Nome do produto</label><input id="productName" required placeholder="Ex.: Ostra Grande"></div>
+       <div class="field"><label for="productSize">Tamanho</label>
+        <select id="productSize">
+         <option value="Pequena">Pequena</option><option value="Média">Média</option>
+         <option value="Grande">Grande</option><option value="Especial">Especial</option>
+        </select>
+       </div>
       </div>
-
-      <div class="panel">
-        <h2>Vídeos cadastrados</h2>
-        <p class="panel-desc">
-          Gerencie os vídeos que aparecem na seção de bastidores do site.
-        </p>
-
-        <div id="videoList" class="video-list">
-          <div class="loading">Carregando vídeos...</div>
-        </div>
+      <div class="grid">
+       <div class="field"><label for="productPrice">Preço (R$)</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="25.00"></div>
+       <div class="field"><label for="productImage">Foto do produto</label><input id="productImage" type="file" accept="image/*"></div>
       </div>
-    </section>
-
-    <!-- PEDIDOS -->
-    <section id="tab-orders" class="hidden">
-      <div class="panel">
-        <h2>📦 Pedidos recebidos</h2>
-        <p class="panel-desc">
-          Consulte os pedidos feitos pelo site, atualize o andamento e compartilhe sua localização com o cliente durante a entrega.
-        </p>
-
-        <div class="orders-toolbar">
-          <select id="orderFilter" aria-label="Filtrar pedidos">
-            <option value="todos">Todos os pedidos</option>
-            <option value="recebido">Pedido recebido</option>
-            <option value="preparando">Em preparação</option>
-            <option value="saiu_entrega">Saiu para entrega</option>
-            <option value="entregue">Pedido entregue</option>
-            <option value="cancelado">Cancelados</option>
-          </select>
-
-          <button class="btn btn-primary" id="refreshOrdersButton" type="button">
-            ↻ Atualizar pedidos
-          </button>
-        </div>
-
-        <div id="ordersList" class="order-list">
-          <div class="loading">Carregando pedidos...</div>
-        </div>
-
-        <p class="orders-note">
-          Para compartilhar o GPS, marque o pedido como "Saiu para entrega" e toque em "Iniciar localização". O cliente poderá acompanhar quando a integração do site público estiver concluída.
-        </p>
-
-        <p class="gps-note">
-          Importante: mantenha esta página aberta e permita o acesso à localização do celular. O navegador ou o sistema do aparelho pode limitar o GPS quando a tela estiver bloqueada ou o aplicativo estiver em segundo plano.
-        </p>
-
-        <div class="message" id="ordersMessage"></div>
+      <div class="field"><label for="productDescription">Descrição</label><textarea id="productDescription" placeholder="Descreva o produto..."></textarea></div>
+      <div class="field"><label for="productActive">Disponibilidade</label>
+       <select id="productActive"><option value="true">Disponível no cardápio</option><option value="false">Ocultar do cardápio</option></select>
       </div>
-    </section>
-
-    <!-- CONFIGURAÇÕES -->
-    <section id="tab-settings" class="hidden">
-      <div class="panel">
-        <h2>Informações da loja</h2>
-        <p class="panel-desc">
-          Atualize o endereço da loja e os contatos. Essas informações ficam salvas no Supabase.
-        </p>
-
-        <div class="field">
-          <label for="address">Endereço da loja</label>
-          <textarea id="address" placeholder="Digite o endereço completo da loja, com rua, número, bairro, cidade e referência..."></textarea>
-          <p class="help-text">
-            Esse é o endereço que poderá ser exibido no site público.
-          </p>
-        </div>
-
-        <div class="field">
-          <label for="whatsapp">WhatsApp com código do país e DDD</label>
-          <input id="whatsapp" placeholder="5598999999999">
-        </div>
-
-        <div class="field">
-          <label for="instagram">Link do Instagram</label>
-          <input id="instagram" placeholder="https://instagram.com/oreisdasostras">
-        </div>
-
-        <button class="btn btn-primary" id="saveSettingsButton">Salvar configurações</button>
-        <div class="message" id="settingsMessage"></div>
+      <div class="form-actions">
+       <button class="btn btn-primary" id="saveProductButton" type="submit">Salvar produto</button>
+       <button class="btn btn-light" id="cancelEditButton" type="button">Limpar formulário</button>
       </div>
+     </form>
+     <div class="message" id="productMessage"></div>
+    </div>
+    <div class="panel">
+     <h2>Produtos cadastrados</h2>
+     <p class="panel-desc">Produtos existentes no seu catálogo.</p>
+     <div id="productList" class="product-list"><div class="loading">Carregando produtos...</div></div>
+    </div>
+   </section>
 
-      <div class="panel">
-        <h2>Sobre o painel</h2>
-        <p class="panel-desc">
-          As alterações salvas aqui são armazenadas no Supabase e podem ser exibidas no site público.
-          Para acessar, use o e-mail e a senha cadastrados no Supabase Authentication.
-        </p>
+   <!-- FOTOS -->
+   <section class="section" id="section-photos">
+    <div class="page-heading"><div><h1>Fotos e banners</h1><p>Atualize a identidade visual do seu site.</p></div></div>
+    <div class="panel">
+     <h2>Imagens do site</h2>
+     <p class="panel-desc">Escolha imagens da galeria do celular para atualizar a logo e o banner principal.</p>
+     <div class="grid">
+      <div class="upload-box">
+       <h3>Logo da empresa</h3><p>Imagem de identificação da loja.</p>
+       <img class="preview" id="logoPreview" alt="Prévia da logo">
+       <input type="file" id="logoFile" accept="image/*">
+       <div class="form-actions"><button class="btn btn-primary" onclick="uploadSettingImage('logo')">Salvar logo</button></div>
       </div>
-    </section>
+      <div class="upload-box">
+       <h3>Banner principal</h3><p>Imagem de destaque na página inicial.</p>
+       <img class="preview" id="bannerPreview" alt="Prévia do banner">
+       <input type="file" id="bannerFile" accept="image/*">
+       <div class="form-actions"><button class="btn btn-primary" onclick="uploadSettingImage('banner')">Salvar banner</button></div>
+      </div>
+     </div>
+     <div class="message" id="photosMessage"></div>
+    </div>
+   </section>
+
+   <!-- VÍDEOS -->
+   <section class="section" id="section-videos">
+    <div class="page-heading"><div><h1>Vídeos</h1><p>Publique novidades e bastidores da loja.</p></div></div>
+    <div class="panel">
+     <h2 id="videoFormTitle">Adicionar vídeo</h2>
+     <p class="panel-desc">Os vídeos publicados aparecem na seção de vídeos do site.</p>
+     <form id="videoForm">
+      <input type="hidden" id="videoId">
+      <div class="field"><label for="videoTitle">Título do vídeo</label><input id="videoTitle" required maxlength="100" placeholder="Ex.: Preparação das nossas ostras"></div>
+      <div class="field">
+       <label for="videoFile">Enviar vídeo do celular</label>
+       <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov">
+       <p class="help-text">Formatos MP4, WebM e MOV. Limite de 50 MB.</p>
+       <video id="videoPreview" class="video-preview" controls playsinline></video>
+      </div>
+      <div class="field"><label for="videoUrl">Ou cole o link do vídeo</label><input id="videoUrl" type="url" placeholder="https://..."></div>
+      <div class="field"><label for="videoActive">Publicação</label><select id="videoActive"><option value="true">Publicado no site</option><option value="false">Salvar oculto</option></select></div>
+      <div class="form-actions">
+       <button class="btn btn-primary" id="saveVideoButton" type="submit">Salvar vídeo</button>
+       <button class="btn btn-light" id="cancelVideoButton" type="button">Limpar formulário</button>
+      </div>
+     </form>
+     <div class="message" id="videoMessage"></div>
+    </div>
+    <div class="panel">
+     <h2>Vídeos cadastrados</h2>
+     <p class="panel-desc">Gerencie os vídeos publicados e ocultos.</p>
+     <div id="videoList" class="video-list"><div class="loading">Carregando vídeos...</div></div>
+    </div>
+   </section>
+
+   <!-- CONFIGURAÇÕES -->
+   <section class="section" id="section-settings">
+    <div class="page-heading"><div><h1>Configurações</h1><p>Informações e contatos da sua loja.</p></div></div>
+    <div class="panel">
+     <h2>Informações da loja</h2>
+     <p class="panel-desc">Atualize o endereço, WhatsApp e Instagram.</p>
+     <div class="field"><label for="address">Endereço da loja</label><textarea id="address" placeholder="Rua, número, bairro, cidade e referência..."></textarea></div>
+     <div class="field"><label for="whatsapp">WhatsApp com código do país e DDD</label><input id="whatsapp" placeholder="5598981887951"></div>
+     <div class="field"><label for="instagram">Link do Instagram</label><input id="instagram" placeholder="https://instagram.com/oreisdasostras"></div>
+     <button class="btn btn-primary" id="saveSettingsButton">Salvar configurações</button>
+     <div class="message" id="settingsMessage"></div>
+    </div>
+    <div class="panel">
+     <h2>Sobre o painel</h2>
+     <p class="panel-desc">As informações são armazenadas no Supabase. O acesso é feito pelo usuário autorizado em Supabase Authentication e pela tabela admin_users.</p>
+    </div>
+   </section>
 
   </main>
+ </div>
 </section>
 
 <script>
-/* CONFIGURAÇÃO DO SUPABASE */
-const SUPABASE_URL = "https://eduehgxzgwatxmzsuevg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_X19PjRSjO_xLumwxVzqbXQ_B45tz2gn";
-const BUCKET = "imagens-site";
-const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+/* CONFIGURAÇÃO */
+const SUPABASE_URL="https://eduehgxzgwatxmzsuevg.supabase.co";
+const SUPABASE_KEY="sb_publishable_X19PjRSjO_xLumwxVzqbXQ_B45tz2gn";
+const BUCKET="imagens-site";
+const MAX_VIDEO_SIZE=50*1024*1024;
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,productsCache=[],ordersCache=[],videosCache=[];
+let videoPreviewObjectURL=null;
+let gpsWatchId=null,activeTrackingCode=null,activeTrackingOrderId=null;
+let gpsLastSentAt=0,gpsLastPosition=null,gpsSending=false,gpsStopping=false;
 
-let currentUser = null;
-let productsCache = [];
-let ordersCache = [];
-let videosCache = [];
-let videoPreviewObjectURL = null;
+const loginScreen=document.getElementById("loginScreen");
+const dashboard=document.getElementById("dashboard");
 
-/* CONTROLE DO GPS */
-let gpsWatchId = null;
-let activeTrackingCode = null;
-let activeTrackingOrderId = null;
-let gpsLastSentAt = 0;
-let gpsLastPosition = null;
-let gpsSending = false;
-let gpsStopping = false;
-
-const loginScreen = document.getElementById("loginScreen");
-const dashboard = document.getElementById("dashboard");
-
-/* MENSAGENS */
 function showMessage(id,message,type="success"){
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.className = "message " + type;
-  setTimeout(()=>{element.className="message"},6000);
+ const element=document.getElementById(id);
+ if(!element)return;
+ element.textContent=message;
+ element.className="message "+type;
+ setTimeout(()=>{element.className="message"},6500);
 }
-
-/* SEGURANÇA E FORMATAÇÃO */
 function safeText(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
-
 function validImageUrl(url){
-  if(!url)return "";
-  try{
-    const parsed = new URL(url);
-    return ["https:","http:"].includes(parsed.protocol)?parsed.href:"";
-  }catch{return "";}
+ if(!url)return "";
+ try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}
 }
-
 function formatPrice(value){
-  return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+ return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
-
 function formatDate(value){
-  if(!value)return "Data não informada";
-  const date = new Date(value);
-  return isNaN(date.getTime())?"Data não informada":date.toLocaleString("pt-BR");
+ if(!value)return "Data não informada";
+ const d=new Date(value);
+ return isNaN(d.getTime())?"Data não informada":d.toLocaleString("pt-BR");
 }
-
 function parseItems(items){
-  if(Array.isArray(items))return items;
-  if(typeof items==="string"){
-    try{
-      const parsed=JSON.parse(items);
-      return Array.isArray(parsed)?parsed:[];
-    }catch{return [];}
-  }
-  return [];
+ if(Array.isArray(items))return items;
+ if(typeof items==="string"){try{const x=JSON.parse(items);return Array.isArray(x)?x:[]}catch{return []}}
+ return [];
 }
 
-/* LOGIN */
+/* MENU E NAVEGAÇÃO */
+const sectionTitles={
+ overview:"Visão geral",orders:"Pedidos",products:"Produtos",
+ photos:"Fotos e banners",videos:"Vídeos",settings:"Configurações"
+};
+function toggleMenu(open){
+ document.getElementById("sidebar").classList.toggle("open",open);
+ document.getElementById("mobileOverlay").classList.toggle("show",open);
+}
+function showSection(name){
+ document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.section===name));
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ const section=document.getElementById("section-"+name);
+ if(section)section.classList.add("active");
+ document.getElementById("topbarTitle").textContent=sectionTitles[name]||"Painel";
+ toggleMenu(false);
+ if(name==="orders")loadOrders();
+ if(name==="videos")loadVideos();
+ if(name==="products")loadProducts();
+ if(name==="photos")loadImages();
+ if(name==="settings")loadSettings();
+}
+document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.section)));
+
+/* LOGIN E AUTORIZAÇÃO */
 document.getElementById("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const button=document.getElementById("loginButton");
-  button.disabled=true;
-  button.textContent="Entrando...";
-
-  try{
-    const email=document.getElementById("email").value.trim();
-    const password=document.getElementById("password").value;
-
-    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-    if(error)throw error;
-
-    const user=data.user;
-
-    const {data:admin,error:adminError}=await supabaseClient
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-    if(adminError)throw adminError;
-
-    if(!admin){
-      await supabaseClient.auth.signOut();
-      throw new Error("Este usuário não tem permissão de administrador.");
-    }
-
-    currentUser=user;
-    await openDashboard();
-
-  }catch(error){
-    showMessage("loginMessage","Não foi possível entrar: "+error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Entrar no painel";
-  }
+ event.preventDefault();
+ const button=document.getElementById("loginButton");
+ button.disabled=true;button.textContent="Verificando acesso...";
+ try{
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  const user=data.user;
+  const {data:admin,error:adminError}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(adminError)throw adminError;
+  if(!admin){await supabaseClient.auth.signOut();throw new Error("Este usuário não tem permissão de administrador.");}
+  currentUser=user;
+  await openDashboard();
+ }catch(error){showMessage("loginMessage","Não foi possível entrar: "+error.message,"error");}
+ finally{button.disabled=false;button.textContent="Entrar no painel";}
 });
-
-/* VERIFICAR SESSÃO */
 async function checkSession(){
-  const {data}=await supabaseClient.auth.getSession();
-  if(!data.session)return;
-
-  const user=data.session.user;
-
-  const {data:admin,error}=await supabaseClient
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  if(!error&&admin){
-    currentUser=user;
-    await openDashboard();
-  }else{
-    await supabaseClient.auth.signOut();
-  }
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error||!data.session)return;
+ const user=data.session.user;
+ const {data:admin,error:adminError}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(!adminError&&admin){currentUser=user;await openDashboard();}
+ else await supabaseClient.auth.signOut();
 }
-
-/* ABRIR PAINEL */
 async function openDashboard(){
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-  await Promise.all([
-    loadImages(),
-    loadProducts(),
-    loadVideos(),
-    loadSettings()
-  ]);
+ loginScreen.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+ await Promise.allSettled([loadImages(),loadProducts(),loadVideos(),loadSettings(),loadOrders()]);
+ updateStats();
 }
-
-/* SAIR */
 document.getElementById("logoutButton").addEventListener("click",async()=>{
-  if(activeTrackingCode){
-    const confirmed=confirm(
-      "Você está compartilhando a localização de uma entrega. Deseja encerrar o compartilhamento e sair?"
-    );
-    if(!confirmed)return;
-    await stopDeliveryTracking();
-  }
-
-  await supabaseClient.auth.signOut();
-  currentUser=null;
-  dashboard.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
+ if(activeTrackingCode){
+  if(!confirm("Existe uma entrega compartilhando localização. Deseja encerrar o GPS e sair?"))return;
+  await stopDeliveryTracking();
+ }
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ dashboard.classList.add("hidden");
+ loginScreen.classList.remove("hidden");
 });
+async function refreshDashboard(){
+ await Promise.allSettled([loadOrders(),loadProducts(),loadVideos()]);
+ updateStats();
+ showMessage("dashboardMessage","Informações atualizadas.");
+}
 
-/* ABAS */
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",async()=>{
-    document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
-    button.classList.add("active");
-
-    document.querySelectorAll('[id^="tab-"]').forEach(section=>section.classList.add("hidden"));
-    document.getElementById("tab-"+button.dataset.tab).classList.remove("hidden");
-
-    if(button.dataset.tab==="orders")await loadOrders();
-    if(button.dataset.tab==="videos")await loadVideos();
-  });
-});
-
-/* UPLOAD DE IMAGENS */
+/* STORAGE */
 async function uploadFile(file,prefix){
-  if(!file)throw new Error("Selecione uma imagem primeiro.");
-  if(!file.type.startsWith("image/"))throw new Error("O arquivo precisa ser uma imagem.");
-  if(file.size>8*1024*1024)throw new Error("A imagem deve ter no máximo 8 MB.");
-
-  const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const fileName=prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+extension;
-
-  const {error}=await supabaseClient.storage.from(BUCKET).upload(fileName,file,{
-    cacheControl:"3600",upsert:false,contentType:file.type
-  });
-  if(error)throw error;
-
-  const {data}=supabaseClient.storage.from(BUCKET).getPublicUrl(fileName);
-  return data.publicUrl;
+ if(!file)throw new Error("Selecione uma imagem primeiro.");
+ if(!file.type.startsWith("image/"))throw new Error("O arquivo precisa ser uma imagem.");
+ if(file.size>8*1024*1024)throw new Error("A imagem deve ter no máximo 8 MB.");
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const name=prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+ const {error}=await supabaseClient.storage.from(BUCKET).upload(name,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=supabaseClient.storage.from(BUCKET).getPublicUrl(name);
+ return data.publicUrl;
 }
-
-/* UPLOAD DE VÍDEO */
 async function uploadVideoFile(file){
-  if(!file)throw new Error("Selecione um vídeo primeiro.");
-
-  const allowedTypes=[
-    "video/mp4",
-    "video/webm",
-    "video/quicktime"
-  ];
-
-  if(!allowedTypes.includes(file.type)){
-    throw new Error("Formato inválido. Envie MP4, WebM ou MOV.");
-  }
-
-  if(file.size>MAX_VIDEO_SIZE){
-    throw new Error("O vídeo ultrapassa o limite de 50 MB.");
-  }
-
-  const extension=(file.name.split(".").pop()||"mp4").toLowerCase();
-  const safeExtension=["mp4","webm","mov"].includes(extension)?extension:"mp4";
-
-  const fileName=
-    "videos/video-"+Date.now()+"-"+
-    Math.random().toString(36).slice(2,9)+"."+safeExtension;
-
-  const {error}=await supabaseClient.storage.from(BUCKET).upload(fileName,file,{
-    cacheControl:"3600",
-    upsert:false,
-    contentType:file.type
-  });
-
-  if(error)throw error;
-
-  const {data}=supabaseClient.storage.from(BUCKET).getPublicUrl(fileName);
-
-  if(!data?.publicUrl){
-    throw new Error("Não foi possível gerar o endereço público do vídeo.");
-  }
-
-  return data.publicUrl;
+ if(!file)throw new Error("Selecione um vídeo primeiro.");
+ if(!["video/mp4","video/webm","video/quicktime"].includes(file.type))throw new Error("Formato inválido. Envie MP4, WebM ou MOV.");
+ if(file.size>MAX_VIDEO_SIZE)throw new Error("O vídeo ultrapassa o limite de 50 MB.");
+ const ext=(file.name.split(".").pop()||"mp4").toLowerCase();
+ const safeExt=["mp4","webm","mov"].includes(ext)?ext:"mp4";
+ const name="videos/video-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+safeExt;
+ const {error}=await supabaseClient.storage.from(BUCKET).upload(name,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=supabaseClient.storage.from(BUCKET).getPublicUrl(name);
+ if(!data?.publicUrl)throw new Error("Não foi possível gerar o endereço do vídeo.");
+ return data.publicUrl;
 }
-
-/* SALVAR CONFIGURAÇÃO */
 async function saveSetting(key,value){
-  const {error}=await supabaseClient.from("site_settings").upsert({
-    setting_key:key,
-    setting_value:value,
-    updated_at:new Date().toISOString()
-  },{onConflict:"setting_key"});
-
-  if(error)throw error;
+ const {error}=await supabaseClient.from("site_settings").upsert({
+  setting_key:key,setting_value:value,updated_at:new Date().toISOString()
+ },{onConflict:"setting_key"});
+ if(error)throw error;
 }
 
-/* CARREGAR IMAGENS */
+/* FOTOS */
 async function loadImages(){
-  const {data,error}=await supabaseClient
-    .from("site_settings")
-    .select("setting_key,setting_value")
-    .in("setting_key",["logo","banner"]);
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  const settings={};
-  (data||[]).forEach(item=>settings[item.setting_key]=item.setting_value);
-
-  document.getElementById("logoPreview").src=validImageUrl(settings.logo)||"";
-  document.getElementById("bannerPreview").src=validImageUrl(settings.banner)||"";
+ const {data,error}=await supabaseClient.from("site_settings").select("setting_key,setting_value").in("setting_key",["logo","banner"]);
+ if(error){console.error(error);return;}
+ const settings={};(data||[]).forEach(x=>settings[x.setting_key]=x.setting_value);
+ document.getElementById("logoPreview").src=validImageUrl(settings.logo);
+ document.getElementById("bannerPreview").src=validImageUrl(settings.banner);
 }
-
-/* PRÉVIA DAS IMAGENS */
 ["logo","banner"].forEach(type=>{
-  document.getElementById(type+"File").addEventListener("change",event=>{
-    const file=event.target.files[0];
-    if(!file)return;
-    document.getElementById(type+"Preview").src=URL.createObjectURL(file);
-  });
+ document.getElementById(type+"File").addEventListener("change",e=>{
+  const file=e.target.files[0];if(file)document.getElementById(type+"Preview").src=URL.createObjectURL(file);
+ });
 });
-
-/* SALVAR LOGO OU BANNER */
 async function uploadSettingImage(type){
-  const fileInput=document.getElementById(type+"File");
-
-  try{
-    if(!fileInput.files[0])throw new Error("Escolha uma imagem na galeria.");
-
-    const url=await uploadFile(fileInput.files[0],type);
-    await saveSetting(type,url);
-
-    document.getElementById(type+"Preview").src=url;
-    fileInput.value="";
-
-    showMessage("photosMessage",type==="logo"?"Logo atualizada com sucesso!":"Banner atualizado com sucesso!");
-  }catch(error){
-    showMessage("photosMessage",error.message,"error");
-  }
+ const input=document.getElementById(type+"File");
+ try{
+  if(!input.files[0])throw new Error("Escolha uma imagem na galeria.");
+  const url=await uploadFile(input.files[0],type);
+  await saveSetting(type,url);
+  document.getElementById(type+"Preview").src=url;
+  input.value="";
+  showMessage("photosMessage",type==="logo"?"Logo atualizada!":"Banner atualizado!");
+ }catch(error){showMessage("photosMessage",error.message,"error");}
 }
 
 /* PRODUTOS */
 async function loadProducts(){
-  const list=document.getElementById("productList");
-  list.innerHTML='<div class="loading">Carregando produtos...</div>';
-
-  const {data,error}=await supabaseClient.from("products").select("*").order("id",{ascending:false});
-
-  if(error){
-    list.innerHTML="";
-    showMessage("productMessage","Erro ao carregar produtos: "+error.message,"error");
-    return;
-  }
-
-  productsCache=data||[];
-  renderProducts();
+ const list=document.getElementById("productList");
+ list.innerHTML='<div class="loading">Carregando produtos...</div>';
+ const {data,error}=await supabaseClient.from("products").select("*").order("id",{ascending:false});
+ if(error){list.innerHTML='<div class="empty">Erro ao carregar produtos: '+safeText(error.message)+'</div>';showMessage("productMessage",error.message,"error");return;}
+ productsCache=data||[];renderProducts();updateStats();
 }
-
 function renderProducts(){
-  const list=document.getElementById("productList");
-
-  if(!productsCache.length){
-    list.innerHTML='<div class="empty">Nenhum produto cadastrado ainda.</div>';
-    return;
-  }
-
-  list.innerHTML=productsCache.map(product=>{
-    const image=validImageUrl(product.image_url);
-    const active=product.active!==false;
-
-    return `
-      <article class="product-item">
-        <img src="${safeText(image)}" alt="${safeText(product.name)}"
-          onerror="this.style.visibility='hidden'">
-        <h3>${safeText(product.name)}</h3>
-        <p>${safeText(product.description||"Sem descrição.")}</p>
-        <div class="product-price">${formatPrice(product.price)}</div>
-        <span class="status ${active?"":"off"}">${active?"Disponível":"Oculto"}</span>
-        <div class="product-actions">
-          <button class="btn btn-light" onclick="editProduct(${Number(product.id)})">Editar</button>
-          <button class="btn btn-danger" onclick="deleteProduct(${Number(product.id)})">Excluir</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+ const list=document.getElementById("productList");
+ if(!productsCache.length){list.innerHTML='<div class="empty">Nenhum produto cadastrado.</div>';return;}
+ list.innerHTML=productsCache.map(p=>{
+  const image=validImageUrl(p.image_url),active=p.active!==false;
+  return `<article class="product-item">
+   ${image?`<img src="${safeText(image)}" alt="${safeText(p.name)}" onerror="this.style.display='none'">`:`<div class="preview" style="display:grid;place-items:center">🦪</div>`}
+   <h3>${safeText(p.name)}</h3><p>${safeText(p.description||"Sem descrição.")}</p>
+   <div class="product-price">${formatPrice(p.price)}</div>
+   <span class="status ${active?"":"off"}">${active?"Disponível":"Oculto"}</span>
+   <div class="product-actions">
+    <button class="btn btn-light" onclick="editProduct(${Number(p.id)})">Editar</button>
+    <button class="btn btn-danger" onclick="deleteProduct(${Number(p.id)})">Excluir</button>
+   </div></article>`;
+ }).join("");
 }
-
-/* SALVAR PRODUTO */
-document.getElementById("productForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const button=document.getElementById("saveProductButton");
-  button.disabled=true;
-  button.textContent="Salvando...";
-
-  try{
-    const id=document.getElementById("productId").value;
-    const name=document.getElementById("productName").value.trim();
-    const size=document.getElementById("productSize").value;
-    const price=Number(document.getElementById("productPrice").value);
-    const description=document.getElementById("productDescription").value.trim();
-    const active=document.getElementById("productActive").value==="true";
-    const imageFile=document.getElementById("productImage").files[0];
-
-    if(!name)throw new Error("Informe o nome do produto.");
-    if(!Number.isFinite(price)||price<0)throw new Error("Informe um preço válido.");
-
-    let imageUrl=null;
-
-    if(imageFile){
-      imageUrl=await uploadFile(imageFile,"produto");
-    }else if(id){
-      const existing=productsCache.find(item=>String(item.id)===String(id));
-      imageUrl=existing?.image_url||null;
-    }
-
-    const productData={name,size,price,description,active,image_url:imageUrl};
-    let result;
-
-    if(id){
-      result=await supabaseClient.from("products").update(productData).eq("id",id);
-    }else{
-      result=await supabaseClient.from("products").insert(productData);
-    }
-
-    if(result.error)throw result.error;
-
-    showMessage("productMessage",id?"Produto atualizado!":"Produto cadastrado!");
-    resetProductForm();
-    await loadProducts();
-
-  }catch(error){
-    showMessage("productMessage",error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Salvar produto";
-  }
+document.getElementById("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=document.getElementById("saveProductButton");
+ button.disabled=true;button.textContent="Salvando...";
+ try{
+  const id=document.getElementById("productId").value;
+  const name=document.getElementById("productName").value.trim();
+  const size=document.getElementById("productSize").value;
+  const price=Number(document.getElementById("productPrice").value);
+  const description=document.getElementById("productDescription").value.trim();
+  const active=document.getElementById("productActive").value==="true";
+  const file=document.getElementById("productImage").files[0];
+  if(!name)throw new Error("Informe o nome do produto.");
+  if(!Number.isFinite(price)||price<0)throw new Error("Informe um preço válido.");
+  let imageUrl=null;
+  if(file)imageUrl=await uploadFile(file,"produto");
+  else if(id)imageUrl=productsCache.find(p=>String(p.id)===String(id))?.image_url||null;
+  const payload={name,size,price,description,active,image_url:imageUrl};
+  const result=id?await supabaseClient.from("products").update(payload).eq("id",id):await supabaseClient.from("products").insert(payload);
+  if(result.error)throw result.error;
+  showMessage("productMessage",id?"Produto atualizado!":"Produto cadastrado!");
+  resetProductForm();await loadProducts();
+ }catch(error){showMessage("productMessage",error.message,"error");}
+ finally{button.disabled=false;button.textContent="Salvar produto";}
 });
-
-/* EDITAR PRODUTO */
 function editProduct(id){
-  const product=productsCache.find(item=>Number(item.id)===Number(id));
-  if(!product)return;
-
-  document.getElementById("productId").value=product.id;
-  document.getElementById("productName").value=product.name||"";
-  document.getElementById("productSize").value=product.size||"Pequena";
-  document.getElementById("productPrice").value=product.price??"";
-  document.getElementById("productDescription").value=product.description||"";
-  document.getElementById("productActive").value=product.active===false?"false":"true";
-
-  document.getElementById("productFormTitle").textContent="Editar produto";
-  document.getElementById("saveProductButton").textContent="Atualizar produto";
-
-  document.getElementById("tab-products").scrollIntoView({behavior:"smooth",block:"start"});
+ const p=productsCache.find(x=>Number(x.id)===Number(id));if(!p)return;
+ document.getElementById("productId").value=p.id;
+ document.getElementById("productName").value=p.name||"";
+ document.getElementById("productSize").value=p.size||"Pequena";
+ document.getElementById("productPrice").value=p.price??"";
+ document.getElementById("productDescription").value=p.description||"";
+ document.getElementById("productActive").value=p.active===false?"false":"true";
+ document.getElementById("productFormTitle").textContent="Editar produto";
+ document.getElementById("saveProductButton").textContent="Atualizar produto";
+ document.getElementById("section-products").scrollIntoView({behavior:"smooth"});
 }
-
 function resetProductForm(){
-  document.getElementById("productForm").reset();
-  document.getElementById("productId").value="";
-  document.getElementById("productFormTitle").textContent="Adicionar produto";
-  document.getElementById("saveProductButton").textContent="Salvar produto";
+ document.getElementById("productForm").reset();
+ document.getElementById("productId").value="";
+ document.getElementById("productFormTitle").textContent="Adicionar produto";
+ document.getElementById("saveProductButton").textContent="Salvar produto";
 }
-
 document.getElementById("cancelEditButton").addEventListener("click",resetProductForm);
-
-/* EXCLUIR PRODUTO */
 async function deleteProduct(id){
-  const product=productsCache.find(item=>Number(item.id)===Number(id));
-
-  if(!confirm("Deseja realmente excluir "+(product?.name||"este produto")+"?"))return;
-
-  const {error}=await supabaseClient.from("products").delete().eq("id",id);
-
-  if(error){
-    showMessage("productMessage","Erro ao excluir: "+error.message,"error");
-    return;
-  }
-
-  showMessage("productMessage","Produto excluído com sucesso!");
-  await loadProducts();
+ const p=productsCache.find(x=>Number(x.id)===Number(id));
+ if(!confirm("Deseja realmente excluir "+(p?.name||"este produto")+"?"))return;
+ const {error}=await supabaseClient.from("products").delete().eq("id",id);
+ if(error){showMessage("productMessage",error.message,"error");return;}
+ showMessage("productMessage","Produto excluído.");await loadProducts();
 }
 
-/* GERENCIAMENTO DE VÍDEOS */
-
-/* PRÉVIA DO ARQUIVO */
-document.getElementById("videoFile").addEventListener("change",event=>{
-  const file=event.target.files[0];
-  const preview=document.getElementById("videoPreview");
-
-  if(videoPreviewObjectURL){
-    URL.revokeObjectURL(videoPreviewObjectURL);
-    videoPreviewObjectURL=null;
-  }
-
-  if(!file){
-    preview.pause();
-    preview.removeAttribute("src");
-    preview.style.display="none";
-    return;
-  }
-
-  if(!["video/mp4","video/webm","video/quicktime"].includes(file.type)){
-    showMessage("videoMessage","Escolha um arquivo MP4, WebM ou MOV.","error");
-    event.target.value="";
-    preview.style.display="none";
-    return;
-  }
-
-  if(file.size>MAX_VIDEO_SIZE){
-    showMessage("videoMessage","O vídeo ultrapassa o limite de 50 MB.","error");
-    event.target.value="";
-    preview.style.display="none";
-    return;
-  }
-
-  videoPreviewObjectURL=URL.createObjectURL(file);
-  preview.src=videoPreviewObjectURL;
-  preview.style.display="block";
+/* VÍDEOS */
+document.getElementById("videoFile").addEventListener("change",e=>{
+ const file=e.target.files[0],preview=document.getElementById("videoPreview");
+ if(videoPreviewObjectURL){URL.revokeObjectURL(videoPreviewObjectURL);videoPreviewObjectURL=null;}
+ if(!file){preview.pause();preview.removeAttribute("src");preview.style.display="none";return;}
+ if(!["video/mp4","video/webm","video/quicktime"].includes(file.type)||file.size>MAX_VIDEO_SIZE){
+  showMessage("videoMessage","Use MP4, WebM ou MOV com até 50 MB.","error");e.target.value="";preview.style.display="none";return;
+ }
+ videoPreviewObjectURL=URL.createObjectURL(file);preview.src=videoPreviewObjectURL;preview.style.display="block";
 });
-
-/* CARREGAR VÍDEOS */
 async function loadVideos(){
-  const list=document.getElementById("videoList");
-  list.innerHTML='<div class="loading">Carregando vídeos...</div>';
-
-  try{
-    const {data,error}=await supabaseClient
-      .from("videos")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-    if(error)throw error;
-
-    videosCache=data||[];
-    renderVideosAdmin();
-
-  }catch(error){
-    console.error("Erro ao carregar vídeos:",error);
-    list.innerHTML=`
-      <div class="empty">
-        Não foi possível carregar os vídeos.<br>
-        Verifique se você executou o SQL de criação da tabela videos no Supabase.<br><br>
-        ${safeText(error.message)}
-      </div>
-    `;
-  }
+ const list=document.getElementById("videoList");list.innerHTML='<div class="loading">Carregando vídeos...</div>';
+ const {data,error}=await supabaseClient.from("videos").select("*").order("created_at",{ascending:false});
+ if(error){list.innerHTML='<div class="empty">Não foi possível carregar os vídeos: '+safeText(error.message)+'</div>';return;}
+ videosCache=data||[];renderVideosAdmin();
 }
-
-/* MOSTRAR VÍDEOS NO PAINEL */
 function renderVideosAdmin(){
-  const list=document.getElementById("videoList");
-
-  if(!videosCache.length){
-    list.innerHTML='<div class="empty">Nenhum vídeo cadastrado ainda. Adicione seu primeiro vídeo acima.</div>';
-    return;
-  }
-
-  list.innerHTML=videosCache.map(video=>{
-    const url=validImageUrl(video.video_url);
-    const active=video.active===true;
-
-    return `
-      <article class="video-item">
-        <video controls playsinline preload="metadata">
-          <source src="${safeText(url)}">
-          Seu navegador não reproduziu o vídeo.
-        </video>
-
-        <h3>${safeText(video.title||"Vídeo sem título")}</h3>
-
-        <p>${formatDate(video.created_at)}</p>
-
-        <p class="video-url">${safeText(url)}</p>
-
-        <span class="status ${active?"":"off"}">
-          ${active?"Publicado no site":"Oculto do site"}
-        </span>
-
-        <div class="product-actions">
-          <button class="btn btn-light" onclick="editVideo(${Number(video.id)})">
-            Editar
-          </button>
-
-          <button class="btn ${active?"btn-light":"btn-success"}"
-            onclick="toggleVideo(${Number(video.id)})">
-            ${active?"Ocultar":"Publicar"}
-          </button>
-
-          <button class="btn btn-danger" onclick="deleteVideo(${Number(video.id)})">
-            Excluir
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
+ const list=document.getElementById("videoList");
+ if(!videosCache.length){list.innerHTML='<div class="empty">Nenhum vídeo cadastrado.</div>';return;}
+ list.innerHTML=videosCache.map(v=>{
+  const url=validImageUrl(v.video_url),active=v.active===true;
+  return `<article class="video-item">
+   <video controls playsinline preload="metadata"><source src="${safeText(url)}"></video>
+   <h3>${safeText(v.title||"Vídeo sem título")}</h3>
+   <p>${formatDate(v.created_at)}</p><p class="video-url">${safeText(url)}</p>
+   <span class="status ${active?"":"off"}">${active?"Publicado":"Oculto"}</span>
+   <div class="product-actions">
+    <button class="btn btn-light" onclick="editVideo(${Number(v.id)})">Editar</button>
+    <button class="btn ${active?"btn-light":"btn-success"}" onclick="toggleVideo(${Number(v.id)})">${active?"Ocultar":"Publicar"}</button>
+    <button class="btn btn-danger" onclick="deleteVideo(${Number(v.id)})">Excluir</button>
+   </div></article>`;
+ }).join("");
 }
-
-/* SALVAR VÍDEO */
-document.getElementById("videoForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const button=document.getElementById("saveVideoButton");
-  button.disabled=true;
-  button.textContent="Salvando vídeo...";
-
-  try{
-    const id=document.getElementById("videoId").value;
-    const title=document.getElementById("videoTitle").value.trim();
-    const externalUrl=document.getElementById("videoUrl").value.trim();
-    const file=document.getElementById("videoFile").files[0];
-    const active=document.getElementById("videoActive").value==="true";
-
-    if(!title)throw new Error("Digite um título para o vídeo.");
-
-    let videoUrl="";
-
-    if(file){
-      videoUrl=await uploadVideoFile(file);
-    }else if(externalUrl){
-      videoUrl=validImageUrl(externalUrl);
-      if(!videoUrl)throw new Error("O link do vídeo é inválido.");
-    }else if(id){
-      const existing=videosCache.find(item=>String(item.id)===String(id));
-      videoUrl=existing?.video_url||"";
-    }
-
-    if(!videoUrl){
-      throw new Error("Selecione um vídeo ou informe um link.");
-    }
-
-    const videoData={
-      title,
-      video_url:videoUrl,
-      active
-    };
-
-    let result;
-
-    if(id){
-      result=await supabaseClient
-        .from("videos")
-        .update(videoData)
-        .eq("id",id);
-    }else{
-      result=await supabaseClient
-        .from("videos")
-        .insert(videoData);
-    }
-
-    if(result.error)throw result.error;
-
-    showMessage(
-      "videoMessage",
-      id?"Vídeo atualizado com sucesso!":"Vídeo cadastrado com sucesso!"
-    );
-
-    resetVideoForm();
-    await loadVideos();
-
-  }catch(error){
-    console.error(error);
-    showMessage("videoMessage",error.message||"Erro ao salvar vídeo.","error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Salvar vídeo";
-  }
+document.getElementById("videoForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=document.getElementById("saveVideoButton");
+ button.disabled=true;button.textContent="Salvando...";
+ try{
+  const id=document.getElementById("videoId").value;
+  const title=document.getElementById("videoTitle").value.trim();
+  const external=document.getElementById("videoUrl").value.trim();
+  const file=document.getElementById("videoFile").files[0];
+  const active=document.getElementById("videoActive").value==="true";
+  if(!title)throw new Error("Digite um título.");
+  let videoUrl="";
+  if(file)videoUrl=await uploadVideoFile(file);
+  else if(external){videoUrl=validImageUrl(external);if(!videoUrl)throw new Error("Link inválido.");}
+  else if(id)videoUrl=videosCache.find(v=>String(v.id)===String(id))?.video_url||"";
+  if(!videoUrl)throw new Error("Selecione um vídeo ou informe um link.");
+  const payload={title,video_url:videoUrl,active};
+  const result=id?await supabaseClient.from("videos").update(payload).eq("id",id):await supabaseClient.from("videos").insert(payload);
+  if(result.error)throw result.error;
+  showMessage("videoMessage",id?"Vídeo atualizado!":"Vídeo cadastrado!");
+  resetVideoForm();await loadVideos();
+ }catch(error){showMessage("videoMessage",error.message,"error");}
+ finally{button.disabled=false;button.textContent="Salvar vídeo";}
 });
-
-/* EDITAR VÍDEO */
 function editVideo(id){
-  const video=videosCache.find(item=>Number(item.id)===Number(id));
-  if(!video)return;
-
-  document.getElementById("videoId").value=video.id;
-  document.getElementById("videoTitle").value=video.title||"";
-  document.getElementById("videoUrl").value=video.video_url||"";
-  document.getElementById("videoActive").value=video.active===false?"false":"true";
-
-  document.getElementById("videoFormTitle").textContent="Editar vídeo";
-  document.getElementById("saveVideoButton").textContent="Atualizar vídeo";
-
-  document.getElementById("videoFile").value="";
-
-  const preview=document.getElementById("videoPreview");
-  preview.pause();
-  preview.removeAttribute("src");
-  preview.style.display="none";
-
-  document.getElementById("tab-videos").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+ const v=videosCache.find(x=>Number(x.id)===Number(id));if(!v)return;
+ document.getElementById("videoId").value=v.id;
+ document.getElementById("videoTitle").value=v.title||"";
+ document.getElementById("videoUrl").value=v.video_url||"";
+ document.getElementById("videoActive").value=v.active===false?"false":"true";
+ document.getElementById("videoFormTitle").textContent="Editar vídeo";
+ document.getElementById("saveVideoButton").textContent="Atualizar vídeo";
+ document.getElementById("videoFile").value="";
+ document.getElementById("section-videos").scrollIntoView({behavior:"smooth"});
 }
-
-/* LIMPAR FORMULÁRIO DE VÍDEO */
 function resetVideoForm(){
-  document.getElementById("videoForm").reset();
-  document.getElementById("videoId").value="";
-  document.getElementById("videoFormTitle").textContent="Adicionar vídeo";
-  document.getElementById("saveVideoButton").textContent="Salvar vídeo";
-
-  const preview=document.getElementById("videoPreview");
-  preview.pause();
-  preview.removeAttribute("src");
-  preview.style.display="none";
-
-  if(videoPreviewObjectURL){
-    URL.revokeObjectURL(videoPreviewObjectURL);
-    videoPreviewObjectURL=null;
-  }
+ document.getElementById("videoForm").reset();
+ document.getElementById("videoId").value="";
+ document.getElementById("videoFormTitle").textContent="Adicionar vídeo";
+ document.getElementById("saveVideoButton").textContent="Salvar vídeo";
+ const preview=document.getElementById("videoPreview");
+ preview.pause();preview.removeAttribute("src");preview.style.display="none";
+ if(videoPreviewObjectURL){URL.revokeObjectURL(videoPreviewObjectURL);videoPreviewObjectURL=null;}
 }
-
 document.getElementById("cancelVideoButton").addEventListener("click",resetVideoForm);
-
-/* PUBLICAR OU OCULTAR */
 async function toggleVideo(id){
-  const video=videosCache.find(item=>Number(item.id)===Number(id));
-  if(!video)return;
-
-  const newActive=video.active!==true;
-
-  try{
-    const {error}=await supabaseClient
-      .from("videos")
-      .update({active:newActive})
-      .eq("id",id);
-
-    if(error)throw error;
-
-    showMessage(
-      "videoMessage",
-      newActive?"Vídeo publicado no site!":"Vídeo ocultado do site!"
-    );
-
-    await loadVideos();
-
-  }catch(error){
-    showMessage("videoMessage","Erro ao alterar publicação: "+error.message,"error");
-  }
+ const v=videosCache.find(x=>Number(x.id)===Number(id));if(!v)return;
+ const {error}=await supabaseClient.from("videos").update({active:v.active!==true}).eq("id",id);
+ if(error){showMessage("videoMessage",error.message,"error");return;}
+ showMessage("videoMessage","Publicação atualizada.");await loadVideos();
 }
-
-/* EXCLUIR VÍDEO */
 async function deleteVideo(id){
-  const video=videosCache.find(item=>Number(item.id)===Number(id));
-  if(!video)return;
-
-  if(!confirm("Deseja realmente excluir o vídeo \""+(video.title||"sem título")+"\"?"))return;
-
-  try{
-    const {error}=await supabaseClient
-      .from("videos")
-      .delete()
-      .eq("id",id);
-
-    if(error)throw error;
-
-    showMessage("videoMessage","Vídeo excluído com sucesso!");
-    await loadVideos();
-
-  }catch(error){
-    showMessage("videoMessage","Erro ao excluir vídeo: "+error.message,"error");
-  }
+ const v=videosCache.find(x=>Number(x.id)===Number(id));if(!v)return;
+ if(!confirm("Excluir o vídeo "+(v.title||"sem título")+"?"))return;
+ const {error}=await supabaseClient.from("videos").delete().eq("id",id);
+ if(error){showMessage("videoMessage",error.message,"error");return;}
+ showMessage("videoMessage","Vídeo excluído.");await loadVideos();
 }
 
-/* NOMES DOS STATUS */
+/* PEDIDOS */
 const ORDER_STATUS={
-  recebido:"Pedido recebido",
-  preparando:"Em preparação",
-  saiu_entrega:"Saiu para entrega",
-  entregue:"Pedido entregue",
-  cancelado:"Pedido cancelado"
+ recebido:"Pedido recebido",preparando:"Em preparação",
+ saiu_entrega:"Saiu para entrega",entregue:"Pedido entregue",
+ cancelado:"Pedido cancelado"
 };
-
-function statusClass(status){
-  if(status==="preparando")return "preparando";
-  if(status==="saiu_entrega")return "entrega";
-  if(status==="entregue")return "entregue";
-  if(status==="cancelado")return "cancelado";
-  return "recebido";
+function statusClass(s){
+ return s==="preparando"?"preparando":s==="saiu_entrega"?"entrega":s==="entregue"?"entregue":s==="cancelado"?"cancelado":"recebido";
 }
-
-/* LOCALIZAR PEDIDO PELO CÓDIGO */
 function findOrderByCode(code){
-  return ordersCache.find(order=>{
-    const orderCode=String(order.code||order.order_code||"");
-    return orderCode===String(code);
-  });
+ return ordersCache.find(o=>String(o.code||o.order_code||"")===String(code));
 }
-
-/* DISTÂNCIA ENTRE DUAS POSIÇÕES EM METROS */
-function distanceBetween(lat1,lon1,lat2,lon2){
-  const earthRadius=6371000;
-  const toRad=value=>value*Math.PI/180;
-
-  const dLat=toRad(lat2-lat1);
-  const dLon=toRad(lon2-lon1);
-
-  const a=
-    Math.sin(dLat/2)**2+
-    Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*
-    Math.sin(dLon/2)**2;
-
-  return earthRadius*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+function distanceBetween(a,b,c,d){
+ const r=6371000,rad=x=>x*Math.PI/180;
+ const x=rad(c-a),y=rad(d-b);
+ const q=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;
+ return r*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));
 }
-
-/* ATUALIZAR TEXTO DO GPS NO PEDIDO */
 function updateGpsStatus(code,message,active=false){
-  const elements=document.querySelectorAll("[data-gps-status]");
-
-  elements.forEach(element=>{
-    if(element.dataset.gpsStatus===String(code)){
-      element.textContent=message;
-      element.classList.toggle("active",active);
-    }
-  });
-
-  const indicators=document.querySelectorAll("[data-gps-indicator]");
-
-  indicators.forEach(element=>{
-    if(element.dataset.gpsIndicator===String(code)){
-      element.classList.toggle("active",active);
-    }
-  });
+ document.querySelectorAll("[data-gps-status]").forEach(el=>{
+  if(el.dataset.gpsStatus===String(code)){el.textContent=message;el.classList.toggle("active",active);}
+ });
+ document.querySelectorAll("[data-gps-indicator]").forEach(el=>{
+  if(el.dataset.gpsIndicator===String(code))el.classList.toggle("active",active);
+ });
 }
-
-/* SALVAR POSIÇÃO NO SUPABASE */
 async function saveGpsPosition(position,code){
-  const now=Date.now();
-
-  const latitude=position.coords.latitude;
-  const longitude=position.coords.longitude;
-  const accuracy=position.coords.accuracy;
-
-  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){
-    throw new Error("O GPS retornou uma posição inválida.");
-  }
-
-  if(gpsLastPosition){
-    const distance=distanceBetween(
-      gpsLastPosition.latitude,
-      gpsLastPosition.longitude,
-      latitude,
-      longitude
-    );
-
-    const elapsed=now-gpsLastSentAt;
-
-    if(elapsed<5000&&distance<10){
-      return;
-    }
-  }
-
-  if(gpsSending)return;
-
-  gpsSending=true;
-
-  try{
-    const {error}=await supabaseClient
-      .from("delivery_locations")
-      .upsert({
-        order_code:code,
-        latitude:latitude,
-        longitude:longitude,
-        accuracy:accuracy,
-        updated_at:new Date().toISOString(),
-        is_active:true
-      },{onConflict:"order_code"});
-
-    if(error)throw error;
-
-    gpsLastSentAt=Date.now();
-    gpsLastPosition={latitude,longitude};
-
-    updateGpsStatus(
-      code,
-      "GPS compartilhado. Última atualização: "+new Date().toLocaleTimeString("pt-BR"),
-      true
-    );
-
-  }catch(error){
-    console.error("Erro ao salvar localização:",error);
-    updateGpsStatus(
-      code,
-      "Erro ao enviar localização: "+error.message,
-      false
-    );
-  }finally{
-    gpsSending=false;
-  }
+ const now=Date.now(),latitude=position.coords.latitude,longitude=position.coords.longitude,accuracy=position.coords.accuracy;
+ if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error("GPS retornou posição inválida.");
+ if(gpsLastPosition){
+  const distance=distanceBetween(gpsLastPosition.latitude,gpsLastPosition.longitude,latitude,longitude);
+  if(now-gpsLastSentAt<5000&&distance<10)return;
+ }
+ if(gpsSending)return;
+ gpsSending=true;
+ try{
+  const {error}=await supabaseClient.from("delivery_locations").upsert({
+   order_code:code,latitude,longitude,accuracy,updated_at:new Date().toISOString(),is_active:true
+  },{onConflict:"order_code"});
+  if(error)throw error;
+  gpsLastSentAt=Date.now();gpsLastPosition={latitude,longitude};
+  updateGpsStatus(code,"GPS compartilhado. Atualizado às "+new Date().toLocaleTimeString("pt-BR"),true);
+ }catch(error){
+  console.error(error);updateGpsStatus(code,"Erro ao enviar localização: "+error.message,false);
+ }finally{gpsSending=false;}
 }
-
-/* TRATAR ERROS DO GPS */
 function handleGpsError(error,code){
-  let message="Não foi possível obter a localização.";
-
-  if(error.code===1){
-    message="Permissão de localização negada. Autorize o GPS no navegador.";
-  }else if(error.code===2){
-    message="Localização indisponível. Verifique o GPS do celular.";
-  }else if(error.code===3){
-    message="O GPS demorou demais para responder. Tentando novamente...";
-  }
-
-  console.error("Erro de GPS:",error);
-
-  updateGpsStatus(code,message,false);
+ let msg="Não foi possível obter a localização.";
+ if(error.code===1)msg="Permissão de localização negada. Autorize o GPS no navegador.";
+ if(error.code===2)msg="Localização indisponível. Verifique o GPS do celular.";
+ if(error.code===3)msg="O GPS demorou para responder. Tentando novamente...";
+ updateGpsStatus(code,msg,false);
 }
-
-/* INICIAR COMPARTILHAMENTO */
 async function startDeliveryTracking(orderId){
-  const order=ordersCache.find(item=>Number(item.id)===Number(orderId));
-
-  if(!order){
-    showMessage("ordersMessage","Pedido não encontrado. Atualize a lista.","error");
-    return;
-  }
-
-  const code=String(order.code||order.order_code||"").trim();
-
-  if(!code){
-    showMessage("ordersMessage","Este pedido não possui código de acompanhamento.","error");
-    return;
-  }
-
-  if(String(order.status||"recebido")!=="saiu_entrega"){
-    showMessage(
-      "ordersMessage",
-      "Primeiro altere o status do pedido para 'Saiu para entrega' e salve.",
-      "error"
-    );
-    return;
-  }
-
-  if(!window.isSecureContext){
-    showMessage(
-      "ordersMessage",
-      "O GPS exige uma conexão segura HTTPS. Abra o painel pelo endereço HTTPS.",
-      "error"
-    );
-    return;
-  }
-
-  if(!navigator.geolocation){
-    showMessage(
-      "ordersMessage",
-      "Este navegador não oferece suporte à localização.",
-      "error"
-    );
-    return;
-  }
-
-  if(gpsWatchId!==null&&activeTrackingCode===code){
-    showMessage("ordersMessage","Este pedido já está compartilhando a localização.");
-    return;
-  }
-
-  if(activeTrackingCode&&activeTrackingCode!==code){
-    const confirmed=confirm(
-      "Já existe uma entrega compartilhando localização. Deseja encerrar a localização anterior e iniciar esta?"
-    );
-
-    if(!confirmed)return;
-
-    await stopDeliveryTracking();
-  }
-
-  activeTrackingCode=code;
-  activeTrackingOrderId=orderId;
-  gpsLastSentAt=0;
-  gpsLastPosition=null;
-
-  updateGpsStatus(code,"Solicitando localização do celular...",true);
-  renderOrders();
-
-  updateGpsStatus(code,"Aguardando sinal do GPS...",true);
-
-  try{
-    gpsWatchId=navigator.geolocation.watchPosition(
-      position=>{
-        if(activeTrackingCode!==code)return;
-        saveGpsPosition(position,code);
-      },
-      error=>{
-        if(activeTrackingCode!==code)return;
-        handleGpsError(error,code);
-      },
-      {
-        enableHighAccuracy:true,
-        maximumAge:5000,
-        timeout:20000
-      }
-    );
-
-    showMessage(
-      "ordersMessage",
-      "Compartilhamento iniciado. Aguarde o GPS localizar o aparelho."
-    );
-
-  }catch(error){
-    gpsWatchId=null;
-    activeTrackingCode=null;
-    activeTrackingOrderId=null;
-
-    updateGpsStatus(code,"Não foi possível iniciar o GPS.",false);
-    showMessage("ordersMessage",error.message,"error");
-  }
+ const order=ordersCache.find(o=>Number(o.id)===Number(orderId));
+ if(!order){showMessage("ordersMessage","Pedido não encontrado.","error");return;}
+ const code=String(order.code||order.order_code||"").trim();
+ if(!code){showMessage("ordersMessage","Este pedido não possui código de acompanhamento.","error");return;}
+ if(String(order.status||"recebido")!=="saiu_entrega"){showMessage("ordersMessage","Primeiro altere o pedido para Saiu para entrega.","error");return;}
+ if(!window.isSecureContext||!navigator.geolocation){showMessage("ordersMessage","O GPS exige HTTPS e suporte à localização.","error");return;}
+ if(gpsWatchId!==null&&activeTrackingCode===code){showMessage("ordersMessage","Este pedido já está compartilhando GPS.");return;}
+ if(activeTrackingCode&&activeTrackingCode!==code){
+  if(!confirm("Já existe uma entrega compartilhando GPS. Encerrar a anterior?"))return;
+  await stopDeliveryTracking();
+ }
+ activeTrackingCode=code;activeTrackingOrderId=orderId;gpsLastSentAt=0;gpsLastPosition=null;
+ renderOrders();
+ updateGpsStatus(code,"Aguardando sinal do GPS...",true);
+ try{
+  gpsWatchId=navigator.geolocation.watchPosition(
+   p=>{if(activeTrackingCode===code)saveGpsPosition(p,code);},
+   e=>{if(activeTrackingCode===code)handleGpsError(e,code);},
+   {enableHighAccuracy:true,maximumAge:5000,timeout:20000}
+  );
+  showMessage("ordersMessage","Compartilhamento iniciado. Aguarde o GPS.");
+ }catch(error){
+  gpsWatchId=null;activeTrackingCode=null;activeTrackingOrderId=null;
+  showMessage("ordersMessage",error.message,"error");
+ }
 }
-
-/* FINALIZAR COMPARTILHAMENTO */
 async function stopDeliveryTracking(){
-  if(gpsStopping)return;
-
-  if(!activeTrackingCode){
-    return;
-  }
-
-  gpsStopping=true;
-
-  const code=activeTrackingCode;
-  const watchId=gpsWatchId;
-
-  gpsWatchId=null;
-  activeTrackingCode=null;
-  activeTrackingOrderId=null;
-
-  if(watchId!==null&&navigator.geolocation){
-    navigator.geolocation.clearWatch(watchId);
-  }
-
-  updateGpsStatus(code,"Encerrando compartilhamento...",false);
-
-  try{
-    const {error}=await supabaseClient
-      .from("delivery_locations")
-      .update({
-        is_active:false,
-        updated_at:new Date().toISOString()
-      })
-      .eq("order_code",code);
-
-    if(error)throw error;
-
-    gpsLastSentAt=0;
-    gpsLastPosition=null;
-
-    showMessage("ordersMessage","Compartilhamento de localização finalizado.");
-
-  }catch(error){
-    console.error("Erro ao finalizar GPS:",error);
-
-    showMessage(
-      "ordersMessage",
-      "O GPS foi interrompido no celular, mas houve um erro ao atualizar o banco: "+error.message,
-      "error"
-    );
-  }finally{
-    gpsStopping=false;
-    renderOrders();
-  }
+ if(gpsStopping||!activeTrackingCode)return;
+ gpsStopping=true;
+ const code=activeTrackingCode,watchId=gpsWatchId;
+ gpsWatchId=null;activeTrackingCode=null;activeTrackingOrderId=null;
+ if(watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);
+ updateGpsStatus(code,"Encerrando compartilhamento...",false);
+ try{
+  const {error}=await supabaseClient.from("delivery_locations").update({
+   is_active:false,updated_at:new Date().toISOString()
+  }).eq("order_code",code);
+  if(error)throw error;
+  gpsLastSentAt=0;gpsLastPosition=null;
+  showMessage("ordersMessage","Compartilhamento de localização finalizado.");
+ }catch(error){
+  showMessage("ordersMessage","GPS interrompido no aparelho, mas houve erro no banco: "+error.message,"error");
+ }finally{gpsStopping=false;renderOrders();}
 }
-
-/* CARREGAR PEDIDOS */
 async function loadOrders(){
-  const list=document.getElementById("ordersList");
-  const refresh=document.getElementById("refreshOrdersButton");
-
-  list.innerHTML='<div class="loading">Buscando pedidos...</div>';
-  refresh.disabled=true;
-
-  try{
-    const {data,error}=await supabaseClient
-      .from("orders")
-      .select("*")
-      .order("created_at",{ascending:false});
-
-    if(error)throw error;
-
-    ordersCache=data||[];
-    renderOrders();
-
-  }catch(error){
-    console.error("Erro ao carregar pedidos:",error);
-    list.innerHTML='<div class="empty">Não foi possível carregar os pedidos. Verifique se a tabela de pedidos já foi criada no Supabase e se as permissões estão configuradas.</div>';
-    showMessage("ordersMessage","Erro ao carregar pedidos: "+error.message,"error");
-  }finally{
-    refresh.disabled=false;
-  }
+ const list=document.getElementById("ordersList");
+ const refresh=document.getElementById("refreshOrdersButton");
+ list.innerHTML='<div class="loading">Buscando pedidos...</div>';
+ if(refresh)refresh.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  ordersCache=data||[];renderOrders();updateStats();
+ }catch(error){
+  console.error("Erro ao carregar pedidos:",error);
+  list.innerHTML='<div class="empty"><strong>Não foi possível carregar os pedidos.</strong><br>'+safeText(error.message)+'<br><br>Verifique se a tabela public.orders existe e se as permissões estão configuradas no Supabase.</div>';
+  showMessage("ordersMessage","Erro ao carregar pedidos: "+error.message,"error");
+  ordersCache=[];updateStats();
+ }finally{if(refresh)refresh.disabled=false;}
 }
-
-/* EXIBIR PEDIDOS */
 function renderOrders(){
-  const list=document.getElementById("ordersList");
-  const filter=document.getElementById("orderFilter").value;
-
-  const filtered=ordersCache.filter(order=>{
-    return filter==="todos"||String(order.status||"recebido")===filter;
-  });
-
-  if(!filtered.length){
-    list.innerHTML='<div class="empty">Nenhum pedido encontrado nessa seleção.</div>';
-    return;
-  }
-
-  list.innerHTML=filtered.map(order=>{
-    const code=String(order.code||order.order_code||("Pedido #"+order.id));
-    const status=String(order.status||"recebido");
-    const items=parseItems(order.items);
-
-    const itemsHTML=items.length?items.map(item=>{
-      const name=item.name||item.product_name||"Produto";
-      const qty=Number(item.quantity||item.qty||1);
-      const unit=Number(item.unit_price??item.price??0);
-      const subtotal=Number(item.subtotal??(unit*qty));
-
-      return `<div>${safeText(name)} — ${qty} x ${formatPrice(unit)} = ${formatPrice(subtotal)}</div>`;
-    }).join(""):"Itens não informados.";
-
-    const customer=order.customer_name||order.customer||"Não informado";
-    const address=order.address||"Não informado";
-    const total=Number(order.total||0);
-    const isTracking=activeTrackingCode===code;
-    const canStart=status==="saiu_entrega"&&!isTracking;
-
-    let gpsMessage="Aguardando início do compartilhamento.";
-    if(isTracking){
-      gpsMessage="Compartilhamento ativo. Aguardando posição do GPS...";
-    }else if(status==="entregue"||status==="cancelado"){
-      gpsMessage="Entrega encerrada. GPS não está compartilhando.";
-    }else if(status!=="saiu_entrega"){
-      gpsMessage="Disponível quando o pedido sair para entrega.";
-    }
-
-    return `
-      <article class="order-card">
-        <div class="order-top">
-          <div>
-            <div class="order-code">${safeText(code)}</div>
-            <div class="order-date">${formatDate(order.created_at)}</div>
-          </div>
-          <span class="order-status ${statusClass(status)}">${safeText(ORDER_STATUS[status]||status)}</span>
-        </div>
-
-        <div class="order-info">
-          <div><small>CLIENTE</small><strong>${safeText(customer)}</strong></div>
-          <div><small>ENDEREÇO</small><strong>${safeText(address)}</strong></div>
-        </div>
-
-        <div class="order-items">${itemsHTML}</div>
-
-        <div class="order-total">
-          <span>Total do pedido</span>
-          <span>${formatPrice(total)}</span>
-        </div>
-
-        <div class="order-controls">
-          <select id="status-${Number(order.id)}" aria-label="Novo status do pedido">
-            <option value="recebido" ${status==="recebido"?"selected":""}>Pedido recebido</option>
-            <option value="preparando" ${status==="preparando"?"selected":""}>Em preparação</option>
-            <option value="saiu_entrega" ${status==="saiu_entrega"?"selected":""}>Saiu para entrega</option>
-            <option value="entregue" ${status==="entregue"?"selected":""}>Pedido entregue</option>
-            <option value="cancelado" ${status==="cancelado"?"selected":""}>Pedido cancelado</option>
-          </select>
-
-          <button class="btn btn-success" onclick="updateOrderStatus(${Number(order.id)})">
-            Salvar status
-          </button>
-        </div>
-
-        <div class="gps-box">
-          <div class="gps-heading">
-            <span class="gps-indicator ${isTracking?"active":""}" data-gps-indicator="${safeText(code)}"></span>
-            📍 Localização do entregador
-          </div>
-
-          <div
-            class="gps-status ${isTracking?"active":""}"
-            data-gps-status="${safeText(code)}"
-          >${safeText(gpsMessage)}</div>
-
-          <div class="gps-actions">
-            ${canStart?`
-              <button class="btn btn-primary"
-                onclick="startDeliveryTracking(${Number(order.id)})">
-                📍 Iniciar localização
-              </button>
-            `:""}
-
-            ${isTracking?`
-              <button class="btn btn-danger"
-                onclick="stopDeliveryTracking()">
-                Finalizar compartilhamento
-              </button>
-            `:""}
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+ const list=document.getElementById("ordersList"),filter=document.getElementById("orderFilter").value;
+ const filtered=ordersCache.filter(o=>filter==="todos"||String(o.status||"recebido")===filter);
+ if(!filtered.length){list.innerHTML='<div class="empty">Nenhum pedido encontrado nessa seleção.</div>';return;}
+ list.innerHTML=filtered.map(order=>{
+  const code=String(order.code||order.order_code||("Pedido #"+order.id));
+  const status=String(order.status||"recebido"),items=parseItems(order.items);
+  const itemsHTML=items.length?items.map(item=>{
+   const name=item.name||item.product_name||"Produto",qty=Number(item.quantity||item.qty||1);
+   const unit=Number(item.unit_price??item.price??0),subtotal=Number(item.subtotal??unit*qty);
+   return `<div>${safeText(name)} — ${qty} x ${formatPrice(unit)} = ${formatPrice(subtotal)}</div>`;
+  }).join(""):"Itens não informados.";
+  const customer=order.customer_name||order.customer||"Não informado";
+  const address=order.address||"Não informado",total=Number(order.total||0);
+  const tracking=activeTrackingCode===code;
+  let gpsMessage=tracking?"Compartilhamento ativo. Aguardando posição do GPS...":status==="entregue"||status==="cancelado"?"Entrega encerrada. GPS não está compartilhando.":status!=="saiu_entrega"?"Disponível quando o pedido sair para entrega.":"Aguardando início do compartilhamento.";
+  return `<article class="order-card">
+   <div class="order-top"><div><div class="order-code">${safeText(code)}</div><div class="order-date">${formatDate(order.created_at)}</div></div>
+   <span class="order-status ${statusClass(status)}">${safeText(ORDER_STATUS[status]||status)}</span></div>
+   <div class="order-info">
+    <div><small>CLIENTE</small><strong>${safeText(customer)}</strong></div>
+    <div><small>ENDEREÇO</small><strong>${safeText(address)}</strong></div>
+    <div><small>REFERÊNCIA / PROXIMIDADE</small><strong>${safeText(order.proximity||order.reference||"Não informado")}</strong></div>
+    <div><small>TELEFONE</small><strong>${safeText(order.phone||order.whatsapp||"Não informado")}</strong></div>
+   </div>
+   <div class="order-items">${itemsHTML}</div>
+   <div class="order-total"><span>Total do pedido</span><span>${formatPrice(total)}</span></div>
+   <div class="order-controls">
+    <select id="status-${Number(order.id)}" aria-label="Novo status">
+     <option value="recebido" ${status==="recebido"?"selected":""}>Pedido recebido</option>
+     <option value="preparando" ${status==="preparando"?"selected":""}>Em preparação</option>
+     <option value="saiu_entrega" ${status==="saiu_entrega"?"selected":""}>Saiu para entrega</option>
+     <option value="entregue" ${status==="entregue"?"selected":""}>Pedido entregue</option>
+     <option value="cancelado" ${status==="cancelado"?"selected":""}>Cancelado</option>
+    </select>
+    <button class="btn btn-success" onclick="updateOrderStatus(${Number(order.id)})">Salvar status</button>
+   </div>
+   <div class="gps-box">
+    <div class="gps-heading"><span class="gps-indicator ${tracking?"active":""}" data-gps-indicator="${safeText(code)}"></span>📍 Localização do entregador</div>
+    <div class="gps-status ${tracking?"active":""}" data-gps-status="${safeText(code)}">${safeText(gpsMessage)}</div>
+    <div class="gps-actions">
+     ${status==="saiu_entrega"&&!tracking?`<button class="btn btn-primary" onclick="startDeliveryTracking(${Number(order.id)})">📍 Iniciar localização</button>`:""}
+     ${tracking?`<button class="btn btn-danger" onclick="stopDeliveryTracking()">Finalizar compartilhamento</button>`:""}
+     ${order.latitude&&order.longitude?`<a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(order.latitude+","+order.longitude)}">Ver localização do cliente</a>`:""}
+    </div>
+   </div>
+  </article>`;
+ }).join("");
 }
-
-/* ATUALIZAR STATUS DO PEDIDO */
 async function updateOrderStatus(id){
-  const select=document.getElementById("status-"+id);
-  if(!select)return;
-
-  const newStatus=select.value;
-
-  if(!confirm("Deseja alterar o status deste pedido para: "+ORDER_STATUS[newStatus]+"?"))return;
-
-  try{
-    const {error}=await supabaseClient
-      .from("orders")
-      .update({status:newStatus})
-      .eq("id",id);
-
-    if(error)throw error;
-
-    const order=ordersCache.find(item=>Number(item.id)===Number(id));
-    const code=order?String(order.code||order.order_code||""):"";
-
-    if(
-      activeTrackingCode&&
-      activeTrackingCode===code&&
-      (newStatus==="entregue"||newStatus==="cancelado")
-    ){
-      await stopDeliveryTracking();
-    }
-
-    showMessage("ordersMessage","Status do pedido atualizado com sucesso!");
-    await loadOrders();
-
-  }catch(error){
-    console.error(error);
-    showMessage("ordersMessage","Não foi possível atualizar o pedido: "+error.message,"error");
-  }
+ const select=document.getElementById("status-"+id);if(!select)return;
+ const newStatus=select.value;
+ if(!confirm("Alterar o status para "+ORDER_STATUS[newStatus]+"?"))return;
+ try{
+  const {error}=await supabaseClient.from("orders").update({status:newStatus}).eq("id",id);
+  if(error)throw error;
+  const order=ordersCache.find(o=>Number(o.id)===Number(id));
+  const code=order?String(order.code||order.order_code||""):"";
+  if(activeTrackingCode===code&&(newStatus==="entregue"||newStatus==="cancelado"))await stopDeliveryTracking();
+  showMessage("ordersMessage","Status atualizado com sucesso.");await loadOrders();
+ }catch(error){showMessage("ordersMessage","Não foi possível atualizar: "+error.message,"error");}
 }
-
-/* FILTROS E ATUALIZAÇÃO */
 document.getElementById("orderFilter").addEventListener("change",renderOrders);
 document.getElementById("refreshOrdersButton").addEventListener("click",loadOrders);
 
 /* CONFIGURAÇÕES */
 async function loadSettings(){
-  const {data,error}=await supabaseClient
-    .from("site_settings")
-    .select("setting_key,setting_value")
-    .in("setting_key",["address","whatsapp","instagram"]);
-
-  if(error){
-    console.error(error);
-    showMessage("settingsMessage","Erro ao carregar configurações: "+error.message,"error");
-    return;
-  }
-
-  const settings={};
-  (data||[]).forEach(item=>settings[item.setting_key]=item.setting_value);
-
-  document.getElementById("address").value=settings.address||"";
-  document.getElementById("whatsapp").value=settings.whatsapp||"";
-  document.getElementById("instagram").value=settings.instagram||"";
+ const {data,error}=await supabaseClient.from("site_settings").select("setting_key,setting_value").in("setting_key",["address","whatsapp","instagram"]);
+ if(error){showMessage("settingsMessage",error.message,"error");return;}
+ const s={};(data||[]).forEach(x=>s[x.setting_key]=x.setting_value);
+ document.getElementById("address").value=s.address||"";
+ document.getElementById("whatsapp").value=s.whatsapp||"5598981887951";
+ document.getElementById("instagram").value=s.instagram||"";
 }
-
-/* SALVAR CONTATOS E ENDEREÇO */
 document.getElementById("saveSettingsButton").addEventListener("click",async()=>{
-  const button=document.getElementById("saveSettingsButton");
-  button.disabled=true;
-  button.textContent="Salvando...";
-
-  try{
-    const address=document.getElementById("address").value.trim();
-    const whatsapp=document.getElementById("whatsapp").value.trim();
-    const instagram=document.getElementById("instagram").value.trim();
-
-    if(whatsapp&&!/^\d{10,15}$/.test(whatsapp)){
-      throw new Error("Informe o WhatsApp somente com números, incluindo DDD e 55.");
-    }
-
-    if(instagram){
-      let url;
-      try{url=new URL(instagram)}catch{throw new Error("Link do Instagram inválido.")}
-      if(!["https:","http:"].includes(url.protocol))throw new Error("Link do Instagram inválido.");
-    }
-
-    await saveSetting("address",address);
-    await saveSetting("whatsapp",whatsapp);
-    await saveSetting("instagram",instagram);
-
-    showMessage("settingsMessage","Endereço e configurações salvos com sucesso!");
-
-  }catch(error){
-    showMessage("settingsMessage",error.message,"error");
-  }finally{
-    button.disabled=false;
-    button.textContent="Salvar configurações";
+ const button=document.getElementById("saveSettingsButton");
+ button.disabled=true;button.textContent="Salvando...";
+ try{
+  const address=document.getElementById("address").value.trim();
+  const whatsapp=document.getElementById("whatsapp").value.trim();
+  const instagram=document.getElementById("instagram").value.trim();
+  if(whatsapp&&!/^\d{10,15}$/.test(whatsapp))throw new Error("Informe o WhatsApp somente com números, incluindo 55 e DDD.");
+  if(instagram){
+   let u;try{u=new URL(instagram);}catch{throw new Error("Link do Instagram inválido.");}
+   if(!["https:","http:"].includes(u.protocol))throw new Error("Link do Instagram inválido.");
   }
+  await saveSetting("address",address);
+  await saveSetting("whatsapp",whatsapp);
+  await saveSetting("instagram",instagram);
+  showMessage("settingsMessage","Configurações salvas com sucesso!");
+ }catch(error){showMessage("settingsMessage",error.message,"error");}
+ finally{button.disabled=false;button.textContent="Salvar configurações";}
 });
+
+/* INDICADORES */
+function updateStats(){
+ document.getElementById("statOrders").textContent=ordersCache.length;
+ const pending=ordersCache.filter(o=>!["entregue","cancelado"].includes(String(o.status||"recebido"))).length;
+ document.getElementById("statPending").textContent=pending;
+ const revenue=ordersCache.filter(o=>String(o.status||"")!=="cancelado").reduce((sum,o)=>sum+Number(o.total||0),0);
+ document.getElementById("statRevenue").textContent=formatPrice(revenue);
+ document.getElementById("statProducts").textContent=productsCache.length;
+}
 
 /* INICIAR */
 checkSession();
 </script>
-
 </body>
 </html>
