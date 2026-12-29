@@ -10,20 +10,10 @@
 
 <style>
 :root{
-  --navy:#071b31;
-  --navy2:#102b46;
-  --blue:#1683b2;
-  --cyan:#37b8d5;
-  --bg:#f3f6fa;
-  --white:#fff;
-  --text:#172b40;
-  --muted:#718096;
-  --border:#e1e8ef;
-  --green:#16834b;
-  --red:#c03939;
-  --orange:#d78a1d;
-  --radius:17px;
-  --shadow:0 8px 28px #102b460b;
+  --navy:#071b31;--navy2:#102b46;--blue:#1683b2;--cyan:#37b8d5;
+  --bg:#f3f6fa;--white:#fff;--text:#172b40;--muted:#718096;
+  --border:#e1e8ef;--green:#16834b;--red:#c03939;--orange:#d78a1d;
+  --radius:17px;--shadow:0 8px 28px #102b460b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -54,7 +44,8 @@ button:disabled{opacity:.55;cursor:wait}
 .field textarea{min-height:95px;resize:vertical}
 .btn{
  border:0;border-radius:10px;padding:11px 15px;font-weight:700;
- transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px
+ transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ text-decoration:none
 }
 .btn:hover{filter:brightness(1.06)}
 .btn-primary{background:var(--blue);color:white}
@@ -110,9 +101,7 @@ button:disabled{opacity:.55;cursor:wait}
 .page-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 .section{display:none}
 .section.active{display:block}
-.stats{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px
-}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
 .stat-card{
  background:white;border:1px solid var(--border);border-radius:15px;
  padding:19px;box-shadow:var(--shadow);min-width:0
@@ -160,9 +149,9 @@ button:disabled{opacity:.55;cursor:wait}
 .order-code{font-size:16px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
 .order-date{font-size:11px;color:var(--muted);margin-top:5px}
 .order-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
-.order-info div{padding:11px;border-radius:10px;background:#f5f8fb;overflow-wrap:anywhere}
+.order-info div{padding:11px;border-radius:10px;background:#f5f8fb;overflow-wrap:anywhere;min-width:0}
 .order-info small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.order-info strong{font-size:12px;color:var(--navy)}
+.order-info strong{font-size:12px;color:var(--navy);overflow-wrap:anywhere}
 .order-items{padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;line-height:1.9}
 .order-total{display:flex;justify-content:space-between;gap:10px;padding:13px 0;font-weight:900;color:var(--navy)}
 .order-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
@@ -173,11 +162,12 @@ button:disabled{opacity:.55;cursor:wait}
 .order-status.entregue{background:#e9f8ef;color:#187644}
 .order-status.cancelado{background:#fff0ed;color:#a53c2e}
 .gps-box{margin-top:14px;padding:13px;border-radius:11px;background:#f3f8fb;border:1px solid #dce8ef}
+.gps-box.customer-gps{background:#f0f7ff;border-color:#d6e7fa}
 .gps-heading{font-size:12px;font-weight:700;color:var(--navy)}
 .gps-status{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
 .gps-status.active{color:#167443;font-weight:700}
 .gps-actions{display:flex;gap:8px;flex-wrap:wrap}
-.gps-actions button{font-size:11px}
+.gps-actions button,.gps-actions a{font-size:11px}
 .gps-indicator{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a0aab4;margin-right:5px}
 .gps-indicator.active{background:#18a558;box-shadow:0 0 0 3px #18a55822}
 .orders-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
@@ -275,13 +265,9 @@ button:disabled{opacity:.55;cursor:wait}
 
   <main class="content">
 
-   <!-- VISÃO GERAL -->
    <section class="section active" id="section-overview">
     <div class="page-heading">
-     <div>
-      <h1>Visão geral</h1>
-      <p>Acompanhe a operação da sua loja em um só lugar.</p>
-     </div>
+     <div><h1>Visão geral</h1><p>Acompanhe a operação da sua loja em um só lugar.</p></div>
      <button class="btn btn-light" onclick="refreshDashboard()">↻ Atualizar</button>
     </div>
 
@@ -314,7 +300,7 @@ button:disabled{opacity:.55;cursor:wait}
      <div class="grid">
       <div class="upload-box">
        <h3>📦 Administração de pedidos</h3>
-       <p>Consulte pedidos, atualize o andamento e compartilhe a localização do entregador quando a estrutura de pedidos estiver configurada.</p>
+       <p>Consulte pedidos, atualize o andamento e compartilhe a localização do entregador.</p>
        <button class="btn btn-primary" onclick="showSection('orders')">Abrir pedidos</button>
       </div>
       <div class="upload-box">
@@ -349,7 +335,7 @@ button:disabled{opacity:.55;cursor:wait}
       </select>
      </div>
      <div id="ordersList" class="order-list"><div class="loading">Carregando pedidos...</div></div>
-     <p class="orders-note">O compartilhamento do GPS exige a tabela delivery_locations configurada no Supabase, além da permissão de localização do aparelho e conexão HTTPS.</p>
+     <p class="orders-note">O GPS do entregador exige HTTPS, permissão de localização e a tabela delivery_locations configurada no Supabase.</p>
      <div class="message" id="ordersMessage"></div>
     </div>
    </section>
@@ -500,8 +486,12 @@ function validImageUrl(url){
  if(!url)return "";
  try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}
 }
+function validVideoUrl(url){
+ return validImageUrl(url);
+}
 function formatPrice(value){
- return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+ const n=Number(value||0);
+ return (Number.isFinite(n)?n:0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 function formatDate(value){
  if(!value)return "Data não informada";
@@ -512,6 +502,28 @@ function parseItems(items){
  if(Array.isArray(items))return items;
  if(typeof items==="string"){try{const x=JSON.parse(items);return Array.isArray(x)?x:[]}catch{return []}}
  return [];
+}
+function validCoordinates(latitude,longitude){
+ const lat=Number(latitude),lng=Number(longitude);
+ return latitude!==null&&latitude!==undefined&&longitude!==null&&longitude!==undefined&&
+  String(latitude).trim()!==""&&String(longitude).trim()!==""&&
+  Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+}
+function googleMapsUrl(latitude,longitude){
+ return "https://www.google.com/maps?q="+encodeURIComponent(Number(latitude)+","+Number(longitude));
+}
+function paymentLabel(method){
+ const labels={
+  pix:"Pix",
+  card_delivery:"Cartão na entrega",
+  cash_delivery:"Dinheiro na entrega"
+ };
+ return labels[String(method||"").toLowerCase()]||"Não informado";
+}
+function accuracyLabel(value){
+ const n=Number(value);
+ return value!==null&&value!==undefined&&String(value).trim()!==""&&Number.isFinite(n)&&n>=0
+  ?Math.round(n)+" metros":"Não informada";
 }
 
 /* MENU E NAVEGAÇÃO */
@@ -740,9 +752,9 @@ function renderVideosAdmin(){
  const list=document.getElementById("videoList");
  if(!videosCache.length){list.innerHTML='<div class="empty">Nenhum vídeo cadastrado.</div>';return;}
  list.innerHTML=videosCache.map(v=>{
-  const url=validImageUrl(v.video_url),active=v.active===true;
+  const url=validVideoUrl(v.video_url),active=v.active===true;
   return `<article class="video-item">
-   <video controls playsinline preload="metadata"><source src="${safeText(url)}"></video>
+   ${url?`<video controls playsinline preload="metadata"><source src="${safeText(url)}"></video>`:"<div class='empty'>Link de vídeo inválido.</div>"}
    <h3>${safeText(v.title||"Vídeo sem título")}</h3>
    <p>${formatDate(v.created_at)}</p><p class="video-url">${safeText(url)}</p>
    <span class="status ${active?"":"off"}">${active?"Publicado":"Oculto"}</span>
@@ -765,7 +777,7 @@ document.getElementById("videoForm").addEventListener("submit",async e=>{
   if(!title)throw new Error("Digite um título.");
   let videoUrl="";
   if(file)videoUrl=await uploadVideoFile(file);
-  else if(external){videoUrl=validImageUrl(external);if(!videoUrl)throw new Error("Link inválido.");}
+  else if(external){videoUrl=validVideoUrl(external);if(!videoUrl)throw new Error("Link inválido.");}
   else if(id)videoUrl=videosCache.find(v=>String(v.id)===String(id))?.video_url||"";
   if(!videoUrl)throw new Error("Selecione um vídeo ou informe um link.");
   const payload={title,video_url:videoUrl,active};
@@ -839,7 +851,7 @@ function updateGpsStatus(code,message,active=false){
 }
 async function saveGpsPosition(position,code){
  const now=Date.now(),latitude=position.coords.latitude,longitude=position.coords.longitude,accuracy=position.coords.accuracy;
- if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error("GPS retornou posição inválida.");
+ if(!validCoordinates(latitude,longitude))throw new Error("GPS retornou posição inválida.");
  if(gpsLastPosition){
   const distance=distanceBetween(gpsLastPosition.latitude,gpsLastPosition.longitude,latitude,longitude);
   if(now-gpsLastSentAt<5000&&distance<10)return;
@@ -929,29 +941,70 @@ function renderOrders(){
  const list=document.getElementById("ordersList"),filter=document.getElementById("orderFilter").value;
  const filtered=ordersCache.filter(o=>filter==="todos"||String(o.status||"recebido")===filter);
  if(!filtered.length){list.innerHTML='<div class="empty">Nenhum pedido encontrado nessa seleção.</div>';return;}
+
  list.innerHTML=filtered.map(order=>{
   const code=String(order.code||order.order_code||("Pedido #"+order.id));
   const status=String(order.status||"recebido"),items=parseItems(order.items);
   const itemsHTML=items.length?items.map(item=>{
-   const name=item.name||item.product_name||"Produto",qty=Number(item.quantity||item.qty||1);
-   const unit=Number(item.unit_price??item.price??0),subtotal=Number(item.subtotal??unit*qty);
-   return `<div>${safeText(name)} — ${qty} x ${formatPrice(unit)} = ${formatPrice(subtotal)}</div>`;
+   const name=item.name||item.product_name||"Produto";
+   const qty=Number(item.quantity||item.qty||1);
+   const unit=Number(item.unit_price??item.price??0);
+   const subtotal=Number(item.subtotal??unit*qty);
+   return `<div>${safeText(name)} — ${Number.isFinite(qty)?qty:1} x ${formatPrice(unit)} = ${formatPrice(subtotal)}</div>`;
   }).join(""):"Itens não informados.";
+
   const customer=order.customer_name||order.customer||"Não informado";
-  const address=order.address||"Não informado",total=Number(order.total||0);
+  const address=order.address||"Não informado";
+  const total=Number(order.total||0);
+  const phone=order.phone||order.whatsapp||"Não informado";
+  const payment=paymentLabel(order.payment_method);
   const tracking=activeTrackingCode===code;
-  let gpsMessage=tracking?"Compartilhamento ativo. Aguardando posição do GPS...":status==="entregue"||status==="cancelado"?"Entrega encerrada. GPS não está compartilhando.":status!=="saiu_entrega"?"Disponível quando o pedido sair para entrega.":"Aguardando início do compartilhamento.";
+
+  const customerHasGps=validCoordinates(order.latitude,order.longitude);
+  const customerGpsHTML=customerHasGps
+   ?`<div class="gps-box customer-gps">
+      <div class="gps-heading">📍 Localização enviada pelo cliente</div>
+      <div class="gps-status">
+       Latitude: ${safeText(order.latitude)}<br>
+       Longitude: ${safeText(order.longitude)}<br>
+       Precisão do GPS: ${safeText(accuracyLabel(order.location_accuracy))}
+      </div>
+      <div class="gps-actions">
+       <a class="btn btn-primary" href="${safeText(googleMapsUrl(order.latitude,order.longitude))}" target="_blank" rel="noopener noreferrer">📍 Abrir localização do cliente</a>
+      </div>
+     </div>`
+   :`<div class="gps-box customer-gps">
+      <div class="gps-heading">📍 Localização do cliente</div>
+      <div class="gps-status">O cliente não enviou coordenadas GPS neste pedido.</div>
+     </div>`;
+
+  let gpsMessage=tracking?"Compartilhamento ativo. Aguardando posição do GPS...":
+   status==="entregue"||status==="cancelado"?"Entrega encerrada. GPS não está compartilhando.":
+   status!=="saiu_entrega"?"Disponível quando o pedido sair para entrega.":"Aguardando início do compartilhamento.";
+
   return `<article class="order-card">
-   <div class="order-top"><div><div class="order-code">${safeText(code)}</div><div class="order-date">${formatDate(order.created_at)}</div></div>
-   <span class="order-status ${statusClass(status)}">${safeText(ORDER_STATUS[status]||status)}</span></div>
+   <div class="order-top">
+    <div>
+     <div class="order-code">${safeText(code)}</div>
+     <div class="order-date">${formatDate(order.created_at)}</div>
+    </div>
+    <span class="order-status ${statusClass(status)}">${safeText(ORDER_STATUS[status]||status)}</span>
+   </div>
+
    <div class="order-info">
     <div><small>CLIENTE</small><strong>${safeText(customer)}</strong></div>
     <div><small>ENDEREÇO</small><strong>${safeText(address)}</strong></div>
     <div><small>REFERÊNCIA / PROXIMIDADE</small><strong>${safeText(order.proximity||order.reference||"Não informado")}</strong></div>
-    <div><small>TELEFONE</small><strong>${safeText(order.phone||order.whatsapp||"Não informado")}</strong></div>
+    <div><small>TELEFONE</small><strong>${safeText(phone)}</strong></div>
+    <div><small>FORMA DE PAGAMENTO</small><strong>${safeText(payment)}</strong></div>
+    <div><small>PRECISÃO DO GPS DO CLIENTE</small><strong>${safeText(accuracyLabel(order.location_accuracy))}</strong></div>
    </div>
+
+   ${customerGpsHTML}
+
    <div class="order-items">${itemsHTML}</div>
    <div class="order-total"><span>Total do pedido</span><span>${formatPrice(total)}</span></div>
+
    <div class="order-controls">
     <select id="status-${Number(order.id)}" aria-label="Novo status">
      <option value="recebido" ${status==="recebido"?"selected":""}>Pedido recebido</option>
@@ -962,13 +1015,13 @@ function renderOrders(){
     </select>
     <button class="btn btn-success" onclick="updateOrderStatus(${Number(order.id)})">Salvar status</button>
    </div>
+
    <div class="gps-box">
-    <div class="gps-heading"><span class="gps-indicator ${tracking?"active":""}" data-gps-indicator="${safeText(code)}"></span>📍 Localização do entregador</div>
+    <div class="gps-heading"><span class="gps-indicator ${tracking?"active":""}" data-gps-indicator="${safeText(code)}"></span>🚚 Localização do entregador</div>
     <div class="gps-status ${tracking?"active":""}" data-gps-status="${safeText(code)}">${safeText(gpsMessage)}</div>
     <div class="gps-actions">
      ${status==="saiu_entrega"&&!tracking?`<button class="btn btn-primary" onclick="startDeliveryTracking(${Number(order.id)})">📍 Iniciar localização</button>`:""}
      ${tracking?`<button class="btn btn-danger" onclick="stopDeliveryTracking()">Finalizar compartilhamento</button>`:""}
-     ${order.latitude&&order.longitude?`<a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(order.latitude+","+order.longitude)}">Ver localização do cliente</a>`:""}
     </div>
    </div>
   </article>`;
@@ -977,6 +1030,7 @@ function renderOrders(){
 async function updateOrderStatus(id){
  const select=document.getElementById("status-"+id);if(!select)return;
  const newStatus=select.value;
+ if(!ORDER_STATUS[newStatus]){showMessage("ordersMessage","Status inválido.","error");return;}
  if(!confirm("Alterar o status para "+ORDER_STATUS[newStatus]+"?"))return;
  try{
   const {error}=await supabaseClient.from("orders").update({status:newStatus}).eq("id",id);
@@ -984,7 +1038,8 @@ async function updateOrderStatus(id){
   const order=ordersCache.find(o=>Number(o.id)===Number(id));
   const code=order?String(order.code||order.order_code||""):"";
   if(activeTrackingCode===code&&(newStatus==="entregue"||newStatus==="cancelado"))await stopDeliveryTracking();
-  showMessage("ordersMessage","Status atualizado com sucesso.");await loadOrders();
+  showMessage("ordersMessage","Status atualizado com sucesso.");
+  await loadOrders();
  }catch(error){showMessage("ordersMessage","Não foi possível atualizar: "+error.message,"error");}
 }
 document.getElementById("orderFilter").addEventListener("change",renderOrders);
