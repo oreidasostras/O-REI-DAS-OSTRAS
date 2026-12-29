@@ -17,7 +17,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif;padding-bottom:88px}
-button,input{font:inherit}
+button,input,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -89,6 +89,53 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .about{margin:28px 0;padding:27px 20px;border:1px solid var(--line);border-radius:17px;background:#fff;text-align:center}
 .about h2{font-size:25px;margin-bottom:10px}
 .about p{max-width:650px;margin:auto;color:var(--muted);font-size:13px;line-height:1.7}
+
+/* AVALIAÇÕES */
+.reviews-section{margin:30px 0;padding:24px 18px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.reviews-heading{text-align:center;margin-bottom:20px}
+.reviews-heading .section-kicker{margin-bottom:7px}
+.reviews-heading h2{font-family:Georgia,serif;font-size:26px;color:var(--navy)}
+.reviews-heading p{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+.reviews-summary{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:18px 0;padding:17px;border-radius:13px;background:#f7fafc}
+.reviews-average{text-align:center}
+.reviews-average strong{display:block;font-size:35px;color:var(--navy)}
+.reviews-average span{font-size:11px;color:var(--muted)}
+.stars{color:#f3aa21;letter-spacing:2px;font-size:19px}
+.reviews-count{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+.google-review-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:5px;padding:12px 17px;border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--navy);font-size:12px;font-weight:bold}
+.google-review-link:hover{background:#f7fafc}
+.review-form{margin:20px 0;padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfcfd;text-align:left}
+.review-form h3{font-family:Georgia,serif;font-size:19px;margin-bottom:5px}
+.review-form>p{color:var(--muted);font-size:11px;margin-bottom:13px}
+.review-form label{display:block;margin:12px 0 6px;font-size:12px;font-weight:bold}
+.review-form input,.review-form textarea{width:100%;padding:12px;border:1px solid #dce5eb;border-radius:9px;background:#fff;color:var(--navy);outline:none}
+.review-form textarea{min-height:90px;resize:vertical}
+.review-form input:focus,.review-form textarea:focus{border-color:var(--blue)}
+.rating-picker{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px}
+.rating-picker input{position:absolute;opacity:0;pointer-events:none}
+.rating-picker label{margin:0;color:#cbd3d9;font-size:29px;cursor:pointer;line-height:1}
+.rating-picker label:hover,.rating-picker label:hover~label,.rating-picker input:checked~label{color:#f3aa21}
+.review-submit{width:100%;margin-top:15px;padding:13px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:bold}
+.review-submit:disabled{opacity:.6;cursor:wait}
+.review-message{margin-top:10px;font-size:12px;line-height:1.5}
+.review-message.error{color:#b42318}
+.review-message.success{color:#16834a}
+.reviews-list{display:grid;gap:12px;margin-top:18px}
+.review-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left}
+.review-top{display:flex;align-items:center;gap:10px}
+.review-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#eaf4f8;color:var(--navy);font-weight:900}
+.review-avatar img{width:100%;height:100%;object-fit:cover}
+.review-person{min-width:0;flex:1}
+.review-person strong{display:block;font-size:13px;color:var(--navy)}
+.review-date{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.review-stars{margin-left:auto;color:#f3aa21;white-space:nowrap;font-size:14px;letter-spacing:1px}
+.review-comment{margin-top:12px;color:#425466;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.review-actions{display:flex;align-items:center;gap:13px;margin-top:13px}
+.like-button{padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--navy);font-size:11px;font-weight:bold}
+.like-button.liked{border-color:#f2c5ce;background:#fff5f6;color:#c42e50}
+.like-button:disabled{opacity:.6}
+.reviews-empty{padding:20px;text-align:center;border:1px dashed #dce5eb;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.reviews-loading{padding:18px;text-align:center;color:var(--muted);font-size:12px}
 .tracking-box{max-width:540px;margin:20px auto 0;padding:17px;border:1px solid var(--line);border-radius:13px;background:#f9fbfc;text-align:left}
 .tracking-box label{display:block;margin-bottom:7px;color:var(--navy);font-size:12px;font-weight:bold}
 .tracking-box input{width:100%;padding:13px;border:1px solid #dce5eb;border-radius:9px;background:#fff;color:var(--navy);outline:none;text-transform:uppercase}
@@ -98,8 +145,6 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .track-result h3{font-size:15px;margin-bottom:8px}
 .track-status{color:var(--blue);font-size:17px;font-weight:900}
 .track-details{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
-
-/* MAPA DO ENTREGADOR */
 .delivery-map-box{display:none;margin-top:15px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .delivery-map-box.show{display:block}
 .delivery-map-title{font-size:13px;font-weight:900;margin-bottom:6px}
@@ -156,6 +201,8 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 .card{flex-basis:205px;max-width:205px}.photo,.photo-placeholder{height:130px}
 .buyline{gap:5px}.add{padding:9px}
 .benefits{min-height:69px;padding:8px 5px}.benefit{gap:8px}
+.reviews-section{padding:19px 12px}
+.review-stars{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.benefits-track,.benefit-dot{transition:none}}
 </style>
@@ -221,6 +268,67 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
       <button class="benefit-dot" type="button" aria-label="Benefício 2"></button>
       <button class="benefit-dot" type="button" aria-label="Benefício 3"></button>
       <button class="benefit-dot" type="button" aria-label="Benefício 4"></button>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES DOS CLIENTES -->
+  <section class="reviews-section" id="avaliacoes">
+    <div class="reviews-heading">
+      <div class="section-kicker">Opinião de quem compra</div>
+      <h2>Avaliações dos clientes ⭐</h2>
+      <p>Sua opinião é importante para nós. Conte como foi sua experiência no O Rei das Ostras.</p>
+    </div>
+
+    <div class="reviews-summary">
+      <div class="reviews-average">
+        <strong id="reviews-average">—</strong>
+        <div class="stars" id="reviews-average-stars">☆☆☆☆☆</div>
+        <span>Média das avaliações</span>
+      </div>
+      <div class="reviews-count" id="reviews-count">Carregando avaliações...</div>
+    </div>
+
+    <div style="text-align:center">
+      <a class="google-review-link" id="google-review-link"
+         href="https://www.google.com/search?q=O+Rei+das+Ostras+Raposa+MA+avalia%C3%A7%C3%B5es"
+         target="_blank" rel="noopener noreferrer">
+        ⭐ Ver avaliações no Google
+      </a>
+    </div>
+
+    <form class="review-form" id="review-form">
+      <h3>Deixe sua avaliação</h3>
+      <p>Compartilhe sua experiência com outros clientes.</p>
+
+      <label for="review-name">Seu nome</label>
+      <input id="review-name" type="text" maxlength="70" placeholder="Digite seu nome" required>
+
+      <label for="review-avatar">Link da sua foto (opcional)</label>
+      <input id="review-avatar" type="url" maxlength="500" placeholder="https://...">
+
+      <label>Sua nota</label>
+      <div class="rating-picker" aria-label="Escolha de uma a cinco estrelas">
+        <input type="radio" id="rating-5" name="review-rating" value="5" required>
+        <label for="rating-5" title="5 estrelas">★</label>
+        <input type="radio" id="rating-4" name="review-rating" value="4">
+        <label for="rating-4" title="4 estrelas">★</label>
+        <input type="radio" id="rating-3" name="review-rating" value="3">
+        <label for="rating-3" title="3 estrelas">★</label>
+        <input type="radio" id="rating-2" name="review-rating" value="2">
+        <label for="rating-2" title="2 estrelas">★</label>
+        <input type="radio" id="rating-1" name="review-rating" value="1">
+        <label for="rating-1" title="1 estrela">★</label>
+      </div>
+
+      <label for="review-comment">Seu comentário</label>
+      <textarea id="review-comment" maxlength="1000" placeholder="Conte como foi sua experiência..." required></textarea>
+
+      <button class="review-submit" id="review-submit" type="submit">Publicar avaliação</button>
+      <div class="review-message" id="review-message" aria-live="polite"></div>
+    </form>
+
+    <div class="reviews-list" id="reviews-list">
+      <div class="reviews-loading">Carregando avaliações...</div>
     </div>
   </section>
 
@@ -678,6 +786,224 @@ Código: ${orderCode}`;
   }
 }
 
+/* AVALIAÇÕES E CURTIDAS */
+const REVIEW_TABLE="reviews";
+const REVIEW_LIKES_TABLE="review_likes";
+
+function getReviewerId(){
+  const key="rei_das_ostras_reviewer_id";
+  try{
+    let id=localStorage.getItem(key);
+    if(!id){
+      id=window.crypto && crypto.randomUUID
+        ? crypto.randomUUID()
+        : "visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+      localStorage.setItem(key,id);
+    }
+    return id;
+  }catch(error){
+    return "visitor-"+Math.random().toString(36).slice(2);
+  }
+}
+const reviewerId=getReviewerId();
+
+function formatReviewDate(value){
+  if(!value)return "Data não informada";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "Data não informada";
+  return date.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+}
+
+function renderReviewAvatar(name,url){
+  const safeURL=safeImageURL(url);
+  if(safeURL){
+    return '<span class="review-avatar"><img src="'+escapeHTML(safeURL)+'" alt="Foto de '+escapeHTML(name)+'" loading="lazy" onerror="this.parentElement.textContent=\'👤\'"></span>';
+  }
+  const initial=String(name||"C").trim().charAt(0).toUpperCase()||"C";
+  return '<span class="review-avatar">'+escapeHTML(initial)+'</span>';
+}
+
+function renderReviews(reviews,likesByReview,likedIds){
+  const list=document.getElementById("reviews-list");
+  const averageElement=document.getElementById("reviews-average");
+  const starsElement=document.getElementById("reviews-average-stars");
+  const countElement=document.getElementById("reviews-count");
+
+  if(!reviews.length){
+    averageElement.textContent="—";
+    starsElement.textContent="☆☆☆☆☆";
+    countElement.textContent="Ainda não há avaliações.";
+    list.innerHTML='<div class="reviews-empty">Seja o primeiro cliente a avaliar o O Rei das Ostras! ⭐</div>';
+    return;
+  }
+
+  const average=reviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/reviews.length;
+  averageElement.textContent=average.toFixed(1).replace(".",",");
+  starsElement.textContent="★".repeat(Math.round(average))+"☆".repeat(5-Math.round(average));
+  countElement.textContent=reviews.length+" avaliação(ões) publicada(s)";
+
+  list.innerHTML=reviews.map(review=>{
+    const name=escapeHTML(review.customer_name||"Cliente");
+    const comment=escapeHTML(review.comment||"");
+    const rating=Math.max(1,Math.min(5,Number(review.rating)||5));
+    const likes=Number(likesByReview[review.id]||0);
+    const liked=likedIds.has(String(review.id));
+    return `
+      <article class="review-card">
+        <div class="review-top">
+          ${renderReviewAvatar(review.customer_name,review.avatar_url)}
+          <div class="review-person">
+            <strong>${name}</strong>
+            <span class="review-date">${formatReviewDate(review.created_at)}</span>
+          </div>
+          <div class="review-stars" aria-label="${rating} de 5 estrelas">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+        </div>
+        <p class="review-comment">${comment}</p>
+        <div class="review-actions">
+          <button class="like-button ${liked?"liked":""}" type="button" data-like-review="${escapeHTML(review.id)}" ${liked?"disabled":""}>
+            ${liked?"♥ Curtido":"♡ Curtir"} · ${likes}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadReviews(){
+  const list=document.getElementById("reviews-list");
+  list.innerHTML='<div class="reviews-loading">Carregando avaliações...</div>';
+
+  try{
+    const {data:reviews,error}=await supabaseClient
+      .from(REVIEW_TABLE)
+      .select("id,customer_name,rating,comment,avatar_url,created_at")
+      .eq("active",true)
+      .order("created_at",{ascending:false})
+      .limit(100);
+
+    if(error)throw error;
+
+    const reviewRows=reviews||[];
+    if(!reviewRows.length){
+      renderReviews([],{},new Set());
+      return;
+    }
+
+    const ids=reviewRows.map(review=>review.id);
+    const {data:likes,error:likesError}=await supabaseClient
+      .from(REVIEW_LIKES_TABLE)
+      .select("review_id,voter_id")
+      .in("review_id",ids);
+
+    if(likesError)throw likesError;
+
+    const likesByReview={};
+    const likedIds=new Set();
+    (likes||[]).forEach(like=>{
+      const id=String(like.review_id);
+      likesByReview[id]=(likesByReview[id]||0)+1;
+      if(like.voter_id===reviewerId)likedIds.add(id);
+    });
+
+    renderReviews(reviewRows,likesByReview,likedIds);
+  }catch(error){
+    console.error("Erro ao carregar avaliações:",error);
+    list.innerHTML='<div class="reviews-empty">Não foi possível carregar as avaliações. Confira se as tabelas e permissões do Supabase foram configuradas.</div>';
+    document.getElementById("reviews-count").textContent="Avaliações indisponíveis";
+  }
+}
+
+document.getElementById("review-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const name=document.getElementById("review-name").value.trim();
+  const avatar=document.getElementById("review-avatar").value.trim();
+  const comment=document.getElementById("review-comment").value.trim();
+  const ratingInput=document.querySelector('input[name="review-rating"]:checked');
+  const rating=ratingInput?Number(ratingInput.value):0;
+  const message=document.getElementById("review-message");
+  const button=document.getElementById("review-submit");
+
+  message.textContent="";
+  message.className="review-message";
+
+  if(name.length<2){
+    message.textContent="Digite seu nome para continuar.";
+    message.classList.add("error");
+    return;
+  }
+  if(!rating || rating<1 || rating>5){
+    message.textContent="Escolha uma nota de uma a cinco estrelas.";
+    message.classList.add("error");
+    return;
+  }
+  if(comment.length<3){
+    message.textContent="Escreva um comentário um pouco maior.";
+    message.classList.add("error");
+    return;
+  }
+  if(avatar && !safeImageURL(avatar)){
+    message.textContent="O link da foto precisa começar com http:// ou https://.";
+    message.classList.add("error");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Publicando...";
+
+  try{
+    const {error}=await supabaseClient.from(REVIEW_TABLE).insert({
+      customer_name:name,
+      rating:rating,
+      comment:comment,
+      avatar_url:avatar||null
+    });
+
+    if(error)throw error;
+
+    document.getElementById("review-form").reset();
+    message.textContent="Sua avaliação foi publicada. Obrigado por avaliar o O Rei das Ostras!";
+    message.classList.add("success");
+    await loadReviews();
+  }catch(error){
+    console.error("Erro ao publicar avaliação:",error);
+    message.textContent="Não foi possível publicar. Confira a configuração do Supabase e tente novamente.";
+    message.classList.add("error");
+  }finally{
+    button.disabled=false;
+    button.textContent="Publicar avaliação";
+  }
+});
+
+document.getElementById("reviews-list").addEventListener("click",async event=>{
+  const button=event.target.closest("[data-like-review]");
+  if(!button || button.disabled)return;
+
+  const reviewId=button.dataset.likeReview;
+  button.disabled=true;
+
+  try{
+    const {error}=await supabaseClient.from(REVIEW_LIKES_TABLE).insert({
+      review_id:reviewId,
+      voter_id:reviewerId
+    });
+
+    if(error){
+      if(error.code==="23505"){
+        button.textContent="♥ Curtido";
+        button.classList.add("liked");
+        return;
+      }
+      throw error;
+    }
+    await loadReviews();
+  }catch(error){
+    console.error("Erro ao curtir avaliação:",error);
+    button.disabled=false;
+    alert("Não foi possível registrar sua curtida. Tente novamente.");
+  }
+});
+
 /* MAPA DO ENTREGADOR */
 function stopLocationPolling(){
   if(locationPollingTimer){
@@ -757,15 +1083,6 @@ async function refreshDeliveryLocation(code){
   if(!code || code!==currentTrackingCode)return;
 
   try{
-    /*
-      Esta RPC deverá ser criada no Supabase:
-      track_delivery_location(p_code text)
-
-      Ela deve primeiro validar o código do pedido e retornar
-      somente a localização associada àquele pedido.
-      Campos esperados: latitude, longitude, accuracy,
-      updated_at e is_active.
-    */
     const {data,error}=await supabaseClient.rpc("track_delivery_location",{
       p_code:code
     });
@@ -890,7 +1207,7 @@ update();
 updateContactLinks();
 updateStoreAddress(DEFAULT_STORE_ADDRESS);
 
-Promise.all([loadSettings(),loadProducts(),loadVideos()]);
+Promise.all([loadSettings(),loadProducts(),loadVideos(),loadReviews()]);
 </script>
 </body>
 </html>
