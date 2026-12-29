@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -183,8 +182,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 .send{width:100%;margin-top:11px;padding:14px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:900}
 .send:disabled{opacity:.6;cursor:wait}
 .send.secondary{border:1px solid var(--line);background:#fff;color:var(--navy)}
-
-/* FORMAS DE PAGAMENTO */
 .payment-title{display:block;margin:17px 0 9px;color:var(--navy);font-size:13px;font-weight:900}
 .payment-options{display:grid;gap:9px}
 .payment-option{display:flex;align-items:center;gap:11px;margin:0!important;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px!important;font-weight:bold;cursor:pointer}
@@ -193,7 +190,36 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 .payment-option span{display:flex;flex-direction:column;gap:3px}
 .payment-option small{font-size:10px;color:var(--muted);font-weight:normal}
 .payment-required{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5}
-
+.video-actions{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
+.video-action{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--line);border-radius:22px;background:#f8fbfd;color:var(--navy);font-size:11px;font-weight:900;cursor:pointer}
+.video-action.liked{border-color:#f2b7c2;background:#fff0f3;color:#c52b4c}
+.video-action:disabled{opacity:.65;cursor:wait}
+.video-comments{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.video-comments.open{display:block}
+.video-comments label{display:block;margin:8px 0 5px;color:var(--navy);font-size:11px;font-weight:800}
+.video-comments input,.video-comments textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font:inherit;font-size:12px;outline:none}
+.video-comments textarea{min-height:70px;resize:vertical}
+.video-comment-submit{margin-top:8px;padding:9px 13px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;cursor:pointer}
+.video-comment-submit:disabled{opacity:.6;cursor:wait}
+.video-comment-message{min-height:15px;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}
+.video-comment-message.error{color:#bd293f}
+.video-comment-message.success{color:#16834d}
+.video-comment-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.video-comment{padding:9px;border:1px solid var(--line);border-radius:9px;background:#fafcfd}
+.video-comment strong{color:var(--navy);font-size:11px}
+.video-comment time{display:block;margin-top:2px;color:var(--muted);font-size:9px}
+.video-comment p{margin-top:6px;color:#34495a;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.video-no-comments{color:var(--muted);font-size:10px}
+.review-form input[type="file"]{padding:10px;background:#fff;cursor:pointer}
+.review-photo-help{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
+.review-photo-preview{display:flex;align-items:center;gap:10px;margin-top:10px}
+.review-photo-preview[hidden]{display:none}
+.review-photo-preview img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.review-photo-preview button{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-size:11px;font-weight:bold}
+.customer-location-status{margin:8px 0 2px;color:var(--muted);font-size:11px;line-height:1.5}
+#share-location-button{margin-top:12px}
+#share-location-button.location-ready{border-color:#b9dfc7;background:#effaf2;color:#176b35}
+.modal input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,125,160,.10)}
 @media(max-width:700px){
 .head{min-height:70px;padding:8px 11px}.logo{height:48px}.pill{padding:9px 11px;font-size:10px}
 .hero{margin-top:11px}.hero-inner{border-radius:10px}
@@ -214,35 +240,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 .review-stars{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.benefits-track,.benefit-dot{transition:none}}
-
-.video-actions{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
-.video-action{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--line);border-radius:22px;background:#f8fbfd;color:var(--navy);font-size:11px;font-weight:900;cursor:pointer}
-.video-action.liked{border-color:#f2b7c2;background:#fff0f3;color:#c52b4c}
-.video-action:disabled{opacity:.65;cursor:wait}
-.video-comments{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.video-comments.open{display:block}
-.video-comments label{display:block;margin:8px 0 5px;color:var(--navy);font-size:11px;font-weight:800}
-.video-comments input,.video-comments textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font:inherit;font-size:12px;outline:none}
-.video-comments textarea{min-height:70px;resize:vertical}
-.video-comment-submit{margin-top:8px;padding:9px 13px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;cursor:pointer}
-.video-comment-submit:disabled{opacity:.6;cursor:wait}
-.video-comment-message{min-height:15px;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}
-.video-comment-message.error{color:#bd293f}.video-comment-message.success{color:#16834d}
-.video-comment-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
-.video-comment{padding:9px;border:1px solid var(--line);border-radius:9px;background:#fafcfd}
-.video-comment strong{color:var(--navy);font-size:11px}.video-comment time{display:block;margin-top:2px;color:var(--muted);font-size:9px}
-.video-comment p{margin-top:6px;color:#34495a;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.video-no-comments{color:var(--muted);font-size:10px}
-.review-form input[type="file"]{padding:10px;background:#fff;cursor:pointer}
-.review-photo-help{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
-.review-photo-preview{display:flex;align-items:center;gap:10px;margin-top:10px}
-.review-photo-preview[hidden]{display:none}
-.review-photo-preview img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.review-photo-preview button{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-size:11px;font-weight:bold}
-.customer-location-status{margin:8px 0 2px;color:var(--muted);font-size:11px;line-height:1.5}
-#share-location-button{margin-top:12px}
-#share-location-button.location-ready{border-color:#b9dfc7;background:#effaf2;color:#176b35}
-.modal input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,125,160,.10)}
 </style>
 </head>
 
@@ -438,7 +435,6 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
     <label for="proximity">Ponto de referência / proximidade</label>
     <input id="proximity" autocomplete="off" placeholder="Ex.: perto da praça, portão azul, ao lado da escola">
 
-    <!-- NOVA SEÇÃO: FORMA DE PAGAMENTO -->
     <span class="payment-title">💳 Como deseja pagar?</span>
     <div class="payment-options">
       <label class="payment-option">
@@ -467,6 +463,8 @@ footer strong{color:var(--navy);letter-spacing:1.5px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+"use strict";
+
 const SUPABASE_URL = "https://eduehgxzgwatxmzsuevg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_X19PjRSjO_xLumwxVzqbXQ_B45tz2gn";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -485,13 +483,13 @@ const defaultProducts = [
 
 let products = [...defaultProducts];
 let cart = [];
-
 let deliveryMap = null;
 let deliveryMarker = null;
 let deliveryCircle = null;
 let locationPollingTimer = null;
 let currentTrackingCode = null;
 let lastMapPosition = null;
+let customerCoordinates = null;
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g,character => ({
@@ -518,7 +516,9 @@ function getSettingURL(value){
   return String(value);
 }
 
-function normalizeWhatsApp(value){return String(value || "").replace(/\D/g,"")}
+function normalizeWhatsApp(value){
+  return String(value || "").replace(/\D/g,"");
+}
 
 function normalizeInstagram(value){
   let result = String(value || "").trim();
@@ -529,7 +529,9 @@ function normalizeInstagram(value){
     const url = new URL(result);
     if(url.protocol !== "https:" && url.protocol !== "http:") return "https://instagram.com/oreisdasostras";
     return url.href;
-  }catch(error){return "https://instagram.com/oreisdasostras"}
+  }catch(error){
+    return "https://instagram.com/oreisdasostras";
+  }
 }
 
 /* CARROSSEL AUTOMÁTICO DE SERVIÇOS */
@@ -538,6 +540,7 @@ function normalizeInstagram(value){
   const dots = Array.from(document.querySelectorAll(".benefit-dot"));
   const carousel = document.querySelector(".benefits");
   if(!track || !dots.length || !carousel) return;
+
   const total = dots.length;
   let current = 0,timer = null,touchStartX = 0;
 
@@ -549,25 +552,46 @@ function normalizeInstagram(value){
       dot.setAttribute("aria-current",i === current ? "true" : "false");
     });
   }
-  function stopAuto(){if(timer){clearInterval(timer);timer=null}}
+
+  function stopAuto(){
+    if(timer){clearInterval(timer);timer=null;}
+  }
+
   function startAuto(){
     stopAuto();
     if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       timer=setInterval(()=>showBenefit(current+1),3500);
     }
   }
-  dots.forEach((dot,index)=>dot.addEventListener("click",()=>{showBenefit(index);startAuto()}));
+
+  dots.forEach((dot,index)=>dot.addEventListener("click",()=>{
+    showBenefit(index);
+    startAuto();
+  }));
+
   carousel.addEventListener("mouseenter",stopAuto);
   carousel.addEventListener("mouseleave",startAuto);
   carousel.addEventListener("focusin",stopAuto);
   carousel.addEventListener("focusout",startAuto);
-  carousel.addEventListener("touchstart",event=>{touchStartX=event.changedTouches[0].clientX},{passive:true});
+  carousel.addEventListener("touchstart",event=>{
+    touchStartX=event.changedTouches[0].clientX;
+  },{passive:true});
+
   carousel.addEventListener("touchend",event=>{
     const difference=event.changedTouches[0].clientX-touchStartX;
-    if(Math.abs(difference)>40){showBenefit(difference<0?current+1:current-1);startAuto()}
+    if(Math.abs(difference)>40){
+      showBenefit(difference<0?current+1:current-1);
+      startAuto();
+    }
   },{passive:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAuto();else startAuto()});
-  showBenefit(0);startAuto();
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)stopAuto();
+    else startAuto();
+  });
+
+  showBenefit(0);
+  startAuto();
 })();
 
 /* IMAGENS */
@@ -576,6 +600,7 @@ function applyImage(elementId,url){
   const safeURL=safeImageURL(url);
   if(element && safeURL) element.src=safeURL;
 }
+
 document.getElementById("site-logo").addEventListener("error",function(){
   this.style.display="none";
   document.getElementById("brand-fallback").style.display="block";
@@ -585,8 +610,14 @@ document.getElementById("site-logo").addEventListener("error",function(){
 function updateStoreAddress(value){
   const locationElement=document.getElementById("store-location");
   if(!locationElement) return;
+
   const address=String(value || DEFAULT_STORE_ADDRESS).trim();
-  if(!address){locationElement.classList.remove("visible");locationElement.textContent="";return}
+  if(!address){
+    locationElement.classList.remove("visible");
+    locationElement.textContent="";
+    return;
+  }
+
   const mapURL="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);
   locationElement.innerHTML='<a href="'+escapeHTML(mapURL)+'" target="_blank" rel="noopener noreferrer">📍 '+escapeHTML(address)+'</a>';
   locationElement.classList.add("visible");
@@ -598,17 +629,21 @@ async function loadSettings(){
     const {data,error}=await supabaseClient.from("site_settings")
       .select("setting_key,setting_value")
       .in("setting_key",["logo","banner","whatsapp","instagram","address"]);
+
     if(error) throw error;
+
     const settings={};
     (data||[]).forEach(item=>settings[item.setting_key]=item.setting_value);
+
     if(settings.logo) applyImage("site-logo",getSettingURL(settings.logo));
     if(settings.banner) applyImage("hero-image",getSettingURL(settings.banner));
 
-    /* Atualiza o WhatsApp com o número salvo no painel */
     if(settings.whatsapp){
       WHATSAPP=normalizeWhatsApp(settings.whatsapp) || "5598981887951";
     }
+
     if(settings.instagram) INSTAGRAM=normalizeInstagram(settings.instagram);
+
     updateStoreAddress(settings.address || DEFAULT_STORE_ADDRESS);
     updateContactLinks();
   }catch(error){
@@ -624,49 +659,82 @@ async function loadProducts(){
     const {data,error}=await supabaseClient.from("products")
       .select("id,name,size,description,price,image_url,active")
       .eq("active",true).order("id",{ascending:true});
+
     if(error) throw error;
+
     products=(data||[]).map(product=>({
-      id:product.id,name:product.name||"Produto",size:product.size||"",
-      price:Number(product.price)||0,img:safeImageURL(product.image_url),
+      id:product.id,
+      name:product.name||"Produto",
+      size:product.size||"",
+      price:Number(product.price)||0,
+      img:safeImageURL(product.image_url),
       desc:product.description||""
     }));
+
     render();
+
     cart=cart.map(item=>{
       const updated=products.find(product=>String(product.id)===String(item.id));
       if(!updated)return item;
       return {...updated,qty:item.qty};
     }).filter(item=>products.some(product=>String(product.id)===String(item.id)));
+
     update();
   }catch(error){
     console.error("Erro ao carregar produtos:",error);
-    products=[...defaultProducts];render();update();
+    products=[...defaultProducts];
+    render();
+    update();
   }
 }
+
+/* IDENTIFICAÇÃO DO VISITANTE */
+function getReviewerId(){
+  const key="rei_das_ostras_reviewer_id";
+  try{
+    let id=localStorage.getItem(key);
+    if(!id){
+      id=window.crypto && crypto.randomUUID
+        ? crypto.randomUUID()
+        : "visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+      localStorage.setItem(key,id);
+    }
+    return id;
+  }catch(error){
+    return "visitor-"+Math.random().toString(36).slice(2);
+  }
+}
+const reviewerId=getReviewerId();
 
 /* VÍDEOS */
 function getVideoEmbedURL(value){
   if(!value)return null;
   const url=safeImageURL(value);
   if(!url)return null;
+
   try{
     const parsed=new URL(url);
     const host=parsed.hostname.replace(/^www\./,"");
+
     if(host==="youtube.com" || host==="m.youtube.com"){
       const videoId=parsed.searchParams.get("v");
       if(videoId)return "https://www.youtube.com/embed/"+encodeURIComponent(videoId);
       if(parsed.pathname.startsWith("/embed/"))return "https://www.youtube.com"+parsed.pathname;
     }
+
     if(host==="youtu.be"){
       const videoId=parsed.pathname.replace(/^\/+/,"");
       if(videoId)return "https://www.youtube.com/embed/"+encodeURIComponent(videoId);
     }
+
     if(host==="youtube-nocookie.com")return url;
     return null;
-  }catch(error){return null}
+  }catch(error){
+    return null;
+  }
 }
 
 let videoInteractionRows=[];
-let videoInteractionBusy=false;
 
 function formatVideoDate(value){
   if(!value)return "Data não informada";
@@ -676,6 +744,7 @@ function formatVideoDate(value){
 
 function renderVideoComments(rows){
   if(!rows.length)return '<p class="video-no-comments">Ainda não há comentários. Seja o primeiro!</p>';
+
   return rows.slice(0,30).map(row=>
     '<div class="video-comment"><strong>'+escapeHTML(row.customer_name||"Cliente")+'</strong><time>'+escapeHTML(formatVideoDate(row.created_at))+'</time><p>'+escapeHTML(row.comment_text||"")+'</p></div>'
   ).join("");
@@ -685,22 +754,27 @@ function renderVideos(videos){
   const track=document.getElementById("videos-track");
   const hint=document.getElementById("videos-hint");
   if(!track)return;
+
   if(!videos || !videos.length){
     track.innerHTML='<div class="videos-empty"><strong>Em breve teremos novidades por aqui! 🎥</strong><br>Estamos preparando vídeos dos bastidores para você.</div>';
     if(hint)hint.style.display="none";
     return;
   }
+
   if(hint)hint.style.display="block";
+
   track.innerHTML=videos.map(video=>{
     const title=escapeHTML(video.title||"Bastidores da loja");
     const videoURL=safeImageURL(video.video_url||video.url);
     const embedURL=getVideoEmbedURL(videoURL);
     if(!videoURL)return "";
+
     const videoId=String(video.id??"");
     const rows=videoInteractionRows.filter(row=>String(row.video_id)===videoId);
     const likes=rows.filter(row=>row.interaction_type==="like").length;
     const comments=rows.filter(row=>row.interaction_type==="comment");
     const liked=rows.some(row=>row.interaction_type==="like" && row.visitor_id===reviewerId);
+
     let media="";
     if(embedURL){
       media='<iframe src="'+escapeHTML(embedURL)+'" title="'+title+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
@@ -708,12 +782,14 @@ function renderVideos(videos){
       const poster=safeImageURL(video.thumbnail_url);
       media='<video controls playsinline preload="metadata" '+(poster?'poster="'+escapeHTML(poster)+'"':"")+'><source src="'+escapeHTML(videoURL)+'">Seu navegador não conseguiu reproduzir este vídeo.</video>';
     }
+
     const safeId=escapeHTML(videoId);
+
     return '<article class="video-card"><div class="video-frame">'+media+'</div><div class="video-info"><h3>'+title+'</h3><p>O Rei das Ostras • Bastidores</p>'+
       (videoId?'<div class="video-actions"><button class="video-action '+(liked?'liked':'')+'" type="button" data-video-like="'+safeId+'" '+(liked?'disabled':'')+'>'+ (liked?'♥ Curtido':'♡ Curtir')+' · <span>'+likes+'</span></button><button class="video-action" type="button" data-video-comments-toggle="'+safeId+'">💬 Comentários · <span>'+comments.length+'</span></button></div>'+
-      '<div class="video-comments" data-video-comments="'+safeId+'"><form data-video-comment-form="'+safeId+'"><label>Seu nome</label><input type="text" name="customer_name" maxlength="80" placeholder="Digite seu nome" required><label>Seu comentário</label><textarea name="comment_text" maxlength="1000" placeholder="Escreva seu comentário..." required></textarea><button class="video-comment-submit" type="submit">Publicar comentário</button><div class="video-comment-message" aria-live="polite"></div></form><div class="video-comment-list">'+renderVideoComments(comments)+'</div></div>':'<p class="video-no-comments">Interações indisponíveis para este vídeo.</p>')+
-      '</div></article>';
+      '<div class="video-comments" data-video-comments="'+safeId+'"><form data-video-comment-form="'+safeId+'"><label>Seu nome</label><input type="text" name="customer_name" maxlength="80" placeholder="Digite seu nome" required><label>Seu comentário</label><textarea name="comment_text" maxlength="1000" placeholder="Escreva seu comentário..." required></textarea><button class="video-comment-submit" type="submit">Publicar comentário</button><div class="video-comment-message" aria-live="polite"></div></form><div class="video-comment-list">'+renderVideoComments(comments)+'</div></div>':'<p class="video-no-comments">Interações indisponíveis para este vídeo.</p>')+'</div></article>';
   }).join("");
+
   if(!track.innerHTML.trim()){
     track.innerHTML='<div class="videos-empty">Nenhum vídeo disponível no momento.</div>';
     if(hint)hint.style.display="none";
@@ -721,11 +797,18 @@ function renderVideos(videos){
 }
 
 async function loadVideoInteractions(videos){
-  const ids=(videos||[]).map(video=>video.id).filter(id=>id!==undefined && id!==null).map(String);
-  if(!ids.length){videoInteractionRows=[];return;}
+  const ids=(videos||[]).map(video=>video.id)
+    .filter(id=>id!==undefined && id!==null).map(String);
+
+  if(!ids.length){
+    videoInteractionRows=[];
+    return;
+  }
+
   const {data,error}=await supabaseClient.from("video_interactions")
     .select("id,video_id,interaction_type,visitor_id,customer_name,comment_text,created_at")
     .in("video_id",ids).order("created_at",{ascending:false});
+
   if(error)throw error;
   videoInteractionRows=data||[];
 }
@@ -742,17 +825,29 @@ function setupVideoInteractionEvents(){
       if(panel)panel.classList.toggle("open");
       return;
     }
+
     const likeButton=event.target.closest("[data-video-like]");
     if(!likeButton || likeButton.disabled)return;
+
     const videoId=likeButton.dataset.videoLike;
     likeButton.disabled=true;
+
     try{
       const {error}=await supabaseClient.from("video_interactions").insert({
-        video_id:videoId,interaction_type:"like",visitor_id:reviewerId,customer_name:null,comment_text:null
+        video_id:videoId,
+        interaction_type:"like",
+        visitor_id:reviewerId,
+        customer_name:null,
+        comment_text:null
       });
+
       if(error && error.code!=="23505")throw error;
-      const {data,error:readError}=await supabaseClient.from("videos").select("*").eq("active",true).order("created_at",{ascending:false});
+
+      const {data,error:readError}=await supabaseClient.from("videos")
+        .select("*").eq("active",true).order("created_at",{ascending:false});
+
       if(readError)throw readError;
+
       await loadVideoInteractions(data||[]);
       renderVideos(data||[]);
     }catch(error){
@@ -765,44 +860,77 @@ function setupVideoInteractionEvents(){
   track.addEventListener("submit",async event=>{
     const form=event.target.closest("[data-video-comment-form]");
     if(!form)return;
+
     event.preventDefault();
+
     const videoId=form.dataset.videoCommentForm;
     const name=form.elements.customer_name.value.trim();
     const comment=form.elements.comment_text.value.trim();
     const message=form.querySelector(".video-comment-message");
     const button=form.querySelector("button[type=submit]");
-    message.textContent="";message.className="video-comment-message";
-    if(name.length<2 || name.length>80){message.textContent="Digite um nome entre 2 e 80 caracteres.";message.classList.add("error");return;}
-    if(comment.length<3 || comment.length>1000){message.textContent="O comentário deve ter entre 3 e 1000 caracteres.";message.classList.add("error");return;}
-    button.disabled=true;button.textContent="Publicando...";
+
+    message.textContent="";
+    message.className="video-comment-message";
+
+    if(name.length<2 || name.length>80){
+      message.textContent="Digite um nome entre 2 e 80 caracteres.";
+      message.classList.add("error");
+      return;
+    }
+
+    if(comment.length<3 || comment.length>1000){
+      message.textContent="O comentário deve ter entre 3 e 1000 caracteres.";
+      message.classList.add("error");
+      return;
+    }
+
+    button.disabled=true;
+    button.textContent="Publicando...";
+
     try{
       const {error}=await supabaseClient.from("video_interactions").insert({
-        video_id:videoId,interaction_type:"comment",visitor_id:reviewerId,customer_name:name,comment_text:comment
+        video_id:videoId,
+        interaction_type:"comment",
+        visitor_id:reviewerId,
+        customer_name:name,
+        comment_text:comment
       });
+
       if(error)throw error;
-      const {data,error:readError}=await supabaseClient.from("videos").select("*").eq("active",true).order("created_at",{ascending:false});
+
+      const {data,error:readError}=await supabaseClient.from("videos")
+        .select("*").eq("active",true).order("created_at",{ascending:false});
+
       if(readError)throw readError;
+
       await loadVideoInteractions(data||[]);
       renderVideos(data||[]);
+
       const panel=track.querySelector('[data-video-comments="'+CSS.escape(videoId)+'"]');
       if(panel)panel.classList.add("open");
-      message.textContent="Comentário publicado!";message.classList.add("success");
+
+      message.textContent="Comentário publicado!";
+      message.classList.add("success");
     }catch(error){
       console.error("Erro ao publicar comentário:",error);
       message.textContent="Não foi possível publicar. Confira a tabela e as permissões no Supabase.";
       message.classList.add("error");
     }finally{
-      button.disabled=false;button.textContent="Publicar comentário";
+      button.disabled=false;
+      button.textContent="Publicar comentário";
     }
   });
 }
 
 async function loadVideos(){
   const track=document.getElementById("videos-track");
+
   try{
     const {data,error}=await supabaseClient.from("videos").select("*")
       .eq("active",true).order("created_at",{ascending:false});
+
     if(error)throw error;
+
     setupVideoInteractionEvents();
     await loadVideoInteractions(data||[]);
     renderVideos(data||[]);
@@ -817,6 +945,7 @@ async function loadVideos(){
 function updateContactLinks(){
   const waNumber=normalizeWhatsApp(WHATSAPP);
   const waUrl=waNumber?"https://wa.me/"+waNumber:"#";
+
   document.getElementById("wa-float").href=waUrl;
   document.getElementById("contact-whatsapp").href=waUrl;
   document.getElementById("ig-float").href=INSTAGRAM;
@@ -826,13 +955,21 @@ function updateContactLinks(){
 /* PRODUTOS NA TELA */
 function render(){
   const cards=document.getElementById("cards");
-  if(!products.length){cards.innerHTML='<p class="empty">Nenhuma ostra disponível no momento.</p>';return}
+
+  if(!products.length){
+    cards.innerHTML='<p class="empty">Nenhuma ostra disponível no momento.</p>';
+    return;
+  }
+
   cards.innerHTML=products.map(product=>{
     const image=safeImageURL(product.img);
+
     return '<article class="card"><span class="tag">✦ DESTAQUE</span><img class="photo" src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name)+'" loading="lazy"><div class="photo-placeholder">🦪</div><div class="details"><h3>'+escapeHTML(product.name)+'</h3><p>'+escapeHTML(product.desc)+'</p><div class="buyline"><span class="price">'+brl(product.price)+'</span><button class="add" type="button" data-add-id="'+escapeHTML(product.id)+'">Adicionar +</button></div></div></article>';
   }).join("");
+
   cards.querySelectorAll(".photo").forEach(image=>image.addEventListener("error",function(){
-    this.style.display="none";this.nextElementSibling.style.display="flex";
+    this.style.display="none";
+    this.nextElementSibling.style.display="flex";
   }));
 }
 
@@ -840,10 +977,14 @@ function render(){
 function add(id){
   const product=products.find(item=>String(item.id)===String(id));
   if(!product)return;
+
   const existing=cart.find(item=>String(item.id)===String(id));
-  if(existing)existing.qty++;else cart.push({...product,qty:1});
+  if(existing)existing.qty++;
+  else cart.push({...product,qty:1});
+
   update();
 }
+
 document.getElementById("cards").addEventListener("click",event=>{
   const button=event.target.closest("[data-add-id]");
   if(button)add(button.dataset.addId);
@@ -852,34 +993,55 @@ document.getElementById("cards").addEventListener("click",event=>{
 function update(){
   const quantity=cart.reduce((sum,item)=>sum+item.qty,0);
   const total=cart.reduce((sum,item)=>sum+item.qty*item.price,0);
+
   document.getElementById("count").textContent=quantity;
   document.getElementById("bottom-total").textContent=brl(total)+" →";
   document.getElementById("total").textContent=brl(total);
+
   const cartList=document.getElementById("cart-list");
-  if(!cart.length){cartList.textContent="Sua sacola está vazia.";return}
+
+  if(!cart.length){
+    cartList.textContent="Sua sacola está vazia.";
+    return;
+  }
+
   cartList.innerHTML=cart.map(product=>
     '<div class="cart-row"><span><strong>'+escapeHTML(product.name)+'</strong><br>'+brl(product.price)+' cada</span><span class="qty"><button type="button" aria-label="Diminuir" data-change-id="'+escapeHTML(product.id)+'" data-change-amount="-1">−</button>'+product.qty+'<button type="button" aria-label="Aumentar" data-change-id="'+escapeHTML(product.id)+'" data-change-amount="1">+</button></span></div>'
   ).join("");
 }
+
 document.getElementById("cart-list").addEventListener("click",event=>{
   const button=event.target.closest("[data-change-id]");
   if(button)change(button.dataset.changeId,Number(button.dataset.changeAmount));
 });
+
 function change(id,amount){
   const product=cart.find(item=>String(item.id)===String(id));
   if(!product)return;
+
   product.qty+=amount;
   if(product.qty<1)cart=cart.filter(item=>String(item.id)!==String(id));
   update();
 }
-function openCart(){document.getElementById("modal").classList.add("show");update()}
-function closeCart(){document.getElementById("modal").classList.remove("show")}
-document.getElementById("modal").addEventListener("click",event=>{if(event.target.id==="modal")closeCart()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart()});
+
+function openCart(){
+  document.getElementById("modal").classList.add("show");
+  update();
+}
+
+function closeCart(){
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click",event=>{
+  if(event.target.id==="modal")closeCart();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeCart();
+});
 
 /* LOCALIZAÇÃO DO CLIENTE */
-let customerCoordinates = null;
-
 function shareCustomerLocation(){
   const button=document.getElementById("share-location-button");
   const status=document.getElementById("customer-location-status");
@@ -900,6 +1062,7 @@ function shareCustomerLocation(){
         longitude:position.coords.longitude,
         accuracy:position.coords.accuracy
       };
+
       button.disabled=false;
       button.classList.add("location-ready");
       button.textContent="✓ Localização compartilhada";
@@ -910,6 +1073,7 @@ function shareCustomerLocation(){
       button.disabled=false;
       button.classList.remove("location-ready");
       button.textContent="📍 Compartilhar minha localização";
+
       if(error.code===1){
         status.textContent="Permissão de localização negada. Você pode informar o endereço e o ponto de referência manualmente.";
       }else{
@@ -920,7 +1084,7 @@ function shareCustomerLocation(){
   );
 }
 
-/* FORMA DE PAGAMENTO */
+/* FORMAS DE PAGAMENTO */
 function getSelectedPayment(){
   const selected=document.querySelector('input[name="payment-method"]:checked');
   if(!selected)return null;
@@ -934,9 +1098,34 @@ function getSelectedPayment(){
   return paymentMethods[selected.value] || null;
 }
 
-/* ENVIAR PEDIDO — WHATSAPP E SUPABASE */
+/* INTERPRETA O CÓDIGO RETORNADO PELO SUPABASE */
+function extractOrderCode(data){
+  let result=data;
+
+  if(Array.isArray(result))result=result[0];
+
+  if(typeof result==="string"){
+    try{
+      const parsed=JSON.parse(result);
+      result=parsed;
+    }catch(error){
+      return result.trim();
+    }
+  }
+
+  if(result && typeof result==="object"){
+    return result.code || result.order_code || result.create_order || result.id || null;
+  }
+
+  return null;
+}
+
+/* ENVIAR PEDIDO — SUPABASE E WHATSAPP */
 async function sendOrder(){
-  if(!cart.length){alert("Adicione um produto primeiro.");return}
+  if(!cart.length){
+    alert("Adicione um produto primeiro.");
+    return;
+  }
 
   const name=document.getElementById("customer").value.trim();
   const address=document.getElementById("address").value.trim();
@@ -954,6 +1143,7 @@ async function sendOrder(){
   }
 
   const number=normalizeWhatsApp(WHATSAPP || "5598981887951");
+
   if(!number){
     alert("O número de WhatsApp da loja não está configurado.");
     return;
@@ -966,9 +1156,11 @@ async function sendOrder(){
   let whatsappWindow=null;
 
   try{
+    /* Abre a janela durante o clique para evitar bloqueio do navegador. */
     whatsappWindow=window.open("about:blank","_blank");
 
     const total=cart.reduce((sum,item)=>sum+item.qty*item.price,0);
+
     const items=cart.map(product=>({
       product_id:product.id,
       name:product.name,
@@ -977,62 +1169,39 @@ async function sendOrder(){
       subtotal:Number(product.price)*product.qty
     }));
 
-    let customerMapURL="";
-    if(customerCoordinates){
-      customerMapURL="https://www.google.com/maps?q="+
-        customerCoordinates.latitude+","+customerCoordinates.longitude;
-    }
+    const latitude=customerCoordinates ? customerCoordinates.latitude : null;
+    const longitude=customerCoordinates ? customerCoordinates.longitude : null;
+    const accuracy=customerCoordinates ? customerCoordinates.accuracy : null;
+
+    const customerMapURL=(latitude!==null && longitude!==null)
+      ? "https://www.google.com/maps?q="+latitude+","+longitude
+      : "";
 
     let orderCode="PENDENTE-"+Date.now().toString().slice(-8);
     let saveError=null;
-    let savedWithLegacyFunction=false;
-
-    const completeAddress=address+
-      "\nPonto de referência/proximidade: "+proximity+
-      (customerMapURL ? "\nLocalização do cliente: "+customerMapURL : "");
 
     /*
-      Primeiro tenta salvar com a forma de pagamento como parâmetro próprio.
-      Se a função antiga ainda não aceitar esse parâmetro, tenta a assinatura antiga
-      e grava a forma de pagamento junto das informações do endereço.
+      A função create_order precisa aceitar estes parâmetros:
+      p_customer_name, p_address, p_proximity, p_latitude,
+      p_longitude, p_location_accuracy, p_items, p_total,
+      p_payment_method.
     */
     try{
-      let result=await supabaseClient.rpc("create_order",{
+      const {data,error}=await supabaseClient.rpc("create_order",{
         p_customer_name:name,
-        p_address:completeAddress,
+        p_address:address,
+        p_proximity:proximity,
+        p_latitude:latitude,
+        p_longitude:longitude,
+        p_location_accuracy:accuracy,
         p_items:items,
         p_total:total,
         p_payment_method:payment.key
       });
 
-      if(result.error){
-        const errorText=String(result.error.message||"").toLowerCase();
-        const missingPaymentArgument=
-          result.error.code==="PGRST202" ||
-          result.error.code==="42883" ||
-          errorText.includes("could not find the function") ||
-          errorText.includes("function public.create_order") ||
-          errorText.includes("p_payment_method");
+      if(error)throw error;
 
-        if(!missingPaymentArgument)throw result.error;
-
-        savedWithLegacyFunction=true;
-        result=await supabaseClient.rpc("create_order",{
-          p_customer_name:name,
-          p_address:completeAddress+"\nForma de pagamento: "+payment.label,
-          p_items:items,
-          p_total:total
-        });
-
-        if(result.error)throw result.error;
-      }
-
-      let returnedCode=result.data;
-      if(Array.isArray(result.data)){
-        returnedCode=result.data[0]?.code||result.data[0]?.order_code;
-      }else if(result.data && typeof result.data==="object"){
-        returnedCode=result.data.code||result.data.order_code;
-      }
+      const returnedCode=extractOrderCode(data);
       if(returnedCode)orderCode=String(returnedCode);
 
     }catch(error){
@@ -1045,6 +1214,7 @@ async function sendOrder(){
     ).join("\n");
 
     const message=`👑 *O REI DAS OSTRAS*
+
 📦 *NOVO PEDIDO: ${orderCode}*
 
 👤 *DADOS DO CLIENTE*
@@ -1054,6 +1224,7 @@ Nome: ${name}
 Endereço: ${address}
 Ponto de referência/proximidade: ${proximity}
 ${customerMapURL ? "Localização compartilhada: "+customerMapURL : "Localização GPS: não compartilhada."}
+${accuracy!==null ? "Precisão aproximada do GPS: "+Math.round(accuracy)+" metros" : ""}
 
 💳 *FORMA DE PAGAMENTO*
 ${payment.label}
@@ -1069,9 +1240,8 @@ Você poderá acompanhar sua entrega em tempo real pelo nosso site, assim que o 
 🔎 Acesse:
 https://oreidasostras.github.io/O-REI-DAS-OSTRAS/
 
-Código para acompanhar: *${orderCode}*
-${savedWithLegacyFunction ? "\nℹ️ A forma de pagamento foi incluída nas informações do endereço para compatibilidade com a função atual do sistema." : ""}
-${saveError ? "\n⚠️ O pedido foi encaminhado pelo WhatsApp, mas ainda precisa ser registrado no sistema da loja." : ""}`;
+Código para acompanhar: ${orderCode}
+${saveError ? "\n⚠️ ATENÇÃO: o pedido foi encaminhado pelo WhatsApp, mas o sistema não conseguiu registrar automaticamente no painel. A loja deverá conferir o pedido." : "\n✅ Pedido registrado no sistema da loja."}`;
 
     const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);
 
@@ -1084,7 +1254,7 @@ ${saveError ? "\n⚠️ O pedido foi encaminhado pelo WhatsApp, mas ainda precis
     if(!saveError){
       document.getElementById("tracking-code").value=orderCode;
     }else{
-      alert("O WhatsApp será aberto com seu pedido. Atenção: o sistema não conseguiu registrar o pedido automaticamente. Avise a loja ao enviar a mensagem.");
+      alert("O WhatsApp será aberto com seu pedido. Atenção: o Supabase não confirmou o registro automático. Avise a loja ao enviar a mensagem.");
     }
 
     cart=[];
@@ -1100,15 +1270,20 @@ ${saveError ? "\n⚠️ O pedido foi encaminhado pelo WhatsApp, mas ainda precis
     });
 
     customerCoordinates=null;
+
     const locationButton=document.getElementById("share-location-button");
+    locationButton.disabled=false;
     locationButton.classList.remove("location-ready");
     locationButton.textContent="📍 Compartilhar minha localização";
+
     document.getElementById("customer-location-status").textContent=
       "A localização é opcional, mas ajuda o entregador a encontrar você.";
 
   }catch(error){
     console.error("Erro ao preparar pedido:",error);
+
     if(whatsappWindow && !whatsappWindow.closed)whatsappWindow.close();
+
     alert("Não foi possível preparar o pedido: "+(error.message||"Erro desconhecido"));
   }finally{
     button.disabled=false;
@@ -1120,35 +1295,23 @@ ${saveError ? "\n⚠️ O pedido foi encaminhado pelo WhatsApp, mas ainda precis
 const REVIEW_TABLE="reviews";
 const REVIEW_LIKES_TABLE="review_likes";
 
-function getReviewerId(){
-  const key="rei_das_ostras_reviewer_id";
-  try{
-    let id=localStorage.getItem(key);
-    if(!id){
-      id=window.crypto && crypto.randomUUID
-        ? crypto.randomUUID()
-        : "visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2);
-      localStorage.setItem(key,id);
-    }
-    return id;
-  }catch(error){
-    return "visitor-"+Math.random().toString(36).slice(2);
-  }
-}
-const reviewerId=getReviewerId();
-
 function formatReviewDate(value){
   if(!value)return "Data não informada";
   const date=new Date(value);
   if(Number.isNaN(date.getTime()))return "Data não informada";
-  return date.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+
+  return date.toLocaleDateString("pt-BR",{
+    day:"2-digit",month:"long",year:"numeric"
+  });
 }
 
 function renderReviewAvatar(name,url){
   const safeURL=safeImageURL(url);
+
   if(safeURL){
     return '<span class="review-avatar"><img src="'+escapeHTML(safeURL)+'" alt="Foto de '+escapeHTML(name)+'" loading="lazy" onerror="this.parentElement.textContent=\'👤\'"></span>';
   }
+
   const initial=String(name||"C").trim().charAt(0).toUpperCase()||"C";
   return '<span class="review-avatar">'+escapeHTML(initial)+'</span>';
 }
@@ -1168,6 +1331,7 @@ function renderReviews(reviews,likesByReview,likedIds){
   }
 
   const average=reviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/reviews.length;
+
   averageElement.textContent=average.toFixed(1).replace(".",",");
   starsElement.textContent="★".repeat(Math.round(average))+"☆".repeat(5-Math.round(average));
   countElement.textContent=reviews.length+" avaliação(ões) publicada(s)";
@@ -1178,24 +1342,23 @@ function renderReviews(reviews,likesByReview,likedIds){
     const rating=Math.max(1,Math.min(5,Number(review.rating)||5));
     const likes=Number(likesByReview[review.id]||0);
     const liked=likedIds.has(String(review.id));
-    return `
-      <article class="review-card">
-        <div class="review-top">
-          ${renderReviewAvatar(review.customer_name,review.avatar_url)}
-          <div class="review-person">
-            <strong>${name}</strong>
-            <span class="review-date">${formatReviewDate(review.created_at)}</span>
-          </div>
-          <div class="review-stars" aria-label="${rating} de 5 estrelas">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+
+    return `<article class="review-card">
+      <div class="review-top">
+        ${renderReviewAvatar(review.customer_name,review.avatar_url)}
+        <div class="review-person">
+          <strong>${name}</strong>
+          <span class="review-date">${formatReviewDate(review.created_at)}</span>
         </div>
-        <p class="review-comment">${comment}</p>
-        <div class="review-actions">
-          <button class="like-button ${liked?"liked":""}" type="button" data-like-review="${escapeHTML(review.id)}" ${liked?"disabled":""}>
-            ${liked?"♥ Curtido":"♡ Curtir"} · ${likes}
-          </button>
-        </div>
-      </article>
-    `;
+        <div class="review-stars" aria-label="${rating} de 5 estrelas">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+      </div>
+      <p class="review-comment">${comment}</p>
+      <div class="review-actions">
+        <button class="like-button ${liked?"liked":""}" type="button" data-like-review="${escapeHTML(review.id)}" ${liked?"disabled":""}>
+          ${liked?"♥ Curtido":"♡ Curtir"} · ${likes}
+        </button>
+      </div>
+    </article>`;
   }).join("");
 }
 
@@ -1214,12 +1377,14 @@ async function loadReviews(){
     if(error)throw error;
 
     const reviewRows=reviews||[];
+
     if(!reviewRows.length){
       renderReviews([],{},new Set());
       return;
     }
 
     const ids=reviewRows.map(review=>review.id);
+
     const {data:likes,error:likesError}=await supabaseClient
       .from(REVIEW_LIKES_TABLE)
       .select("review_id,voter_id")
@@ -1229,6 +1394,7 @@ async function loadReviews(){
 
     const likesByReview={};
     const likedIds=new Set();
+
     (likes||[]).forEach(like=>{
       const id=String(like.review_id);
       likesByReview[id]=(likesByReview[id]||0)+1;
@@ -1236,6 +1402,7 @@ async function loadReviews(){
     });
 
     renderReviews(reviewRows,likesByReview,likedIds);
+
   }catch(error){
     console.error("Erro ao carregar avaliações:",error);
     list.innerHTML='<div class="reviews-empty">Não foi possível carregar as avaliações. Confira se as tabelas e permissões do Supabase foram configuradas.</div>';
@@ -1243,29 +1410,35 @@ async function loadReviews(){
   }
 }
 
+/* FOTO DA AVALIAÇÃO */
 const reviewAvatarInput=document.getElementById("review-avatar");
 const reviewPhotoPreview=document.getElementById("review-photo-preview");
 const reviewPhotoPreviewImg=document.getElementById("review-photo-preview-img");
+const MAX_REVIEW_PHOTO_SIZE=5*1024*1024;
 
 reviewAvatarInput.addEventListener("change",()=>{
   const file=reviewAvatarInput.files && reviewAvatarInput.files[0];
+
   if(!file){
     reviewPhotoPreview.hidden=true;
     reviewPhotoPreviewImg.removeAttribute("src");
     return;
   }
+
   if(!file.type.startsWith("image/")){
     alert("Escolha um arquivo de imagem.");
     reviewAvatarInput.value="";
     reviewPhotoPreview.hidden=true;
     return;
   }
-  if(file.size>5*1024*1024){
+
+  if(file.size>MAX_REVIEW_PHOTO_SIZE){
     alert("A foto deve ter no máximo 5 MB.");
     reviewAvatarInput.value="";
     reviewPhotoPreview.hidden=true;
     return;
   }
+
   reviewPhotoPreviewImg.src=URL.createObjectURL(file);
   reviewPhotoPreview.hidden=false;
 });
@@ -1276,6 +1449,7 @@ document.getElementById("review-photo-remove").addEventListener("click",()=>{
   reviewPhotoPreview.hidden=true;
 });
 
+/* PUBLICAR AVALIAÇÃO */
 document.getElementById("review-form").addEventListener("submit",async event=>{
   event.preventDefault();
 
@@ -1295,17 +1469,20 @@ document.getElementById("review-form").addEventListener("submit",async event=>{
     message.classList.add("error");
     return;
   }
+
   if(!rating || rating<1 || rating>5){
     message.textContent="Escolha uma nota de uma a cinco estrelas.";
     message.classList.add("error");
     return;
   }
+
   if(comment.length<3){
     message.textContent="Escreva um comentário um pouco maior.";
     message.classList.add("error");
     return;
   }
-  if(avatarFile && (!avatarFile.type.startsWith("image/") || avatarFile.size>5*1024*1024)){
+
+  if(avatarFile && (!avatarFile.type.startsWith("image/") || avatarFile.size>MAX_REVIEW_PHOTO_SIZE)){
     message.textContent="Escolha uma imagem válida de até 5 MB.";
     message.classList.add("error");
     return;
@@ -1316,16 +1493,30 @@ document.getElementById("review-form").addEventListener("submit",async event=>{
 
   try{
     let avatarURL=null;
+
     if(avatarFile){
       const extension=(avatarFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-      const uniqueName=(window.crypto && crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);
+      const uniqueName=(window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : Date.now()+"-"+Math.random().toString(36).slice(2);
+
       const storagePath="reviews/"+uniqueName+"."+extension;
+
       const {error:uploadError}=await supabaseClient.storage
         .from("imagens-site")
-        .upload(storagePath,avatarFile,{cacheControl:"3600",upsert:false,contentType:avatarFile.type});
+        .upload(storagePath,avatarFile,{
+          cacheControl:"3600",
+          upsert:false,
+          contentType:avatarFile.type
+        });
+
       if(uploadError)throw uploadError;
-      const {data:publicURLData}=supabaseClient.storage.from("imagens-site").getPublicUrl(storagePath);
+
+      const {data:publicURLData}=supabaseClient.storage
+        .from("imagens-site").getPublicUrl(storagePath);
+
       avatarURL=publicURLData && publicURLData.publicUrl ? publicURLData.publicUrl : null;
+
       if(!avatarURL)throw new Error("Não foi possível obter o endereço público da foto.");
     }
 
@@ -1341,9 +1532,12 @@ document.getElementById("review-form").addEventListener("submit",async event=>{
     document.getElementById("review-form").reset();
     reviewPhotoPreview.hidden=true;
     reviewPhotoPreviewImg.removeAttribute("src");
+
     message.textContent="Sua avaliação foi publicada. Obrigado por avaliar o O Rei das Ostras!";
     message.classList.add("success");
+
     await loadReviews();
+
   }catch(error){
     console.error("Erro ao publicar avaliação:",error);
     message.textContent="Não foi possível publicar. Confira a configuração do Supabase e tente novamente.";
@@ -1354,6 +1548,7 @@ document.getElementById("review-form").addEventListener("submit",async event=>{
   }
 });
 
+/* CURTIR AVALIAÇÃO */
 document.getElementById("reviews-list").addEventListener("click",async event=>{
   const button=event.target.closest("[data-like-review]");
   if(!button || button.disabled)return;
@@ -1375,7 +1570,9 @@ document.getElementById("reviews-list").addEventListener("click",async event=>{
       }
       throw error;
     }
+
     await loadReviews();
+
   }catch(error){
     console.error("Erro ao curtir avaliação:",error);
     button.disabled=false;
@@ -1399,10 +1596,12 @@ function hideDeliveryMap(){
 
 function initializeDeliveryMap(){
   if(deliveryMap || !window.L)return;
+
   deliveryMap=L.map("delivery-map").setView([-2.5,-44.2],13);
+
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(deliveryMap);
 }
 
@@ -1411,7 +1610,7 @@ function displayDeliveryLocation(location){
   const longitude=Number(location.longitude ?? location.lng ?? location.lon);
 
   if(!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
-     latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180){
+    latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180){
     document.getElementById("delivery-map-message").textContent="A localização recebida está inválida.";
     return;
   }
@@ -1438,8 +1637,8 @@ function displayDeliveryLocation(location){
   }
 
   if(!lastMapPosition ||
-     lastMapPosition[0]!==latitude ||
-     lastMapPosition[1]!==longitude){
+    lastMapPosition[0]!==latitude ||
+    lastMapPosition[1]!==longitude){
     deliveryMap.setView(position,16);
     lastMapPosition=position;
   }
@@ -1450,11 +1649,14 @@ function displayDeliveryLocation(location){
   link.style.display="inline-block";
 
   const updated=location.updated_at || location.created_at;
+
   document.getElementById("map-updated").textContent=updated
     ? "Última atualização: "+new Date(updated).toLocaleString("pt-BR")
     : "Localização atualizada.";
+
   document.getElementById("delivery-map-message").textContent=
     "O mapa mostra a posição compartilhada pelo entregador. A localização é atualizada automaticamente.";
+
   setTimeout(()=>deliveryMap.invalidateSize(),150);
 }
 
@@ -1469,6 +1671,7 @@ async function refreshDeliveryLocation(code){
     if(error)throw error;
 
     let location=Array.isArray(data)?data[0]:data;
+
     if(typeof location==="string"){
       try{location=JSON.parse(location)}catch(error){}
     }
@@ -1482,6 +1685,7 @@ async function refreshDeliveryLocation(code){
     }
 
     displayDeliveryLocation(location);
+
   }catch(error){
     console.error("Erro ao consultar localização:",error);
     document.getElementById("delivery-map-message").textContent=
@@ -1491,12 +1695,16 @@ async function refreshDeliveryLocation(code){
 
 function startLocationPolling(code){
   stopLocationPolling();
+
   currentTrackingCode=code;
   lastMapPosition=null;
+
   document.getElementById("delivery-map-box").classList.add("show");
   document.getElementById("delivery-map-message").textContent=
     "Verificando se o entregador está compartilhando a localização...";
+
   refreshDeliveryLocation(code);
+
   locationPollingTimer=setInterval(()=>{
     if(!document.hidden)refreshDeliveryLocation(code);
   },5000);
@@ -1515,12 +1723,17 @@ async function trackOrder(){
   const button=document.getElementById("track-button");
   const code=input.value.trim().toUpperCase();
 
-  if(!code){alert("Digite o código do seu pedido.");input.focus();return}
+  if(!code){
+    alert("Digite o código do seu pedido.");
+    input.focus();
+    return;
+  }
 
   hideDeliveryMap();
   result.classList.add("show");
   button.disabled=true;
   button.textContent="Consultando...";
+
   document.getElementById("track-title").textContent="Consultando pedido...";
   document.getElementById("track-status").textContent="";
   document.getElementById("track-details").textContent="";
@@ -1530,7 +1743,10 @@ async function trackOrder(){
     if(error)throw error;
 
     let order=Array.isArray(data)?data[0]:data;
-    if(typeof order==="string"){try{order=JSON.parse(order)}catch(e){}}
+
+    if(typeof order==="string"){
+      try{order=JSON.parse(order)}catch(error){}
+    }
 
     if(!order || !(order.code || order.order_code)){
       document.getElementById("track-title").textContent="Pedido não encontrado";
@@ -1539,6 +1755,7 @@ async function trackOrder(){
     }
 
     const status=String(order.status||"recebido").toLowerCase();
+
     const statusNames={
       recebido:"Pedido recebido",
       preparando:"Em preparação",
@@ -1553,10 +1770,14 @@ async function trackOrder(){
     document.getElementById("track-status").textContent=statusNames[status]||status;
 
     let details="Guarde seu código para consultar novamente.";
+
     if(order.created_at){
       const date=new Date(order.created_at);
-      if(!isNaN(date.getTime()))details="Pedido registrado em "+date.toLocaleString("pt-BR")+".";
+      if(!isNaN(date.getTime())){
+        details="Pedido registrado em "+date.toLocaleString("pt-BR")+".";
+      }
     }
+
     document.getElementById("track-details").textContent=details;
 
     if(status==="saiu_entrega" || status==="saiu_para_entrega"){
@@ -1580,13 +1801,19 @@ document.getElementById("tracking-code").addEventListener("keydown",event=>{
   if(event.key==="Enter")trackOrder();
 });
 
-/* INICIAR */
+/* INICIAR SITE */
 render();
 update();
 updateContactLinks();
 updateStoreAddress(DEFAULT_STORE_ADDRESS);
 
-Promise.all([loadSettings(),loadProducts(),loadVideos(),loadReviews()]);
+Promise.all([
+  loadSettings(),
+  loadProducts(),
+  loadVideos(),
+  loadReviews()
+]);
 </script>
+
 </body>
 </html>
