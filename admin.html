@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -140,6 +139,24 @@ button:disabled{opacity:.55;cursor:wait}
 .video-item video{width:100%;max-height:250px;aspect-ratio:9/16;object-fit:contain;background:#071b31;border-radius:9px}
 .video-url{overflow-wrap:anywhere;font-size:11px}
 
+/* TAXAS POR BAIRRO */
+.delivery-rate-list{display:grid;gap:10px;margin-top:17px}
+.delivery-rate-item{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;
+ min-width:0
+}
+.delivery-rate-info{min-width:0}
+.delivery-rate-name{font-size:14px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}
+.delivery-rate-price{font-size:17px;font-weight:900;color:var(--blue);margin-top:5px}
+.delivery-rate-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.delivery-rate-actions button{font-size:11px;padding:9px 11px}
+.rate-tip{
+ background:#eef7fb;border:1px solid #d8eaf2;border-radius:12px;
+ padding:14px;color:#31546a;font-size:12px;line-height:1.6;margin-bottom:18px
+}
+.rate-empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;font-size:13px;line-height:1.6}
+
 /* PEDIDOS */
 .orders-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .orders-toolbar select,.order-controls select{padding:11px;border:1px solid var(--border);border-radius:10px;background:white;color:var(--navy)}
@@ -189,6 +206,7 @@ button:disabled{opacity:.55;cursor:wait}
  .grid{grid-template-columns:1fr}
  .product-list,.video-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .order-info{grid-template-columns:1fr}
+ .delivery-rate-item{align-items:flex-start;flex-direction:column}
  .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:15}
 }
 @media(max-width:430px){
@@ -240,6 +258,7 @@ button:disabled{opacity:.55;cursor:wait}
    <button class="active" data-section="overview"><span class="menu-icon">▦</span>Visão geral</button>
    <button data-section="orders"><span class="menu-icon">📦</span>Pedidos</button>
    <button data-section="products"><span class="menu-icon">🦪</span>Produtos</button>
+   <button data-section="delivery"><span class="menu-icon">🚚</span>Taxas por bairro</button>
    <button data-section="photos"><span class="menu-icon">📸</span>Fotos e banners</button>
    <button data-section="videos"><span class="menu-icon">🎬</span>Vídeos</button>
    <button data-section="settings"><span class="menu-icon">⚙️</span>Configurações</button>
@@ -307,6 +326,11 @@ button:disabled{opacity:.55;cursor:wait}
        <h3>🦪 Cardápio da loja</h3>
        <p>Cadastre produtos, altere preços, descrições, fotos e disponibilidade no site.</p>
        <button class="btn btn-primary" onclick="showSection('products')">Gerenciar produtos</button>
+      </div>
+      <div class="upload-box">
+       <h3>🚚 Taxas de entrega</h3>
+       <p>Defina quanto será cobrado de frete em cada bairro atendido.</p>
+       <button class="btn btn-primary" onclick="showSection('delivery')">Configurar taxas</button>
       </div>
      </div>
      <div class="message" id="dashboardMessage"></div>
@@ -376,6 +400,64 @@ button:disabled{opacity:.55;cursor:wait}
      <h2>Produtos cadastrados</h2>
      <p class="panel-desc">Produtos existentes no seu catálogo.</p>
      <div id="productList" class="product-list"><div class="loading">Carregando produtos...</div></div>
+    </div>
+   </section>
+
+   <!-- TAXAS DE ENTREGA POR BAIRRO -->
+   <section class="section" id="section-delivery">
+    <div class="page-heading">
+     <div>
+      <h1>Taxas de entrega por bairro</h1>
+      <p>O dono da loja define o valor do frete de cada região.</p>
+     </div>
+     <button class="btn btn-light" id="refreshDeliveryButton">↻ Atualizar</button>
+    </div>
+
+    <div class="panel">
+     <h2 id="deliveryFormTitle">Cadastrar bairro</h2>
+     <p class="panel-desc">Informe o nome do bairro e o valor que será cobrado para entregar nele.</p>
+
+     <div class="rate-tip">
+      🚚 <strong>Como funciona:</strong> cada bairro pode ter uma taxa diferente. A retirada no estabelecimento não terá cobrança de frete. Os bairros desativados não deverão ser oferecidos como opção de entrega no site.
+     </div>
+
+     <form id="deliveryForm">
+      <input type="hidden" id="deliveryRateId">
+
+      <div class="grid">
+       <div class="field">
+        <label for="deliveryNeighborhood">Nome do bairro</label>
+        <input id="deliveryNeighborhood" required maxlength="100" placeholder="Ex.: Centro">
+       </div>
+       <div class="field">
+        <label for="deliveryFee">Taxa de entrega (R$)</label>
+        <input id="deliveryFee" type="number" min="0" step="0.01" required placeholder="Ex.: 8.00">
+       </div>
+      </div>
+
+      <div class="field">
+       <label for="deliveryRateActive">Disponibilidade</label>
+       <select id="deliveryRateActive">
+        <option value="true">Bairro disponível para delivery</option>
+        <option value="false">Bairro temporariamente desativado</option>
+       </select>
+      </div>
+
+      <div class="form-actions">
+       <button class="btn btn-primary" id="saveDeliveryRateButton" type="submit">Salvar bairro e taxa</button>
+       <button class="btn btn-light" id="cancelDeliveryEditButton" type="button">Limpar formulário</button>
+      </div>
+     </form>
+
+     <div class="message" id="deliveryMessage"></div>
+    </div>
+
+    <div class="panel">
+     <h2>Bairros cadastrados</h2>
+     <p class="panel-desc">Confira e gerencie os valores de entrega da loja.</p>
+     <div id="deliveryRateList" class="delivery-rate-list">
+      <div class="loading">Carregando bairros...</div>
+     </div>
     </div>
    </section>
 
@@ -462,9 +544,11 @@ const SUPABASE_URL="https://eduehgxzgwatxmzsuevg.supabase.co";
 const SUPABASE_KEY="sb_publishable_X19PjRSjO_xLumwxVzqbXQ_B45tz2gn";
 const BUCKET="imagens-site";
 const MAX_VIDEO_SIZE=50*1024*1024;
+const DELIVERY_FEES_KEY="delivery_fees";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,productsCache=[],ordersCache=[],videosCache=[];
+let deliveryRatesCache=[];
 let videoPreviewObjectURL=null;
 let gpsWatchId=null,activeTrackingCode=null,activeTrackingOrderId=null;
 let gpsLastSentAt=0,gpsLastPosition=null,gpsSending=false,gpsStopping=false;
@@ -529,7 +613,8 @@ function accuracyLabel(value){
 /* MENU E NAVEGAÇÃO */
 const sectionTitles={
  overview:"Visão geral",orders:"Pedidos",products:"Produtos",
- photos:"Fotos e banners",videos:"Vídeos",settings:"Configurações"
+ delivery:"Taxas por bairro",photos:"Fotos e banners",
+ videos:"Vídeos",settings:"Configurações"
 };
 function toggleMenu(open){
  document.getElementById("sidebar").classList.toggle("open",open);
@@ -547,6 +632,7 @@ function showSection(name){
  if(name==="products")loadProducts();
  if(name==="photos")loadImages();
  if(name==="settings")loadSettings();
+ if(name==="delivery")loadDeliveryRates();
 }
 document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.section)));
 
@@ -580,7 +666,7 @@ async function checkSession(){
 async function openDashboard(){
  loginScreen.classList.add("hidden");
  dashboard.classList.remove("hidden");
- await Promise.allSettled([loadImages(),loadProducts(),loadVideos(),loadSettings(),loadOrders()]);
+ await Promise.allSettled([loadImages(),loadProducts(),loadVideos(),loadSettings(),loadOrders(),loadDeliveryRates()]);
  updateStats();
 }
 document.getElementById("logoutButton").addEventListener("click",async()=>{
@@ -594,7 +680,7 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
  loginScreen.classList.remove("hidden");
 });
 async function refreshDashboard(){
- await Promise.allSettled([loadOrders(),loadProducts(),loadVideos()]);
+ await Promise.allSettled([loadOrders(),loadProducts(),loadVideos(),loadDeliveryRates()]);
  updateStats();
  showMessage("dashboardMessage","Informações atualizadas.");
 }
@@ -731,6 +817,164 @@ async function deleteProduct(id){
  if(error){showMessage("productMessage",error.message,"error");return;}
  showMessage("productMessage","Produto excluído.");await loadProducts();
 }
+
+/* TAXAS DE ENTREGA POR BAIRRO */
+function normalizeNeighborhood(value){
+ return String(value||"").trim().replace(/\s+/g," ");
+}
+function parseDeliveryRates(value){
+ if(Array.isArray(value))return value;
+ if(typeof value==="string"){
+  try{
+   const parsed=JSON.parse(value);
+   return Array.isArray(parsed)?parsed:[];
+  }catch{return [];}
+ }
+ return [];
+}
+function createRateId(){
+ return "bairro-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+}
+async function loadDeliveryRates(){
+ const list=document.getElementById("deliveryRateList");
+ list.innerHTML='<div class="loading">Carregando bairros...</div>';
+ try{
+  const {data,error}=await supabaseClient
+   .from("site_settings")
+   .select("setting_value")
+   .eq("setting_key",DELIVERY_FEES_KEY)
+   .maybeSingle();
+  if(error)throw error;
+  deliveryRatesCache=parseDeliveryRates(data?.setting_value);
+  renderDeliveryRates();
+ }catch(error){
+  list.innerHTML='<div class="rate-empty">Não foi possível carregar as taxas: '+safeText(error.message)+'</div>';
+  showMessage("deliveryMessage","Erro ao carregar taxas: "+error.message,"error");
+ }
+}
+async function persistDeliveryRates(){
+ await saveSetting(DELIVERY_FEES_KEY,JSON.stringify(deliveryRatesCache));
+}
+function renderDeliveryRates(){
+ const list=document.getElementById("deliveryRateList");
+ if(!deliveryRatesCache.length){
+  list.innerHTML='<div class="rate-empty">Nenhum bairro cadastrado ainda.<br>Use o formulário acima para cadastrar a primeira taxa de entrega.</div>';
+  return;
+ }
+ const sorted=[...deliveryRatesCache].sort((a,b)=>
+  String(a.neighborhood||"").localeCompare(String(b.neighborhood||""),"pt-BR")
+ );
+ list.innerHTML=sorted.map(rate=>{
+  const id=safeText(rate.id);
+  const active=rate.active!==false;
+  return `<article class="delivery-rate-item">
+   <div class="delivery-rate-info">
+    <div class="delivery-rate-name">${safeText(rate.neighborhood||"Bairro sem nome")}</div>
+    <div class="delivery-rate-price">${formatPrice(rate.fee)}</div>
+    <span class="status ${active?"":"off"}">${active?"Disponível para delivery":"Delivery desativado"}</span>
+   </div>
+   <div class="delivery-rate-actions">
+    <button class="btn btn-light" onclick="editDeliveryRate('${id}')">Editar</button>
+    <button class="btn ${active?"btn-light":"btn-success"}" onclick="toggleDeliveryRate('${id}')">${active?"Desativar":"Ativar"}</button>
+    <button class="btn btn-danger" onclick="deleteDeliveryRate('${id}')">Excluir</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+document.getElementById("deliveryForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=document.getElementById("saveDeliveryRateButton");
+ button.disabled=true;
+ button.textContent="Salvando...";
+ try{
+  const id=document.getElementById("deliveryRateId").value;
+  const neighborhood=normalizeNeighborhood(document.getElementById("deliveryNeighborhood").value);
+  const fee=Number(document.getElementById("deliveryFee").value);
+  const active=document.getElementById("deliveryRateActive").value==="true";
+
+  if(!neighborhood)throw new Error("Digite o nome do bairro.");
+  if(!Number.isFinite(fee)||fee<0)throw new Error("Informe uma taxa válida. O valor não pode ser negativo.");
+
+  const duplicate=deliveryRatesCache.find(rate=>
+   normalizeNeighborhood(rate.neighborhood).toLocaleLowerCase("pt-BR")===neighborhood.toLocaleLowerCase("pt-BR")&&
+   String(rate.id)!==String(id)
+  );
+  if(duplicate)throw new Error("Esse bairro já está cadastrado. Edite o cadastro existente.");
+
+  if(id){
+   const index=deliveryRatesCache.findIndex(rate=>String(rate.id)===String(id));
+   if(index<0)throw new Error("Esse bairro não foi encontrado. Atualize a lista e tente novamente.");
+   deliveryRatesCache[index]={...deliveryRatesCache[index],neighborhood,fee,active};
+  }else{
+   deliveryRatesCache.push({id:createRateId(),neighborhood,fee,active});
+  }
+
+  await persistDeliveryRates();
+  resetDeliveryRateForm();
+  renderDeliveryRates();
+  showMessage("deliveryMessage",id?"Taxa do bairro atualizada com sucesso!":"Bairro e taxa cadastrados com sucesso!");
+ }catch(error){
+  showMessage("deliveryMessage","Não foi possível salvar: "+error.message,"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Salvar bairro e taxa";
+ }
+});
+function editDeliveryRate(id){
+ const rate=deliveryRatesCache.find(item=>String(item.id)===String(id));
+ if(!rate)return;
+ document.getElementById("deliveryRateId").value=rate.id;
+ document.getElementById("deliveryNeighborhood").value=rate.neighborhood||"";
+ document.getElementById("deliveryFee").value=Number(rate.fee||0).toFixed(2);
+ document.getElementById("deliveryRateActive").value=rate.active===false?"false":"true";
+ document.getElementById("deliveryFormTitle").textContent="Editar taxa do bairro";
+ document.getElementById("saveDeliveryRateButton").textContent="Atualizar taxa";
+ document.getElementById("section-delivery").scrollIntoView({behavior:"smooth"});
+}
+function resetDeliveryRateForm(){
+ document.getElementById("deliveryForm").reset();
+ document.getElementById("deliveryRateId").value="";
+ document.getElementById("deliveryFormTitle").textContent="Cadastrar bairro";
+ document.getElementById("saveDeliveryRateButton").textContent="Salvar bairro e taxa";
+}
+document.getElementById("cancelDeliveryEditButton").addEventListener("click",resetDeliveryRateForm);
+async function toggleDeliveryRate(id){
+ const index=deliveryRatesCache.findIndex(rate=>String(rate.id)===String(id));
+ if(index<0)return;
+ const rate=deliveryRatesCache[index];
+ const newActive=rate.active===false;
+ const action=newActive?"ativar":"desativar";
+ if(!confirm("Deseja "+action+" o delivery para o bairro "+rate.neighborhood+"?"))return;
+ const previous=deliveryRatesCache[index].active;
+ deliveryRatesCache[index]={...rate,active:newActive};
+ try{
+  await persistDeliveryRates();
+  renderDeliveryRates();
+  showMessage("deliveryMessage",newActive?"Bairro ativado para delivery.":"Bairro desativado para delivery.");
+ }catch(error){
+  deliveryRatesCache[index]={...rate,active:previous};
+  renderDeliveryRates();
+  showMessage("deliveryMessage","Não foi possível atualizar: "+error.message,"error");
+ }
+}
+async function deleteDeliveryRate(id){
+ const index=deliveryRatesCache.findIndex(rate=>String(rate.id)===String(id));
+ if(index<0)return;
+ const rate=deliveryRatesCache[index];
+ if(!confirm("Excluir a taxa de entrega do bairro "+rate.neighborhood+"?"))return;
+ const previous=[...deliveryRatesCache];
+ deliveryRatesCache=deliveryRatesCache.filter(item=>String(item.id)!==String(id));
+ try{
+  await persistDeliveryRates();
+  renderDeliveryRates();
+  showMessage("deliveryMessage","Bairro excluído da lista de taxas.");
+ }catch(error){
+  deliveryRatesCache=previous;
+  renderDeliveryRates();
+  showMessage("deliveryMessage","Não foi possível excluir: "+error.message,"error");
+ }
+}
+document.getElementById("refreshDeliveryButton").addEventListener("click",loadDeliveryRates);
 
 /* VÍDEOS */
 document.getElementById("videoFile").addEventListener("change",e=>{
